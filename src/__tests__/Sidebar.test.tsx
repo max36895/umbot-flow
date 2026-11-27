@@ -1,9 +1,15 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import Sidebar from '../components/Sidebar/Sidebar';
 import useFlowStore from '../store/flowStore';
 import useUiStore from '../store/uiStore';
 import { setLocale } from '../i18n';
+
+const originalWidth = window.innerWidth;
+
+afterEach(() => {
+    window.innerWidth = originalWidth;
+});
 
 beforeEach(() => {
     useFlowStore.setState({ nodes: [], edges: [] });
@@ -70,5 +76,35 @@ describe('Sidebar', () => {
         render(<Sidebar />);
         // When collapsed, only the toggle button is shown
         expect(screen.queryByText('Command')).not.toBeInTheDocument();
+    });
+});
+
+describe('Sidebar: компактный экран', () => {
+    it('скрывает блоки независимо от сохранённой открытой панели на компьютере', () => {
+        window.innerWidth = 390;
+        render(<Sidebar />);
+        expect(screen.queryByText('Command')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Blocks' }));
+        expect(screen.getByRole('dialog', { name: 'BLOCKS' })).toBeInTheDocument();
+        fireEvent.click(screen.getByText('Command'));
+        expect(useFlowStore.getState().nodes).toHaveLength(1);
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        expect(useUiStore.getState().sidebarOpen).toBe(true);
+    });
+
+    it('реагирует на смену ширины и сохраняет десктопное предпочтение', () => {
+        window.innerWidth = 1024;
+        render(<Sidebar />);
+        expect(screen.getByText('Command')).toBeInTheDocument();
+        act(() => {
+            window.innerWidth = 767;
+            window.dispatchEvent(new Event('resize'));
+        });
+        expect(screen.queryByText('Command')).not.toBeInTheDocument();
+        act(() => {
+            window.innerWidth = 768;
+            window.dispatchEvent(new Event('resize'));
+        });
+        expect(screen.getByText('Command')).toBeInTheDocument();
     });
 });

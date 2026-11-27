@@ -5,6 +5,7 @@ import { validate, getUnconnectedBlocks, getFlowWarnings } from '../../utils/val
 import type { ValidationError } from '../../utils/validator';
 import { t, tf } from '../../i18n';
 import { NodeIcon } from '../ui/NodeIcons';
+import { getFlowFileName } from '../../utils/flowFileName';
 import { Modal } from '../ui/Modal';
 
 export default function ExportDialog() {
@@ -25,9 +26,8 @@ export default function ExportDialog() {
     const unconnectedBlocks = getUnconnectedBlocks(doc);
     // Поведение сгенерированного бота, которое легко не ожидать по схеме (не блокирует экспорт)
     const flowWarnings = getFlowWarnings(doc);
-    // Безопасное имя файла: пробелы/спецсимволы ломают shell-команду — подменяем на _
-    const safeFileName = (doc.name || 'flow').replace(/[^a-zA-Z0-9_-]+/g, '_');
-    const command = `npx umbot create from-flow ${safeFileName}.json --output ./my-bot`;
+    const fileName = getFlowFileName(doc.name);
+    const command = `npx umbot create from-flow ${fileName} --output ./my-bot`;
 
     const handleClose = () => toggleExportDialog();
 
@@ -36,7 +36,7 @@ export default function ExportDialog() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${(doc.name || 'flow').replace(/[^a-zA-Z0-9_-]+/g, '_')}.json`;
+        a.download = fileName;
         a.click();
         URL.revokeObjectURL(url);
         // Экспорт = спасение флоу из хранилища: UM-13 благословляет
@@ -189,9 +189,9 @@ export default function ExportDialog() {
                     <button
                         onClick={handleExport}
                         disabled={errors.length > 0}
-                        className="rounded-lg bg-gradient-to-r from-accent to-info px-4 py-2 text-sm text-white shadow-glow-cyan transition-all hover:shadow-glow-cyan-lg disabled:cursor-not-allowed disabled:from-white/20 disabled:to-white/20 disabled:shadow-none"
+                        className="min-w-0 break-all rounded-lg bg-gradient-to-r from-accent to-info px-4 py-2 text-sm text-white shadow-glow-cyan transition-all hover:shadow-glow-cyan-lg disabled:cursor-not-allowed disabled:from-white/20 disabled:to-white/20 disabled:shadow-none"
                     >
-                        {t('export.download')}
+                        {tf('export.download', { fileName })}
                     </button>
                 </div>
 
@@ -224,7 +224,7 @@ export default function ExportDialog() {
                                     2
                                 </span>
                                 <div>
-                                    <p>{t('export.step2')}</p>
+                                    <p>{tf('export.step2', { fileName })}</p>
                                 </div>
                             </div>
 
@@ -279,14 +279,14 @@ export default function ExportDialog() {
                                         </p>
                                         <div className="mt-1 flex items-center gap-2">
                                             <code className="flex-1 rounded bg-info/5 px-2 py-1 font-mono text-[11px] text-info/80 break-all">
-                                                npx umbot create from-flow {safeFileName}.json
+                                                npx umbot create from-flow {fileName}
                                                 --output ./my-bot --usecloud
                                             </code>
                                             <button
                                                 onClick={() => {
                                                     navigator.clipboard
                                                         ?.writeText(
-                                                            `npx umbot create from-flow ${safeFileName}.json --output ./my-bot --usecloud`,
+                                                            `npx umbot create from-flow ${fileName} --output ./my-bot --usecloud`,
                                                         )
                                                         .catch(() => {
                                                             /* clipboard недоступен — молча игнорируем */

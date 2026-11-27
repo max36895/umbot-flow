@@ -1,6 +1,8 @@
 import useUiStore from '../../store/uiStore';
 import useFlowStore from '../../store/flowStore';
 import type { FlowNodeData } from '../../types/flow';
+import { useCompactLayout } from '../../hooks/useCompactLayout';
+import { Modal } from '../ui/Modal';
 import { t } from '../../i18n';
 import { useState } from 'react';
 import { NodeIcon, type NodeIconName } from '../ui/NodeIcons';
@@ -94,6 +96,8 @@ const NODE_TYPES: {
 ];
 
 export default function Sidebar() {
+    const isCompact = useCompactLayout();
+    const [mobileOpen, setMobileOpen] = useState(false);
     const sidebarOpen = useUiStore((s) => s.sidebarOpen);
     const toggleSidebar = useUiStore((s) => s.toggleSidebar);
     const selectNode = useUiStore((s) => s.selectNode);
@@ -123,6 +127,7 @@ export default function Sidebar() {
             x = 200;
             y = 200;
         }
+        if (isCompact) setMobileOpen(false);
         const newId = addNode(type as FlowNodeData['type'], { x, y });
         setTimeout(() => selectNode(newId), 50);
 
@@ -161,10 +166,14 @@ export default function Sidebar() {
         e.dataTransfer.effectAllowed = 'move';
     };
 
-    if (!sidebarOpen) {
+    const open = isCompact ? mobileOpen : sidebarOpen;
+    const toggle = isCompact ? () => setMobileOpen((value) => !value) : toggleSidebar;
+
+    if (!open) {
         return (
             <button
-                onClick={toggleSidebar}
+                onClick={toggle}
+                aria-label={t('sidebar.toggle')}
                 className="fixed left-2 top-24 z-sticky rounded-lg border border-glass-border bg-surface p-2 text-fg/60 shadow-lg backdrop-blur-xl hover:bg-fg/10 hover:text-fg/90"
             >
                 <NodeIcon name="menu" size={16} />
@@ -181,17 +190,21 @@ export default function Sidebar() {
         );
     });
 
-    return (
-        <div className="flex min-w-[220px] max-w-[280px] flex-1 flex-col border-r border-outline-variant bg-surface-panel-docked backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-outline-variant px-4 py-3">
-                <h2 className="text-sm font-bold text-fg/80">{t('sidebar.nodes')}</h2>
-                <button
-                    onClick={toggleSidebar}
-                    className="text-fg/50 transition-colors hover:text-fg/60"
-                >
-                    <NodeIcon name="close" size={14} />
-                </button>
-            </div>
+    const content = (
+        <div
+            className={`flex min-h-0 flex-col bg-surface-panel-docked backdrop-blur-xl ${isCompact ? 'w-full' : 'min-w-[220px] max-w-[280px] flex-1 border-r border-outline-variant'}`}
+        >
+            {!isCompact && (
+                <div className="flex items-center justify-between border-b border-outline-variant px-4 py-3">
+                    <h2 className="text-sm font-bold text-fg/80">{t('sidebar.nodes')}</h2>
+                    <button
+                        onClick={toggleSidebar}
+                        className="text-fg/50 transition-colors hover:text-fg/60"
+                    >
+                        <NodeIcon name="close" size={14} />
+                    </button>
+                </div>
+            )}
 
             {/* Поиск по блокам */}
             <div className="border-b border-outline-variant px-3 py-2">
@@ -264,5 +277,13 @@ export default function Sidebar() {
                 </div>
             </div>
         </div>
+    );
+
+    return isCompact ? (
+        <Modal title={t('sidebar.nodes')} onClose={() => setMobileOpen(false)} maxWidth="sm">
+            {content}
+        </Modal>
+    ) : (
+        content
     );
 }

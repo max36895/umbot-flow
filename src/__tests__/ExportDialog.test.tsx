@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
 import ExportDialog from '../components/Toolbar/ExportDialog';
 import useFlowStore from '../store/flowStore';
 import useUiStore from '../store/uiStore';
@@ -51,6 +51,11 @@ const UM13_DEMO: FlowDocument = {
     edges: [{ from: 'welcome', to: 'end_um13', type: 'next' }],
 } as unknown as FlowDocument;
 
+afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+});
+
 beforeEach(() => {
     useUiStore.setState({ exportDialogOpen: true, selectedNodeId: null });
     useFlowStore.getState().clearHistory();
@@ -79,4 +84,42 @@ describe('ExportDialog: подсказка про учебное демо', () =
         render(<ExportDialog />);
         expect(screen.queryByText(/учебный пример/i)).not.toBeInTheDocument();
     });
+});
+
+describe('ExportDialog: имя файла', () => {
+    it.each(['ru', 'en'] as const)(
+        'скачивает файл с именем из кнопки и CLI-команды (%s)',
+        (locale) => {
+            setLocale(locale);
+            useFlowStore.getState().fromJSON({
+                ...UM13_DEMO,
+                name: 'My pizza bot!',
+                nodes: UM13_DEMO.nodes.filter((n) => n.id !== 'orphan'),
+            });
+            const createUrl = vi.fn(() => 'blob:flow');
+            const revokeUrl = vi.fn();
+            vi.stubGlobal(
+                'URL',
+                Object.assign(class extends URL {}, {
+                    createObjectURL: createUrl,
+                    revokeObjectURL: revokeUrl,
+                }),
+            );
+            const downloads: string[] = [];
+            vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+                this: HTMLAnchorElement,
+            ) {
+                downloads.push(this.download);
+            });
+            render(<ExportDialog />);
+            const button = screen.getByRole('button', { name: /My_pizza_bot_\.json/ });
+            expect(
+                screen.getByText('npx umbot create from-flow My_pizza_bot_.json --output ./my-bot'),
+            ).toBeInTheDocument();
+            fireEvent.click(button);
+            expect(downloads).toEqual(['My_pizza_bot_.json']);
+            expect(createUrl).toHaveBeenCalledOnce();
+            expect(revokeUrl).toHaveBeenCalledWith('blob:flow');
+        },
+    );
 });

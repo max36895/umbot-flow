@@ -1,5 +1,6 @@
 export default {
     // Sidebar
+    'sidebar.toggle': 'Blocks',
     'sidebar.nodes': 'BLOCKS',
     'sidebar.command.label': 'Command',
     'sidebar.command.desc': 'Response to trigger words',
@@ -141,9 +142,9 @@ export default {
         'Not connected to the flow: {blocks}. These blocks will not be generated in the project — the CLI only builds handlers for blocks reached by an edge or a button with a target. Connect them if your bot needs them.',
     'export.warningsTitle': 'How the bot will behave',
     'export.copyJson': 'Copy JSON',
-    'export.download': 'Download flow.json',
+    'export.download': 'Download {fileName}',
     'export.copied': 'Copied to clipboard',
-    'toast.exported': 'flow.json downloaded. The project is also auto-saved in your browser.',
+    'toast.exported': 'JSON file downloaded. The project is also auto-saved in your browser.',
     'export.nodes': 'blocks',
 
     // Status bar
@@ -155,7 +156,7 @@ export default {
     'export.nextSteps': 'What to do next?',
     'export.readyTitle': 'JSON is ready! How to run the bot:',
     'export.step1': 'Install Node.js (version 22 or later)',
-    'export.step2': 'Download flow.json and open a terminal in the folder with the file',
+    'export.step2': 'Download {fileName} and open a terminal in the folder with the file',
     'export.step3': 'Run this command:',
     'export.copyCommand': 'Copy command',
     'export.commandCopied': 'Command copied!',
@@ -196,7 +197,7 @@ export default {
         'Umbot Flow is a visual editor for creating bots based on the umbot framework. You create a bot by placing blocks on a canvas and connecting them. Then export a configuration and automatically generate a ready project with code.',
     'help.howToStart': 'How to start?',
     'help.howToStartDesc':
-        '1. Drag a "Command" block to the canvas\n2. Click it and fill in the trigger words (slots) and response text\n3. Add more blocks and connect them\n4. Click "Validate & Export" to download flow.json\n5. Run: npx umbot create from-flow flow.json --output ./my-bot',
+        '1. Drag a "Command" block to the canvas\n2. Click it and fill in the trigger words (slots) and response text\n3. Add more blocks and connect them\n4. Click "Validate & Export" to download the JSON file\n5. Copy the CLI command from the export dialog and run it in the folder with the downloaded file',
     'help.howItWorks': 'How it works?',
     'help.howItWorksDesc':
         'The editor creates a configuration → a special program generates a ready project with code.',
@@ -225,7 +226,7 @@ export default {
         'Use a "Step" block with the "Save to field" setting.\n\nExample: create a Step block, set "Save to" = "userName", and the user\'s response will be saved in the "userName" field. You can then reference it in other blocks using {{userName}}.',
     'help.exportTitle': 'Export project',
     'help.exportDesc':
-        'Click "Validate & Export" to download flow.json. Then run:\n\nnpx umbot create from-flow flow.json --output ./my-bot\n\nThis generates a complete umbot project with all the code you need.',
+        'Click "Validate & Export" to download the JSON file. Then copy the CLI command from the dialog and run it in the folder with the downloaded file.\n\nThis generates a complete umbot project with all the code you need.',
     'help.customTitle': 'Custom code',
     'help.customDesc':
         'Use "Action" blocks for HTTP requests and custom logic. Actions run in a safe mode — you can access user data and use built-in utilities, but cannot access the filesystem or network directly.',

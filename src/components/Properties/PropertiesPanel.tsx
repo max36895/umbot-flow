@@ -7,10 +7,13 @@ import { StepProps } from './StepProps';
 import { ConditionProps } from './ConditionProps';
 import { ActionProps } from './ActionProps';
 import { ResponseProps } from './ResponseProps';
+import { useCompactLayout } from '../../hooks/useCompactLayout';
+import { Modal } from '../ui/Modal';
 import { t } from '../../i18n';
 import { NodeIcon } from '../ui/NodeIcons';
 
 export default function PropertiesPanel() {
+    const isCompact = useCompactLayout();
     const selectedNodeId = useUiStore((s) => s.selectedNodeId);
     // Селектим конкретный узел — ре-рендер только при изменении этого узла
     const selectedNode = useFlowStore((s) =>
@@ -140,6 +143,7 @@ export default function PropertiesPanel() {
 
     // Если нет выбранной ноды
     if (!selectedNode) {
+        if (isCompact) return null;
         if (panelMode === 'floating') {
             return (
                 <div
@@ -174,7 +178,7 @@ export default function PropertiesPanel() {
     }
 
     // Свёрнутый вид
-    if (collapsed) {
+    if (collapsed && !isCompact) {
         const CollapsedContent = (
             <div className="flex flex-col items-center gap-2 border-b border-outline-variant py-3">
                 <button
@@ -228,22 +232,26 @@ export default function PropertiesPanel() {
             {/* Header */}
             <div
                 className="flex items-center justify-between border-b border-outline-variant px-4 py-3"
-                onMouseDown={panelMode === 'floating' ? handleMouseDown : undefined}
-                style={panelMode === 'floating' ? { cursor: 'move' } : undefined}
+                onMouseDown={!isCompact && panelMode === 'floating' ? handleMouseDown : undefined}
+                style={!isCompact && panelMode === 'floating' ? { cursor: 'move' } : undefined}
             >
                 <div className="flex items-center gap-2 min-w-0">
-                    <button
-                        onClick={() => setCollapsed(true)}
-                        className="flex-shrink-0 rounded-lg p-1.5 text-fg/55 transition-colors hover:bg-fg/10 hover:text-fg/70"
-                        title={t('props.collapse')}
-                    >
-                        <NodeIcon name="chevronRight" size={16} />
-                    </button>
+                    {!isCompact && (
+                        <button
+                            onClick={() => setCollapsed(true)}
+                            className="flex-shrink-0 rounded-lg p-1.5 text-fg/55 transition-colors hover:bg-fg/10 hover:text-fg/70"
+                            title={t('props.collapse')}
+                        >
+                            <NodeIcon name="chevronRight" size={16} />
+                        </button>
+                    )}
                     <div className="min-w-0">
                         <h2 className="flex items-center gap-2 truncate text-sm font-bold text-fg/90">
                             <span className="truncate">
-                                {typeLabel[selectedNode.type ?? ''] ??
-                                    selectedNode.type?.toUpperCase()}
+                                {isCompact
+                                    ? (selectedNode.data?.name as string)
+                                    : (typeLabel[selectedNode.type ?? ''] ??
+                                      selectedNode.type?.toUpperCase())}
                             </span>
                             {justSaved && (
                                 <span
@@ -265,24 +273,30 @@ export default function PropertiesPanel() {
                                 </span>
                             )}
                         </h2>
-                        <p className="truncate text-xs text-fg/55">
-                            {selectedNode.data?.name as string}
-                        </p>
+                        {!isCompact && (
+                            <p className="truncate text-xs text-fg/55">
+                                {selectedNode.data?.name as string}
+                            </p>
+                        )}
                     </div>
                 </div>
                 <div className="flex items-center gap-1">
-                    <button
-                        onClick={togglePanelMode}
-                        className="rounded-lg p-1.5 text-fg/55 transition-colors hover:bg-fg/10 hover:text-fg/70"
-                        title={
-                            panelMode === 'docked' ? t('props.floatingMode') : t('props.dockedMode')
-                        }
-                    >
-                        <NodeIcon
-                            name={panelMode === 'docked' ? 'panelFloating' : 'panelDocked'}
-                            size={16}
-                        />
-                    </button>
+                    {!isCompact && (
+                        <button
+                            onClick={togglePanelMode}
+                            className="rounded-lg p-1.5 text-fg/55 transition-colors hover:bg-fg/10 hover:text-fg/70"
+                            title={
+                                panelMode === 'docked'
+                                    ? t('props.floatingMode')
+                                    : t('props.dockedMode')
+                            }
+                        >
+                            <NodeIcon
+                                name={panelMode === 'docked' ? 'panelFloating' : 'panelDocked'}
+                                size={16}
+                            />
+                        </button>
+                    )}
                     <button
                         onClick={() => removeNode(selectedNode.id)}
                         className="flex-shrink-0 rounded-lg bg-error/15 px-2 py-1 text-xs text-error transition-colors hover:bg-error/25"
@@ -319,6 +333,17 @@ export default function PropertiesPanel() {
             </div>
         </>
     );
+
+    if (isCompact) {
+        return (
+            <Modal
+                title={typeLabel[selectedNode.type ?? ''] ?? ''}
+                onClose={() => useUiStore.getState().selectNode(null)}
+            >
+                {FullContent}
+            </Modal>
+        );
+    }
 
     if (panelMode === 'floating') {
         return (

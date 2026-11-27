@@ -150,6 +150,13 @@ Both MUST use the same VariableConfig component for consistency.
 - **Цвета рёбер** — через токены темы (`rgb(var(--fg-rgb) / …)`, `--success-rgb`, `--error-rgb`), адаптируются к теме.
 - **Тулбар** — иконки без текстовых подписей (осознанное решение, не добавлять текст, чтобы не перегружать).
 
+### Компактная компоновка и экспорт
+
+- `useCompactLayout` отслеживает ширину окна: ниже 768 px панели открываются поверх холста через `Modal`.
+- Мобильное раскрытие блоков локально для `Sidebar` и не меняет сохранённое десктопное `sidebarOpen`.
+- Без выбранного блока мобильная панель свойств не рендерится; режим docked/floating остаётся настройкой десктопа.
+- `getFlowFileName` — единое имя файла для обычного экспорта в Toolbar и ExportDialog; кнопка и CLI-команды показывают это же имя.
+
 ## State Management
 
 - **flowStore.ts** — nodes, edges, metadata, addNode, removeNode, duplicateNode, pasteNode, undo/redo, автосохранение в

@@ -1,3 +1,4 @@
+import { getFlowFileName } from '../../utils/flowFileName';
 import { useRef, useEffect, useCallback, useState } from 'react';
 import useFlowStore from '../../store/flowStore';
 import useUiStore from '../../store/uiStore';
@@ -149,12 +150,10 @@ export default function Toolbar() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        // Безопасное имя файла: латиница, цифры, - и _ (иначе ломается команда ниже)
-        const safeName = (metadata.name || 'flow').replace(/[^a-zA-Z0-9_-]+/g, '_');
-        a.download = `${safeName}.json`;
+        a.download = getFlowFileName(doc.name);
         a.click();
         URL.revokeObjectURL(url);
-    }, [toJSON, metadata.name]);
+    }, [toJSON]);
 
     const handleImportJSON = useCallback(
         (e: React.ChangeEvent<HTMLInputElement>) => {

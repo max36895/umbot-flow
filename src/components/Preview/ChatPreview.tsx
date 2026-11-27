@@ -112,7 +112,7 @@ export default function ChatPreview() {
 
     return (
         <div
-            className={`absolute bottom-6 right-4 z-preview flex h-[480px] w-80 flex-col rounded-xl border border-glass-border bg-surface-dim/95 shadow-[0_0_40px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-150 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+            className={`absolute bottom-6 right-4 z-preview flex h-[480px] max-h-[calc(100dvh-120px)] w-80 max-w-[calc(100%-2rem)] flex-col rounded-xl border border-glass-border bg-surface-dim/95 shadow-[0_0_40px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-150 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
         >
             <div className="flex items-center justify-between rounded-t-xl bg-gradient-to-r from-accent to-info px-4 py-2">
                 <span className="text-sm font-bold text-white">{t('preview.title')}</span>
