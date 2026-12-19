@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Проблемы разработки чат-ботов на TypeScript — Umbot Flow</title>
+    <meta
+        name="description"
+        content="Один код для 7 платформ, шаги и состояние, дедупликация вебхуков, рейт-лимиты, ReDoS-защита, тесты без сети и бенчмарки: что umbot решает из коробки."
+    />
+    <link rel="canonical" href="https://flow.maxim-m.ru/problems/" />
+    <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/problems/" />
+    <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/problems/" />
+    <meta
+        property="og:title"
+        content="Проблемы разработки чат-ботов на TypeScript — Umbot Flow"
+    />
+    <meta
+        property="og:description"
+        content="Один код для 7 платформ, шаги и состояние, дедупликация вебхуков, рейт-лимиты, ReDoS-защита, тесты без сети и бенчмарки: что umbot решает из коробки."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/problems/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+        property="og:image:alt"
+        content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария"
+    />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+        name="twitter:title"
+        content="Проблемы разработки чат-ботов на TypeScript — Umbot Flow"
+    />
+    <meta
+        name="twitter:description"
+        content="Один код для 7 платформ, шаги и состояние, дедупликация вебхуков, рейт-лимиты, ReDoS-защита, тесты без сети и бенчмарки: что umbot решает из коробки."
+    />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                        d="M5 7h5M5 12h9M5 17h13"
+                        stroke="#051015"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                    />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
+            <a href="/#features">Возможности</a>
+            <a href="/#how">Как работает</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Открыть редактор</span>
+                <span class="cta-short">В редактор</span>
+            </a>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="/">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Проблемы и решения</span>
+                </nav>
+                <h1>Проблемы разработки чат-ботов, которые umbot решает из коробки</h1>
+                <p class="subtitle">
+                    Telegraf, grammY, vk-io и yandex-dialogs-sdk — хорошие SDK для своей платформы.
+                    Но как только боту нужны несколько площадок, шаги и состояние, повторы
+                    вебхуков, 429 и лимиты сообщений, приходится собирать свой мини-фреймворк.
+                    Вот что в umbot уже готово — и где мы честно говорим: берите нативный SDK.
+                </p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Открыть редактор <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="#benchmarks">Цифры и замеры</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="pains">
+        <div class="block-head reveal">
+            <h2>Шесть проблем, которые обычно решаешь сам</h2>
+            <p>
+                Это не гипотезы — это повторяющиеся вопросы из поддержки и FAQ разработчиков
+                ботов. В нативном SDK каждую закрываете руками; в umbot — настройкой или парой
+                строк.
+            </p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                    </svg>
+                </span>
+                <h3>Один сценарий — семь платформ</h3>
+                <p>
+                    У Telegraf, grammY, vk-io, yandex-dialogs-sdk, viber-bot и max-bot-api разные
+                    апдейты, кнопки и клавиатуры. В umbot логика одна: команды, шаги, условия и
+                    ответы заполняют <strong>BotController</strong>, а адаптеры переводят его в
+                    Telegram, Алису, VK, Марусю, MAX, Viber и SmartApp.
+                </p>
+            </div>
+            <div class="feature reveal tone-step">
+                <span class="f-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" />
+                    </svg>
+                </span>
+                <h3>Шаги, формы, меню и состояние</h3>
+                <p>
+                    В нативных SDK диалог из шагов собирают из Scenes, conversations или Stage,
+                    а сессии хранят в своём store. В umbot встроены <strong>addStep</strong>,
+                    <strong>addForm</strong>, <strong>defineMenu</strong> и
+                    <strong>ctx.userData</strong> с ключом «пользователь + чат». Хранилище —
+                    память, файл, MongoDB или состояние платформы.
+                </p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
+                        <path d="M8.5 12l2.5 2.5 4.5-4.5" />
+                    </svg>
+                </span>
+                <h3>Повторы вебхуков и 429</h3>
+                <p>
+                    Платформа повторяет доставку, если не дождалась ответа, и отвечает 429 при
+                    всплеске. В umbot есть дедупликация доставок (<strong>deliveryDedup</strong>),
+                    <strong>rateLimiter</strong> на входящие, <strong>sendLimit</strong> и
+                    <strong>outboundRetry</strong> на исходящие с паузой по Retry-After. Повтор
+                    вернёт тот же ответ и не запустит обработчик дважды.
+                </p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="6" rx="2" />
+                        <rect x="4" y="14" width="16" height="6" rx="2" />
+                        <path d="M8 7h.01M8 17h.01M12 7h6M12 17h6" />
+                    </svg>
+                </span>
+                <h3>Несколько инстансов за балансировщиком</h3>
+                <p>
+                    Две реплики читают один <strong>userData</strong> и затирают шаги друг друга.
+                    В umbot очередь ходов и дедупликация выносятся через
+                    <strong>setCoordination({ deliveryDedup, turnQueue })</strong> — есть
+                    официальные пакеты для Redis и БД. В одном процессе всё работает из коробки.
+                </p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+                    </svg>
+                </span>
+                <h3>Регулярки не вешают сервер</h3>
+                <p>
+                    Слоты-регулярки — частая причина ReDoS. В umbot поиск идёт по хэш-таблице и
+                    индексу подстрок и почти не зависит от числа команд (0.9–1.9 мкс на 6–1000
+                    команд), <strong>re2</strong> подключается автоматически, а
+                    <strong>strict_prod</strong> отклоняет небезопасные выражения ещё на старте.
+                </p>
+            </div>
+            <div class="feature reveal tone-help">
+                <span class="f-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l7 4v5c0 4.5-3 7-7 8-4-1-7-3.5-7-8V7l7-4z" />
+                        <path d="M9 12l2 2 4-4" />
+                    </svg>
+                </span>
+                <h3>Тесты, лимиты платформ и LLM</h3>
+                <p>
+                    <strong>BotTest.simulate()</strong> и
+                    <strong>replayConversation()</strong> проверяют сценарий без сети. Тексты и
+                    клавиатуры режутся по лимитам платформ (Telegram/VK 4096, MAX 4000, Viber
+                    7000; MAX 30 рядов, Viber 24). Для LLM есть история сообщений, аккуратная
+                    обрезка контекста, бюджет токенов и <strong>streaming</strong> с делением
+                    длинного ответа.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Что ещё лежит в коробке</h2>
+            <p>
+                Помимо этого, в umbot из коробки — middleware и <code>beforeCommand</code>,
+                <code>defineAction</code> и <code>addEvent</code> для кнопок и событий,
+                локализация <code>createI18n</code>, NLU-извлечения (<code>getFio</code>,
+                <code>getDateTime</code>), карточки и вложения, <code>webhookHandle</code> для
+                Express-совместимых серверов и <code>webhookEvent</code> для serverless, а для
+                локальной проверки — <code>startPolling</code>. Всё на TypeScript, с тестами без
+                сети и конформанс-китом для адаптеров.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="benchmarks">
+        <div class="block-head reveal">
+            <h2>Цифры: что значит «быстрее» на самом деле</h2>
+            <p>
+                Мы измеряем CPU и память на один апдейт — то, сколько трафика выдержит одно ядро
+                и сколько мусора получит сборщик. Микроволновку и холодильник мы не тестировали,
+                но запас там, где нативные фреймворки начинают строить цепочки middleware, у
+                umbot остаётся почти плоским.
+            </p>
+        </div>
+        <div class="table-scroll reveal" tabindex="0" role="region" aria-labelledby="bench-caption">
+            <table class="compare-table">
+                <caption class="visually-hidden" id="bench-caption">
+                    Сравнение скорости и памяти umbot, grammY и Telegraf на Telegram-апдейтах
+                </caption>
+                <thead>
+                <tr>
+                    <th scope="col">Сценарий</th>
+                    <th scope="col" class="col-us">
+                        umbot
+                        <span class="th-sub">время / память на апдейт</span>
+                    </th>
+                    <th scope="col">
+                        grammY 1.46
+                        <span class="th-sub">время / память на апдейт</span>
+                    </th>
+                    <th scope="col">
+                        Telegraf 4.16
+                        <span class="th-sub">время / память на апдейт</span>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th scope="row">50 команд, точное совпадение</th>
+                    <td class="col-us">1.1 мкс <span class="th-sub">2.2 КБ</span></td>
+                    <td>14.5 мкс <span class="th-sub">73.4 КБ</span></td>
+                    <td>18.8 мкс <span class="th-sub">97.2 КБ</span></td>
+                </tr>
+                <tr>
+                    <th scope="row">1000 команд, точное совпадение</th>
+                    <td class="col-us">1.0 мкс <span class="th-sub">2.2 КБ</span></td>
+                    <td>301.0 мкс <span class="th-sub">73.9 КБ</span></td>
+                    <td>375.8 мкс <span class="th-sub">118.6 КБ</span></td>
+                </tr>
+                <tr>
+                    <th scope="row">1000 команд, регулярка</th>
+                    <td class="col-us">3.5 мкс <span class="th-sub">5.0 КБ</span></td>
+                    <td>354.4 мкс <span class="th-sub">73.9 КБ</span></td>
+                    <td>433.7 мкс <span class="th-sub">118.6 КБ</span></td>
+                </tr>
+                <tr>
+                    <th scope="row">Поток: 1000 команд, 200 одновременно</th>
+                    <td class="col-us">
+                        678 320 RPS
+                        <span class="th-sub">p99 444 мкс · GC 1.0%</span>
+                    </td>
+                    <td>
+                        307 RPS
+                        <span class="th-sub">p99 1.1 с · GC 63.9%</span>
+                    </td>
+                    <td>
+                        207 RPS
+                        <span class="th-sub">p99 1.8 с · GC 66.2%</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="table-note reveal">
+            Прогон umbot 3.1.4 (методика v4): AMD Ryzen 5 5600G, 32 ГБ ОЗУ, Windows 10, Node.js
+            24, без re2. В замер входит только роутинг — сеть, БД и бизнес-логика снаружи;
+            конкуренты в стенде являются роутерами, а umbot дополнительно создаёт контроллер, NLU
+            и состояние. На 10–50 командах разница в микросекунды пользователю не видна: выигрыш
+            — в большом каталоге команд, потоке и экономии памяти под GC. Полная методика и
+            цифры по остальным платформам —
+            <a
+                href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/BENCHMARKS"
+                rel="noopener"
+                >в документации umbot</a
+            >, код стендов —
+            <a href="https://github.com/max36895/umbot" rel="noopener">в репозитории</a>.
+        </p>
+        <div class="prose reveal">
+            <p>
+                На остальных платформах картина похожая: Алиса — 13 побед из 13 против
+                yandex-dialogs-sdk, Viber — 13 из 13 против viber-bot, MAX — 12 из 13 против
+                max-bot-api, VK — 11 побед и 2 паритета против vk-io. Паритеты — на маленьких
+                базах в 6 команд: мы не пишем, что выигрываем абсолютно везде.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="flow">
+        <div class="block-head reveal">
+            <h2>Как этим воспользоваться без кода</h2>
+            <p>
+                Umbot Flow — визуальный редактор поверх umbot. Сценарий собирается блоками на
+                холсте, превью моделирует сгенерированного бота, а валидация ловит ошибки схемы,
+                графа и правил umbot 3.2 ещё до экспорта.
+            </p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Соберите сценарий</h3>
+                <p>
+                    Команды, шаги ввода, условия, действия и ответы соединяются рёбрами на
+                    холсте. Платформы включаются в настройках сценария.
+                </p>
+            </div>
+            <div class="step reveal">
+                <h3>Проверьте в превью</h3>
+                <p>
+                    Превью повторяет семантику CLI umbot: слоты, ожидание на шагах, переменные,
+                    кнопки, условия и HTTP-действия.
+                </p>
+            </div>
+            <div class="step reveal">
+                <h3>Экспортируйте flow.json</h3>
+                <p>
+                    Редактор проверит схему и граф и отдаст открытый JSON-формат, который можно
+                    править вручную и хранить в git.
+                </p>
+            </div>
+            <div class="step reveal">
+                <h3>Запустите проект</h3>
+                <p>
+                    <code>npx umbot create from-flow flow.json --output ./my-bot</code> развернёт
+                    TypeScript-проект для выбранных платформ; останется указать токены в
+                    <code>.env</code> и запустить на своём сервере или облачной функции.
+                </p>
+            </div>
+        </div>
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
+                />
+            </picture>
+            <figcaption>Редактор Umbot Flow: палитра блоков, холст со сценарием и панель инструментов</figcaption>
+        </figure>
+        <div class="prose reveal">
+            <p>
+                На выходе — открытый TypeScript-проект: адаптеры подключаются в одном месте,
+                сценарий лежит в <code>flow.json</code>, код можно версионировать и дополнять.
+                Редактор факультативен: umbot — обычный npm-пакет, и его можно использовать
+                напрямую в коде. Быстрый старт —
+                <a href="/docs/quick-start/">в документации Umbot Flow</a>, формат конфигурации —
+                <a href="/docs/json-format/">в спецификации flow.json</a>, сравнение с облачными
+                конструкторами — <a href="/compare/">на отдельной странице</a>.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container">
+        <div class="block-head reveal">
+            <h2>Честно: когда что выбрать</h2>
+            <p>Мы не утверждаем, что umbot нужен всем. Вот где нативные SDK выигрывают.</p>
+        </div>
+        <div class="choice-grid">
+            <div class="feature reveal tone-action">
+                <h3>Нативный SDK — если</h3>
+                <ul class="plain-list">
+                    <li>бот на одну платформу и десяток команд — Telegraf или grammY хватит, разница в микросекунды пользователю не важна;</li>
+                    <li>нужны специфичные методы платформы: опросы, платежи, стикеры, реакции, произвольный APL — их вызывают через API-клиент или свой код;</li>
+                    <li>нужны плагины Telegraf или grammY (conversations, menu, hydrate) — они не переносятся;</li>
+                    <li>нужен Slack, WhatsApp или LINE: официальных адаптеров нет (Slack — отдельным пакетом, для остальных — свой адаптер);</li>
+                    <li>нет своего сервера или Node.js — облачный конструктор проще.</li>
+                </ul>
+            </div>
+            <div class="feature reveal tone-response">
+                <h3>Umbot Flow + umbot — если</h3>
+                <ul class="plain-list">
+                    <li>один сценарий для 2+ платформ: Telegram, Алиса, VK, Маруся, MAX, Viber, SmartApp;</li>
+                    <li>нужны шаги, формы, меню и состояние с ключом «пользователь + чат»;</li>
+                    <li>бот работает под нагрузкой: много команд, повторы вебхуков, 429, несколько инстансов;</li>
+                    <li>нужен открытый TypeScript-код на своём сервере или облачной функции;</li>
+                    <li>хотите собрать сценарий визуально, а сложные места дописать кодом.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Чем umbot отличается от Telegraf и grammY?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Telegraf и grammY — SDK для Telegram: они дают роутинг и обёртки над API,
+                        а состояние, шаги, ретраи и мультиплатформенность вы собираете сами.
+                        umbot — мультиплатформенный фреймворк: один обработчик и контроллер для
+                        семи платформ, встроенные шаги, формы, состояние, дедупликация вебхуков,
+                        рейт-лимиты и защита от ReDoS. При этом на каталоге 50–1000 команд его
+                        роутинг в бенчмарках на порядки быстрее.
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли один сценарий использовать в Telegram и Алисе?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Да. Логика в BotController общая, а адаптеры переводят текст, кнопки,
+                        карточки и TTS в формат каждой платформы. В Umbot Flow платформы
+                        выбираются в настройках, а из flow.json CLI генерирует проект с нужными
+                        адаптерами.
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Что уже готово из коробки для вебхуков и высокой нагрузки?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Дедупликация доставок (по умолчанию 10 000 записей и час жизни),
+                        rateLimiter на входящие, sendLimit и outboundRetry на исходящие с учётом
+                        Retry-After, а для нескольких реплик — setCoordination с очередью ходов и
+                        общей дедупликацией через Redis или БД.
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Нужен ли сервер и какой Node.js?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Редактор работает в браузере, а сгенерированный проект для umbot 3.2
+                        требует Node.js 24+ на вашем сервере или VPS (или облачной функции через
+                        webhookEvent). Токены и данные остаются у вас; никаких подписок.
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Umbot Flow и umbot — это одно и то же?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Нет. umbot — open-source TypeScript-фреймворк и CLI; Umbot Flow —
+                        визуальный редактор, который собирает flow.json и одной командой CLI
+                        разворачивает проект. Фреймворк можно использовать и без редактора, чисто
+                        кодом.
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Это бесплатно?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Да: редактор и umbot — open-source под лицензией MIT. Платите только за
+                        хостинг бота, если он вам нужен; редактор работает в браузере без
+                        регистрации.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Хватит склеивать одно и то же на каждом SDK</h2>
+            <p>
+                Соберите сценарий в Umbot Flow и получите открытый TypeScript-проект на umbot —
+                без подписок и чёрного ящика.
+            </p>
+            <a class="btn-primary" href="/app">Открыть редактор →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · открытый код на
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="/docs/faq/">FAQ</a>
+            <a href="/en/">English</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Главная",
+                "item": "https://flow.maxim-m.ru/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Проблемы и решения",
+                "item": "https://flow.maxim-m.ru/problems/"
+            }
+        ]
+    }
+</script>
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Чем umbot отличается от Telegraf и grammY?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Telegraf и grammY — SDK для Telegram: они дают роутинг и обёртки над API, а состояние, шаги, ретраи и мультиплатформенность вы собираете сами. umbot — мультиплатформенный фреймворк: один обработчик и контроллер для семи платформ, встроенные шаги, формы, состояние, дедупликация вебхуков, рейт-лимиты и защита от ReDoS. При этом на каталоге 50–1000 команд его роутинг в бенчмарках на порядки быстрее."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Можно ли один сценарий использовать в Telegram и Алисе?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Да. Логика в BotController общая, а адаптеры переводят текст, кнопки, карточки и TTS в формат каждой платформы. В Umbot Flow платформы выбираются в настройках, а из flow.json CLI генерирует проект с нужными адаптерами."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Что уже готово из коробки для вебхуков и высокой нагрузки?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Дедупликация доставок (по умолчанию 10 000 записей и час жизни), rateLimiter на входящие, sendLimit и outboundRetry на исходящие с учётом Retry-After, а для нескольких реплик — setCoordination с очередью ходов и общей дедупликацией через Redis или БД."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Нужен ли сервер и какой Node.js?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Редактор работает в браузере, а сгенерированный проект для umbot 3.2 требует Node.js 24+ на вашем сервере или VPS (или облачной функции через webhookEvent). Токены и данные остаются у вас; никаких подписок."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Umbot Flow и umbot — это одно и то же?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Нет. umbot — open-source TypeScript-фреймворк и CLI; Umbot Flow — визуальный редактор, который собирает flow.json и одной командой CLI разворачивает проект. Фреймворк можно использовать и без редактора, чисто кодом."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Это бесплатно?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Да: редактор и umbot — open-source под лицензией MIT. Платите только за хостинг бота, если он вам нужен; редактор работает в браузере без регистрации."
+                }
+            }
+        ]
+    }
+</script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>
