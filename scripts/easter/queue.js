@@ -76,7 +76,6 @@ function issueCertificate() {
         description: 'Справка хранилища о проживании. Выдана окном №13 за упорство в очереди.',
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'prod',
         isLocalStorage: true,
         fallback: { text: 'Справка действительна. Спорить с окном бесполезно.' },
         welcome: { text: '', buttons: [] },

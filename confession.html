@@ -15,11 +15,11 @@
         <meta property="og:title" content="Исповедальня UM-13 — узнай своего внутреннего бота" />
         <meta
             property="og:description"
-            content="6 вопросов — и у тебя есть собственный бот, собранный из твоих ответов."
+            content="Бот задаст вам 6 честных вопросов и соберёт вашего внутреннего бота — настоящий flow.json, который можно открыть в редакторе или скачать. Бесплатно, без логов."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://flow.maxim-m.ru/confession/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
@@ -31,9 +31,9 @@
         <link rel="stylesheet" href="/src/landing-fonts.css" />
         <link rel="stylesheet" href="/styles/easter/terminal.css" />
         <link rel="stylesheet" href="/styles/easter/confession.css" />
-        <link rel="stylesheet" href="/styles/um13-ghost.css" />
     </head>
     <body>
+        <h1 class="visually-hidden">Исповедальня UM-13 — узнай своего внутреннего бота</h1>
         <div class="crt-head">
             <span>um13 · режим «исповедь» · приватно: всё остаётся в этой вкладке</span>
             <span class="sig">связь: личная ▮▮▮▮▯</span>
@@ -56,7 +56,7 @@
         </div>
 
         <div class="result" id="result">
-            <h3>▌ ваш внутренний бот · собран честно</h3>
+            <h2>▌ ваш внутренний бот · собран честно</h2>
             <div class="map" id="map"></div>
             <div class="result-actions">
                 <button class="btn btn-primary" id="open-in-editor">Открыть в редакторе ⟶</button>
@@ -85,7 +85,7 @@
         </div>
 
         <script type="module" src="/scripts/easter/confession.js"></script>
-        <script src="/um13-ghost.js?v=5" defer></script>
-        <script src="/metrika.js" async></script>
+        <script type="module" src="/scripts/ghost-loader.js"></script>
+        <script src="/metrika.js?v=1" async></script>
     </body>
 </html>

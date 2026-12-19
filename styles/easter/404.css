@@ -4,7 +4,7 @@
     --surface: #12121a;
     --fg: #e8e8ef;
     --fg-dim: rgba(232, 232, 239, 0.55);
-    --fg-faint: rgba(232, 232, 239, 0.38);
+    --fg-faint: rgba(232, 232, 239, 0.56);
     --accent: #00f0ff;
     --node-start: #22c55e;
     --node-condition: #ff0055;
@@ -961,5 +961,16 @@ footer a:hover {
     }
     50% {
         box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+    }
+}
+
+/* Уважение к prefers-reduced-motion: бесконечные декоративные анимации отключаем */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
     }
 }

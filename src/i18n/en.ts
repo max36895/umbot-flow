@@ -320,7 +320,6 @@ export default {
     'db.typeFile': 'File',
     'db.typeMongo': 'MongoDB',
     'db.typeNone': 'None',
-    'db.mode': 'Bot mode',
     'db.localStorage': 'Local storage',
     'db.localStorageDesc': 'Save user data in localStorage',
     'db.tokens': 'Platform tokens',
@@ -358,6 +357,9 @@ export default {
     'condition.false': 'No',
     'condition.trueText': 'Text if yes',
     'condition.falseText': 'Text if no',
+    'condition.target': 'On true, go to block',
+    'condition.targetHint':
+        'The bot will jump to the selected block; the true-branch text and the normal link after this block are not used in this case (this is how the CLI works).',
 
     // Condition presets
     'condition.preset.isEmpty': 'Field is empty',
@@ -521,12 +523,32 @@ export default {
         'Block "{name}" is not connected to any other block. Connect it or delete it.',
     'validation.v.blockCycle':
         'Cycle without a step: {path}. Responses, actions and conditions run immediately without waiting for the user, so this cycle never stops (the CLI will refuse to generate the bot). Break the cycle with a Step.',
+    'validation.v.dupPlatform':
+        'Platform "{platform}" is selected twice. The CLI rejects such a file — keep each platform in the list once.',
+    'validation.v.invalidRegexSlot':
+        'Block "{name}": slot "{slot}" is not a valid regular expression. Fix it or turn off pattern mode.',
+    'validation.v.condTargetInvalid':
+        'The condition points to block "{id}" which does not exist or is not a Step/Command. The CLI understands condition jumps only to a step or a command.',
+    'validation.v.invalidEnvName':
+        'Block "{name}": {{env.{env}}} is not a valid environment variable name (letters, digits, _; cannot start with a digit).',
+    'validation.v.restrictedEnvName':
+        'Block "{name}": {{env.{env}}} is a platform or DB secret and is not available to the scenario (the CLI rejects the file). Use {{env.HTTP_…}}.',
+    'validation.v.httpUrlOrigin':
+        'Block "{name}": the variable {variable} is used in the URL server address. Scenario variables are allowed only in the path and query after the host; set the server address as text or {{env.NAME}}.',
+    'validation.v.unsafeVarName':
+        'Block "{name}": the variable name "{var}" uses a reserved prototype property (__proto__, constructor, prototype) — the CLI rejects such a file.',
+    'validation.v.unsafeVarRef':
+        'Block "{name}": the substitution {{{ref}}} uses a reserved prototype property — the CLI rejects such a file.',
     'validation.w.multipleNext':
         '"{name}" has {count} outgoing links. The bot runs all of them at once, in a single message. To let the user choose, put a Step after the block and branch with Conditions.',
     'validation.w.buttonsWithoutText':
         '"{name}" has buttons but no reply text: Telegram will not send such a message (the buttons are lost), Alice gets an empty reply. Add some text.',
     'validation.w.commandTextHidden':
         'The text of command "{name}" will not be sent: the linked block "{block}" sets its own text (this is how the CLI generates it). Move the text into "{block}".',
+    'validation.w.maxButtonsLimit':
+        '"{name}" has {count} buttons — more than the MAX limit ({limit} rows, one button per row). The platform will drop the extra buttons. Split the menu into several messages.',
+    'validation.w.viberButtonsLimit':
+        '"{name}" has {count} buttons — more than the Viber limit ({limit} rows, one button per row). The platform will drop the extra buttons. Split the menu into several messages.',
 
     // Variables modal
     'vars.comment': 'Comment',
@@ -539,14 +561,9 @@ export default {
     'settings.title': 'Bot settings',
     'settings.dbTypeHelp':
         'Where the bot stores user data between sessions.\n\n• File — simplest option, saved next to the bot. Good to start.\n• MongoDB — external database. Needed for many users. Requires MongoDB installed.\n• None — data is not saved between restarts.',
-    'settings.modeHelp':
-        'dev — development mode with verbose logs.\nprod — production mode.\nstrict_prod — like prod, but unsafe regular expressions (ReDoS risk) in slots are rejected instead of only logged. Recommended for production.\nThe mode goes into the generated project (bot.setAppMode).',
     'settings.localStorageHelp':
         'Save user answers to local storage. When off — variables are lost between runs.',
     'settings.goToNode': 'Go to {name}',
-    'settings.mode.dev': 'Development (dev)',
-    'settings.mode.prod': 'Production (prod)',
-    'settings.mode.strict_prod': 'Strict production (strict_prod)',
 
     // Condition node / props
     'condition.preview': 'Condition',

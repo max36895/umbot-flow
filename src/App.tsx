@@ -54,21 +54,29 @@ export default function App() {
     // show() НЕ показывает сразу: он только снимает запрет — в editor-режиме
     // призрак всё равно приходит лишь после 30с тишины (editorLoop).
     useEffect(() => {
-        const env = (window as unknown as { __UM13_ENV__?: { setBusy: (b: boolean) => void } })
-            .__UM13_ENV__;
-        env?.setBusy(
-            previewOpen ||
-                exportDialogOpen ||
-                helpOpen ||
-                botSettingsOpen ||
-                paletteOpen ||
-                konamiActive,
-        );
-        const g = (window as unknown as { UM13Ghost?: { hide(): void; show(): void } }).UM13Ghost;
-        if (!g) return;
-        if (konamiActive) g.hide();
-        else g.show(); // снимает запрет hide(); в editor НЕ материализует —
-        // show() понимает режим: после Konami призрак снова придёт по простою
+        const sync = () => {
+            const env = (window as unknown as { __UM13_ENV__?: { setBusy: (b: boolean) => void } })
+                .__UM13_ENV__;
+            env?.setBusy(
+                previewOpen ||
+                    exportDialogOpen ||
+                    helpOpen ||
+                    botSettingsOpen ||
+                    paletteOpen ||
+                    konamiActive,
+            );
+            const g = (window as unknown as { UM13Ghost?: { hide(): void; show(): void } })
+                .UM13Ghost;
+            if (!g) return;
+            if (konamiActive) g.hide();
+            else g.show(); // снимает запрет hide(); в editor НЕ материализует —
+            // show() понимает режим: после Konami призрак снова придёт по простою
+        };
+        sync();
+        // Призрак грузится лениво (ghost-loader): пересинхронизируем состояние,
+        // когда его скрипт подключился, чтобы ранний setBusy/hide не потерялся.
+        window.addEventListener('um13:ghost-ready', sync);
+        return () => window.removeEventListener('um13:ghost-ready', sync);
     }, [previewOpen, exportDialogOpen, helpOpen, botSettingsOpen, paletteOpen, konamiActive]);
 
     // StrictMode монтирует эффекты дважды: autoLoad во втором проходе вернул бы

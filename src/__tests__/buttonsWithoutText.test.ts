@@ -16,7 +16,6 @@ function makeDoc(nodes: FlowNodeData[], edges: FlowEdge[] = []): FlowDocument {
         description: '',
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'prod',
         isLocalStorage: true,
         nodes,
         edges,

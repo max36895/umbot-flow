@@ -162,6 +162,7 @@ export function CommandProps({ nodeId }: Props) {
                         <ConditionEditor
                             conditions={data.conditions ?? []}
                             onChange={(conditions) => update({ conditions })}
+                            excludeId={data.id}
                         />
                     </Field>
                 }

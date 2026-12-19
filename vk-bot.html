@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Конструктор ботов для VK без кода — Umbot Flow</title>
+    <meta name="description" content="Соберите бота для сообщества VK из блоков: кнопки, шаги, условия и HTTP-запросы. Визуальный редактор Umbot Flow бесплатен, а код остаётся у вас." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/vk-bot/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/vk-bot/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/vk-bot/" />
+    <meta property="og:title" content="Конструктор ботов для VK без кода — Umbot Flow" />
+    <meta property="og:description" content="Соберите бота для сообщества VK из блоков: кнопки, шаги, условия и HTTP-запросы. Визуальный редактор Umbot Flow бесплатен, а код остаётся у вас." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/vk-bot/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Конструктор ботов для VK без кода — Umbot Flow" />
+    <meta name="twitter:description" content="Соберите бота для сообщества VK из блоков: кнопки, шаги, условия и HTTP-запросы. Визуальный редактор Umbot Flow бесплатен, а код остаётся у вас." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
+            <a href="/#features">Возможности</a>
+            <a href="/#how">Как работает</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Открыть редактор</span>
+                <span class="cta-short">В редактор</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="/">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>VK-бот</span>
+                </nav>
+                <h1>Конструктор чат-ботов для VK</h1>
+                <p class="subtitle">Бот для сообщества ВКонтакте: отвечает на сообщения, принимает заявки, выдаёт меню кнопками и подключается к CRM. Соберите сценарий визуально и разверните на своём сервере.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Открыть редактор <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/quick-start/">Быстрый старт</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="features">
+        <div class="block-head reveal">
+            <h2>Что вы получаете</h2>
+            <p>Блоки, кнопки, переменные, ветвления и HTTP-запросы — всё, что нужно настоящему боту, без написания кода сценария.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Диалоги и кнопки для сообщества</h3>
+                <p>Команды, шаги, условия и кнопки: меню, ответы на вопросы, запись в переменную. Сценарий собирается мышкой, без ручного кода.</p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Переменные и ветки</h3>
+                <p>Сохраняйте выбор пользователя в переменные и ведите диалог по разным веткам. Подставляйте значения в ответы через <code>{{переменная}}</code>.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>HTTP-запросы к CRM</h3>
+                <p>Блок «Действие» отправляет заявку во внешний API или CRM, а ответ сохраняет в переменную для подтверждения.</p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 8l6 4-6 4V8z" /></svg></span>
+                <h3>Превью до запуска</h3>
+                <p>Проверьте сценарий в чате превью: команды, кнопки, условия и переменные работают так же, как в сгенерированном боте.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Экспорт и TypeScript</h3>
+                <p>Редактор проверяет схему и граф, отдаёт flow.json, а CLI umbot превращает его в TypeScript-проект на вашем сервере.</p>
+            </div>
+            <div class="feature reveal tone-step">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg></span>
+                <h3>Не только VK</h3>
+                <p>Тот же сценарий можно запустить в Telegram, Алисе и других платформах — подробнее на странице <a href="/multiplatform-bot/">мультиплатформенного бота</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="how">
+        <div class="block-head reveal">
+            <h2>Как это собрать</h2>
+            <p>Четыре шага от идеи до бота, работающего на вашем сервере.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Соберите сценарий бота</h3>
+                <p>Добавьте команды для меню и частых вопросов, шаги для заявки, условия для ветвления и кнопки для навигации. В редакторе сразу видно структуру диалога.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Проверьте в превью</h3>
+                <p>Напишите сообщения в превью и проверьте все ветки. Ошибки конфигурации подсвечиваются на блоках до экспорта.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Экспортируйте flow.json</h3>
+                <p>Нажмите «Проверить и экспортировать». Редактор проверит пустые ответы, дубли имён и висячие рёбра и отдаст файл конфигурации.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Запустите на сервере</h3>
+                <p>Выполните <code>npx umbot create from-flow flow.json --output ./vk-bot</code>, укажите токен сообщества в <code>.env</code>, установите зависимости и запустите проект на Node.js 24+.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
+                />
+            </picture>
+            <figcaption>Редактор Umbot Flow: палитра блоков, холст со сценарием и панель инструментов</figcaption>
+        </figure>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Что можно сделать боту сообщества VK</h2>
+            <p>
+                Типовые задачи собираются из блоков без программирования: меню с кнопками,
+                ответы на частые вопросы, приём заявки с сохранением имени и телефона,
+                распределение обращений по веткам условий и передача заявки во внешний API
+                через HTTP-блок. Тексты и кнопки правятся в панели свойств, а структура диалога
+                видна на холсте целиком.
+            </p>
+            <ul>
+                <li>Меню сообщества: кнопки «Услуги», «Цены», «Записаться», «Оператор».</li>
+                <li>Заявка: шаги собирают имя и контакт, действие отправляет их в CRM.</li>
+                <li>FAQ: команды и ветвления по ключевым словам.</li>
+                <li>Квиз или опрос: счёт в переменной и ветки по ответам.</li>
+            </ul>
+
+            <h2>Один сценарий — несколько платформ</h2>
+            <p>
+                Логика бота не привязана к VK: тот же <code>flow.json</code> можно
+                сгенерировать для Telegram, Алисы, Маруси, MAX, Viber и SmartApp. Это удобно,
+                если сообщество VK — только одна из точек входа, а сценарий должен быть общим.
+                Подробнее — на странице
+                <a href="/multiplatform-bot/">«Мультиплатформенный чат-бот»</a>.
+            </p>
+
+            <h2>Кому подходит такой бот</h2>
+            <p>
+                Визуальный сценарий удобен небольшим командам и предпринимателям, которым
+                нужен бот для сообщества без найма разработчика на каждый шаг: администрировать
+                меню, отвечать на типовые вопросы, собирать заявки и передавать их в CRM.
+                Когда логика станет сложнее, сгенерированный TypeScript-проект можно
+                открыть в редакторе кода и дописать нужные интеграции.
+            </p>
+            <p>
+                Если бот нужен сразу в нескольких местах — в сообществе VK, Telegram и
+                голосовом навыке, — начните с общего сценария. Один набор блоков и переменных
+                упрощает поддержку: правку текста или ветки вы вносите один раз, а затем
+                заново экспортируете проект. Для типовых задач достаточно демо-сценария,
+                который открывается в редакторе: замените тексты и команды под свои услуги.
+            </p>
+
+            <h2>Что проверить перед запуском</h2>
+            <p>
+                Пройдите диалог в превью по всем веткам: меню должно открываться с нужной
+                команды, шаги — сохранять контакты и выбранную услугу, условие — вести в
+                правильную ветку, а HTTP-действие — получать корректный ответ. Если
+                пользователь написал что-то не по сценарию, сработает блок ответа по
+                умолчанию — задайте для него понятную подсказку.
+            </p>
+
+            <h2>Как устроен запуск</h2>
+            <p>
+                Сгенерированный проект — обычный TypeScript на фреймворке umbot: его можно
+                читать, версионировать в git и дописывать. Токены платформы хранятся в
+                <code>.env</code> на вашем сервере, данные пользователей — у вас (файл или
+                MongoDB). Редактор работает в браузере и не требует установки.
+            </p>
+            <pre><code>npx umbot create from-flow flow.json --output ./vk-bot
+cd vk-bot
+npm install
+npm run build
+npm start</code></pre>
+            <p>
+                Сравнение с облачными конструкторами — <a href="/compare/">здесь</a>,
+                пошаговая инструкция — в <a href="/docs/quick-start/">быстром старте</a>.
+                Смотрите также: <a href="/telegram-bot/">бот для Telegram</a> и
+                <a href="/alice-skill/">навык для Алисы</a>.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Бесплатно ли создать бота для VK?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да, Umbot Flow бесплатен и открыт: редактор работает в браузере, а сгенерированный TypeScript-проект вы запускаете на своём сервере без подписки и тарифных лимитов.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Нужен ли свой сервер?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Для редактора сервер не нужен — он работает в браузере. Сгенерированный бот запускается на сервере или VPS с Node.js 24+, данные и токены остаются у вас.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Поддерживаются ли кнопки VK?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да, кнопки добавляются к ответам и приходят пользователю в сообщении. Кнопка без цели отправляет свой текст боту, кнопка-цель запускает связанный блок сценария.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли перенести бота из другого конструктора?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Автоматического импорта нет — сценарий собирается заново на холсте, зато дальше код и данные целиком ваши.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Где хранятся данные пользователей?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">В вашем проекте на вашем сервере — в файле или MongoDB. Редактор работает локально в браузере и не отправляет сценарий во внешний сервис.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Соберите бота для VK в редакторе</h2>
+            <p>Откройте демо-сценарий, соберите меню и заявки на холсте и получите TypeScript-проект для своего сервера.</p>
+            <a class="btn-primary" href="/app">Открыть редактор →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · открытый код на
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/problems/">Проблемы и решения</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="/docs/faq/">FAQ</a>
+            <a href="/en/">English</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "VK-бот",
+                        "item": "https://flow.maxim-m.ru/vk-bot/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Бесплатно ли создать бота для VK?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да, Umbot Flow бесплатен и открыт: редактор работает в браузере, а сгенерированный TypeScript-проект вы запускаете на своём сервере без подписки и тарифных лимитов."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Нужен ли свой сервер?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Для редактора сервер не нужен — он работает в браузере. Сгенерированный бот запускается на сервере или VPS с Node.js 24+, данные и токены остаются у вас."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Поддерживаются ли кнопки VK?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да, кнопки добавляются к ответам и приходят пользователю в сообщении. Кнопка без цели отправляет свой текст боту, кнопка-цель запускает связанный блок сценария."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли перенести бота из другого конструктора?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Автоматического импорта нет — сценарий собирается заново на холсте, зато дальше код и данные целиком ваши."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Где хранятся данные пользователей?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "В вашем проекте на вашем сервере — в файле или MongoDB. Редактор работает локально в браузере и не отправляет сценарий во внешний сервис."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Конструктор чат-ботов для VK",
+                "description": "Соберите бота для сообщества VK из блоков: кнопки, шаги, условия и HTTP-запросы. Визуальный редактор Umbot Flow бесплатен, а код остаётся у вас.",
+                "totalTime": "PT30M",
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": 1,
+                        "name": "Соберите сценарий бота",
+                        "text": "Добавьте команды для меню и частых вопросов, шаги для заявки, условия для ветвления и кнопки для навигации. В редакторе сразу видно структуру диалога."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 2,
+                        "name": "Проверьте в превью",
+                        "text": "Напишите сообщения в превью и проверьте все ветки. Ошибки конфигурации подсвечиваются на блоках до экспорта."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 3,
+                        "name": "Экспортируйте flow.json",
+                        "text": "Нажмите «Проверить и экспортировать». Редактор проверит пустые ответы, дубли имён и висячие рёбра и отдаст файл конфигурации."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 4,
+                        "name": "Запустите на сервере",
+                        "text": "Выполните npx umbot create from-flow flow.json --output ./vk-bot, укажите токен сообщества в .env, установите зависимости и запустите проект на Node.js 24+."
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

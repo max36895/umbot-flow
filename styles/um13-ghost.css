@@ -1,9 +1,8 @@
 /* ═══ UM-13 GHOST — стили призрака-спутника ═══
-   Подключается на каждой странице с um13-ghost.js:
-     <link rel="stylesheet" href="/styles/um13-ghost.css" />
+   На боевых страницах подключается лениво вместе со скриптом призрака
+   (scripts/ghost-loader.js инжектит <link> и um13-ghost.js).
    Разметка (SVG, классы um13g-*) создаётся скриптом; без этого файла
-   призрак останется невидимым контейнером.
-   Без prefers-reduced-motion: призрак всегда живой. ═══ */
+   призрак останется невидимым контейнером. ═══ */
 #um13-ghost-root {
     position: fixed;
     inset: 0;
@@ -1502,5 +1501,18 @@
     .um13g .um13g-say {
         font-size: 11px;
         min-width: 100px;
+    }
+}
+
+/* Пользователь просит меньше движения — призрак остаётся, но не анимируется.
+   (Файл подключается лениво вместе со скриптом призрака — см. scripts/ghost-loader.js.) */
+@media (prefers-reduced-motion: reduce) {
+    #um13-ghost-root,
+    #um13-ghost-root *,
+    #um13-ghost-root *::before,
+    #um13-ghost-root *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
     }
 }

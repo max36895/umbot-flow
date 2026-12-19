@@ -3,14 +3,17 @@ import type { FlowCondition, ConditionResponse } from '../../types/flow';
 import { t } from '../../i18n';
 import { OPERATORS, CONDITION_PRESETS, NO_VALUE_OPERATORS } from '../../types/operators';
 import { NodeIcon } from '../ui/NodeIcons';
+import NodeSelector from '../ui/NodeSelector';
 
 interface Props {
     conditions: FlowCondition[];
     onChange: (conditions: FlowCondition[]) => void;
+    /** id текущей ноды — чтобы не предложить её же как цель перехода */
+    excludeId?: string;
 }
 
 /** Inline condition editor for Command/Step nodes. */
-export function ConditionEditor({ conditions, onChange }: Props) {
+export function ConditionEditor({ conditions, onChange, excludeId }: Props) {
     const addCondition = () => {
         onChange([
             ...conditions,
@@ -157,15 +160,23 @@ export function ConditionEditor({ conditions, onChange }: Props) {
                                 <label className="text-[11px] text-success">
                                     {t('condition.true')}:
                                 </label>
-                                <input
-                                    type="text"
-                                    value={cond.responseTrue?.text ?? ''}
-                                    onChange={(e) =>
-                                        updateResponse(i, 'responseTrue', { text: e.target.value })
-                                    }
-                                    placeholder={t('condition.trueText')}
-                                    className="w-full rounded border border-outline bg-fg/5 px-2 py-1 text-xs text-fg placeholder-fg/35 focus:border-info focus:outline-none"
-                                />
+                                {cond.targetNodeId ? (
+                                    <p className="mt-1 text-[11px] leading-snug text-fg/55">
+                                        {t('condition.targetHint')}
+                                    </p>
+                                ) : (
+                                    <input
+                                        type="text"
+                                        value={cond.responseTrue?.text ?? ''}
+                                        onChange={(e) =>
+                                            updateResponse(i, 'responseTrue', {
+                                                text: e.target.value,
+                                            })
+                                        }
+                                        placeholder={t('condition.trueText')}
+                                        className="w-full rounded border border-outline bg-fg/5 px-2 py-1 text-xs text-fg placeholder-fg/35 focus:border-info focus:outline-none"
+                                    />
+                                )}
                             </div>
                             <div>
                                 <label className="text-[11px] text-error">
@@ -181,6 +192,21 @@ export function ConditionEditor({ conditions, onChange }: Props) {
                                     className="w-full rounded border border-outline bg-fg/5 px-2 py-1 text-xs text-fg placeholder-fg/35 focus:border-info focus:outline-none"
                                 />
                             </div>
+                        </div>
+
+                        <div>
+                            <label className="text-[11px] text-fg/55">
+                                {t('condition.target')}
+                            </label>
+                            <NodeSelector
+                                value={cond.targetNodeId ?? ''}
+                                onChange={(id) =>
+                                    updateCondition(i, { targetNodeId: id || undefined })
+                                }
+                                excludeId={excludeId}
+                                allowedTypes={['command', 'step']}
+                                className="w-full"
+                            />
                         </div>
                     </div>
                 </div>

@@ -7,6 +7,7 @@ import type {
     StepNodeData,
     ConditionNodeData,
     ActionNodeData,
+    ActionBlock,
     ResponseNodeData,
 } from '../types/flow';
 import { isValidJSIdentifier, sanitizeIdentifier } from './identifiers';
@@ -28,6 +29,84 @@ const ajv = new Ajv({ allErrors: true, verbose: true });
 addFormats(ajv);
 
 const validateSchema = ajv.compile(flowSchema);
+
+// === Правила CLI umbot 3.2.0, которые нужно ловить в редакторе ===
+
+const PROTOTYPE_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
+
+/** Ограничения клавиатур MAX/Viber (umbot 3.2.0): плоские кнопки flow — по кнопке в ряду. */
+const MAX_KEYBOARD_ROWS = 30;
+const VIBER_KEYBOARD_ROWS = 24;
+
+/**
+ * Имена переменных окружения, недоступные сценарию (кроме HTTP_*):
+ * секреты платформ/БД и служебные переменные umbot (cli/envTemplate.js + flowGenerator.js).
+ */
+const RESTRICTED_ENV_NAMES = new Set([
+    'TELEGRAM_TOKEN',
+    'TELEGRAM_WEBHOOK_SECRET',
+    'VK_TOKEN',
+    'VK_CONFIRMATION_TOKEN',
+    'VK_SECRET_KEY',
+    'MAX_TOKEN',
+    'MAX_WEBHOOK_SECRET',
+    'VIBER_TOKEN',
+    'ALISA_TOKEN',
+    'SMARTAPP_TOKEN',
+    'MARUSIA_TOKEN',
+    'YANDEX_TOKEN',
+    'SPEECH_KIT_TOKEN',
+    'DB_HOST',
+    'DB_USER',
+    'DB_PASSWORD',
+    'DB_NAME',
+]);
+const RESTRICTED_ENV_NAME_PATTERN =
+    /(?:^|_)(?:TOKEN|SECRET|PASS|PASSWD|PASSWORD|AUTH|AUTHORIZATION|CREDENTIAL|CREDENTIALS|API_?KEY|ACCESS_?KEY|PRIVATE_?KEY|KEY)(?:$|_)/i;
+const ENV_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const ENV_REF_PATTERN = /\{\{env\.([^{}]*)\}\}/g;
+const SCENARIO_VAR_IN_URL_PATTERN = /\{\{(?!env\.)[\w.]+\}\}/;
+const URL_ORIGIN_PATTERN =
+    /^(?:[a-z][a-z0-9+.-]*:\/\/[^/?#]*|\{\{env\.[A-Za-z_][A-Za-z0-9_]*\}\})[/?#]/i;
+
+/** Как isRestrictedEnvName в CLI: HTTP_* — собственные секреты запроса, они разрешены. */
+function isRestrictedEnvName(name: string): boolean {
+    if (name.startsWith('HTTP_')) return false;
+    return RESTRICTED_ENV_NAMES.has(name) || RESTRICTED_ENV_NAME_PATTERN.test(name);
+}
+
+/** Как isSafeUserDataKey в CLI: ни одна часть имени (через точку) не должна быть ключом прототипа. */
+function isSafeUserDataKey(name: string): boolean {
+    return !String(name)
+        .split('.')
+        .some((part) => PROTOTYPE_KEYS.has(part));
+}
+
+/** Имя переменной: JS-идентификатор или путь из идентификаторов через точку (user.name). */
+function isValidVarName(name: string): boolean {
+    return String(name)
+        .split('.')
+        .every((part) => isValidJSIdentifier(part));
+}
+
+/** Строки http_request, в которых CLI проверяет {{env.NAME}}: url, headers и body. */
+function httpActionEnvTexts(action: ActionBlock): string[] {
+    const texts: string[] = [];
+    if (action.url) texts.push(action.url);
+    const headers = action.headers;
+    if (typeof headers === 'string') {
+        texts.push(headers);
+    } else if (headers && typeof headers === 'object') {
+        texts.push(JSON.stringify(headers));
+    }
+    const body = action.body;
+    if (typeof body === 'string') {
+        texts.push(body);
+    } else if (body !== undefined && body !== null) {
+        texts.push(JSON.stringify(body));
+    }
+    return texts;
+}
 
 /** Validate flow document against JSON schema. */
 export function validateSchemaLevel(doc: unknown): ValidationError[] {
@@ -66,6 +145,8 @@ export function validateSchemaLevel(doc: unknown): ValidationError[] {
             }
         } else if (message.includes('must match exactly one schema in oneOf')) {
             message = t('validation.v.invalidJson');
+        } else if (message.includes('must match a schema in anyOf')) {
+            message = tf('validation.v.badValue', { field: lastPart });
         } else if (message.includes('must be equal to one of the allowed values')) {
             if (lastPart === 'operator') {
                 message = t('validation.v.unknownOperator');
@@ -94,6 +175,21 @@ export function validateSchemaLevel(doc: unknown): ValidationError[] {
 export function validateGraph(doc: FlowDocument): ValidationError[] {
     const errors: ValidationError[] = [];
     const nodeIds = new Set(doc.nodes.map((n) => n.id));
+
+    // DUPLICATE_PLATFORMS — CLI отклоняет дубликаты (повторный bot.use адаптера)
+    if (Array.isArray(doc.platforms)) {
+        const seenPlatforms = new Set<string>();
+        for (const platform of doc.platforms) {
+            if (seenPlatforms.has(platform)) {
+                errors.push({
+                    code: 'DUPLICATE_PLATFORMS',
+                    message: tf('validation.v.dupPlatform', { platform }),
+                });
+            } else {
+                seenPlatforms.add(platform);
+            }
+        }
+    }
 
     // DUPLICATE_ID
     const seenIds = new Set<string>();
@@ -182,35 +278,50 @@ export function validateGraph(doc: FlowDocument): ValidationError[] {
 
     // INVALID_VARIABLE_NAMES — проверка валидности имён переменных
     for (const node of doc.nodes) {
+        const nodeName = (node as { name?: string }).name || node.id;
         if (node.type === 'command' || node.type === 'step') {
             const saveTo = (node as CommandNodeData | StepNodeData).saveTo;
-            if (saveTo !== undefined && saveTo !== '' && !isValidJSIdentifier(saveTo)) {
-                errors.push({
-                    code: 'INVALID_VAR_NAME',
-                    message: tf('validation.v.invalidVarName', { name: saveTo }),
-                    nodeId: node.id,
-                    field: 'saveTo',
-                });
+            if (saveTo !== undefined && saveTo !== '') {
+                if (!isSafeUserDataKey(saveTo)) {
+                    errors.push({
+                        code: 'UNSAFE_VAR_NAME',
+                        message: tf('validation.v.unsafeVarName', { name: nodeName, var: saveTo }),
+                        nodeId: node.id,
+                        field: 'saveTo',
+                    });
+                } else if (!isValidVarName(saveTo)) {
+                    errors.push({
+                        code: 'INVALID_VAR_NAME',
+                        message: tf('validation.v.invalidVarName', { name: saveTo }),
+                        nodeId: node.id,
+                        field: 'saveTo',
+                    });
+                }
             }
             if (saveTo !== undefined && saveTo === '') {
                 errors.push({
                     code: 'EMPTY_SAVE_TO',
-                    message: tf('validation.v.emptyVarName', {
-                        name: (node as { name?: string }).name || node.id,
-                    }),
+                    message: tf('validation.v.emptyVarName', { name: nodeName }),
                     nodeId: node.id,
                     field: 'saveTo',
                 });
             }
         }
-        if (node.type === 'action') {
-            const actions = (node as { actions?: Array<{ field?: string }> }).actions ?? [];
-            for (const action of actions) {
-                if (
-                    action.field !== undefined &&
-                    action.field !== '' &&
-                    !isValidJSIdentifier(action.field)
-                ) {
+        // Действия проверяем у всех типов нод: CLI валидирует n.actions у любой ноды
+        const actions = (node as { actions?: ActionBlock[] }).actions ?? [];
+        for (const action of actions) {
+            if (action.field !== undefined && action.field !== '') {
+                if (!isSafeUserDataKey(action.field)) {
+                    errors.push({
+                        code: 'UNSAFE_VAR_NAME',
+                        message: tf('validation.v.unsafeVarName', {
+                            name: nodeName,
+                            var: action.field,
+                        }),
+                        nodeId: node.id,
+                        field: 'actions',
+                    });
+                } else if (!isValidVarName(action.field)) {
                     errors.push({
                         code: 'INVALID_VAR_NAME',
                         message: tf('validation.v.invalidVarName', { name: action.field }),
@@ -218,39 +329,67 @@ export function validateGraph(doc: FlowDocument): ValidationError[] {
                         field: 'actions',
                     });
                 }
-                if (action.field !== undefined && action.field === '') {
-                    errors.push({
-                        code: 'EMPTY_ACTION_FIELD',
-                        message: tf('validation.v.actionVarEmpty', {
-                            name: (node as { name?: string }).name || node.id,
-                        }),
-                        nodeId: node.id,
-                        field: 'actions',
-                    });
-                }
             }
+            if (node.type === 'action' && action.field !== undefined && action.field === '') {
+                errors.push({
+                    code: 'EMPTY_ACTION_FIELD',
+                    message: tf('validation.v.actionVarEmpty', { name: nodeName }),
+                    nodeId: node.id,
+                    field: 'actions',
+                });
+            }
+            if (action.saveResponseTo && !isSafeUserDataKey(action.saveResponseTo)) {
+                errors.push({
+                    code: 'UNSAFE_VAR_NAME',
+                    message: tf('validation.v.unsafeVarName', {
+                        name: nodeName,
+                        var: action.saveResponseTo,
+                    }),
+                    nodeId: node.id,
+                    field: 'actions',
+                });
+            }
+        }
+    }
+
+    // UNSAFE_VAR_REF — CLI отклоняет {{__proto__}} и т.п. в любых строках узла
+    for (const node of doc.nodes) {
+        const unsafeRefs = new Set<string>();
+        const scan = (value: unknown) => {
+            if (typeof value === 'string') {
+                for (const match of value.matchAll(/\{\{([\w.]+)\}\}/g)) {
+                    const ref = match[1];
+                    if (ref && !isSafeUserDataKey(ref)) unsafeRefs.add(ref);
+                }
+                return;
+            }
+            if (Array.isArray(value)) {
+                value.forEach(scan);
+                return;
+            }
+            if (value && typeof value === 'object') {
+                for (const item of Object.values(value)) scan(item);
+            }
+        };
+        scan(node);
+        for (const ref of unsafeRefs) {
+            errors.push({
+                code: 'UNSAFE_VAR_REF',
+                message: tf('validation.v.unsafeVarRef', {
+                    name: (node as { name?: string }).name || node.id,
+                    ref,
+                }),
+                nodeId: node.id,
+            });
         }
     }
 
     // ACTION_MISSING_FIELDS — проверка обязательных полей в action-блоках
     for (const node of doc.nodes) {
-        const allActions: Array<{
-            type?: string;
-            field?: string;
-            value?: string;
-            url?: string;
-            min?: number;
-            max?: number;
-            body?: string;
-        }> = [];
-        if (node.type === 'action') {
-            allActions.push(...((node as { actions?: typeof allActions }).actions ?? []));
-        }
-        if (node.type === 'command' || node.type === 'step') {
-            allActions.push(...((node as CommandNodeData | StepNodeData).actions ?? []));
-        }
-        for (const action of allActions) {
-            const actionIndex = allActions.indexOf(action);
+        // CLI валидирует actions у любой ноды (включая response) — берём их все
+        const allActions: ActionBlock[] = (node as { actions?: ActionBlock[] }).actions ?? [];
+        for (let actionIndex = 0; actionIndex < allActions.length; actionIndex++) {
+            const action = allActions[actionIndex]!;
             const nodeName = (node as { name?: string }).name || node.id;
             if (action.type === 'random_number' && !action.field) {
                 errors.push({
@@ -313,7 +452,12 @@ export function validateGraph(doc: FlowDocument): ValidationError[] {
                 });
             }
             // http_request: body без {{vars}} должен быть валидным JSON
-            if (action.type === 'http_request' && action.body && !action.body.includes('{{')) {
+            if (
+                action.type === 'http_request' &&
+                typeof action.body === 'string' &&
+                action.body &&
+                !action.body.includes('{{')
+            ) {
                 try {
                     JSON.parse(action.body);
                 } catch {
@@ -324,6 +468,52 @@ export function validateGraph(doc: FlowDocument): ValidationError[] {
                         field: 'actions',
                         actionIndex,
                     });
+                }
+            }
+            if (action.type === 'http_request') {
+                const url = action.url ?? '';
+                // Как getUrlOriginError в CLI: переменная сценария не может выбирать хост (SSRF)
+                const firstVar = SCENARIO_VAR_IN_URL_PATTERN.exec(url);
+                if (firstVar && !URL_ORIGIN_PATTERN.test(url.slice(0, firstVar.index))) {
+                    errors.push({
+                        code: 'HTTP_URL_ORIGIN',
+                        message: tf('validation.v.httpUrlOrigin', {
+                            name: nodeName,
+                            variable: firstVar[0],
+                        }),
+                        nodeId: node.id,
+                        field: 'actions',
+                        actionIndex,
+                    });
+                }
+                // Как validateFlowDocument CLI: имя env-переменной и запрет секретов
+                for (const text of httpActionEnvTexts(action)) {
+                    for (const match of text.matchAll(ENV_REF_PATTERN)) {
+                        const envName = match[1] ?? '';
+                        if (!ENV_NAME_PATTERN.test(envName)) {
+                            errors.push({
+                                code: 'INVALID_ENV_NAME',
+                                message: tf('validation.v.invalidEnvName', {
+                                    name: nodeName,
+                                    env: envName,
+                                }),
+                                nodeId: node.id,
+                                field: 'actions',
+                                actionIndex,
+                            });
+                        } else if (isRestrictedEnvName(envName)) {
+                            errors.push({
+                                code: 'RESTRICTED_ENV_NAME',
+                                message: tf('validation.v.restrictedEnvName', {
+                                    name: nodeName,
+                                    env: envName,
+                                }),
+                                nodeId: node.id,
+                                field: 'actions',
+                                actionIndex,
+                            });
+                        }
+                    }
                 }
             }
         }
@@ -348,6 +538,28 @@ export function validateGraph(doc: FlowDocument): ValidationError[] {
                 });
             } else {
                 slotMap.set(slot, cmd.id);
+            }
+        }
+    }
+
+    // INVALID_REGEX_SLOT — CLI 3.2.0 отклоняет некомпилируемые регулярки слотов при isPattern
+    for (const node of doc.nodes) {
+        const raw = node as { isPattern?: unknown; slots?: unknown; name?: string };
+        if (raw.isPattern !== true || !Array.isArray(raw.slots)) continue;
+        for (const slot of raw.slots) {
+            if (typeof slot !== 'string' || !slot) continue;
+            try {
+                new RegExp(slot);
+            } catch {
+                errors.push({
+                    code: 'INVALID_REGEX_SLOT',
+                    message: tf('validation.v.invalidRegexSlot', {
+                        name: raw.name || node.id,
+                        slot,
+                    }),
+                    nodeId: node.id,
+                    field: 'slots',
+                });
             }
         }
     }
@@ -390,6 +602,20 @@ export function validateGraph(doc: FlowDocument): ValidationError[] {
                         nodeId: node.id,
                         field: 'conditions',
                     });
+                }
+                // CLI понимает targetNodeId условия только на верхнем уровне и только на шаг/команду
+                if (cond.targetNodeId) {
+                    const target = doc.nodes.find((n) => n.id === cond.targetNodeId);
+                    if (!target || (target.type !== 'step' && target.type !== 'command')) {
+                        errors.push({
+                            code: 'INVALID_CONDITION_TARGET',
+                            message: tf('validation.v.condTargetInvalid', {
+                                id: cond.targetNodeId,
+                            }),
+                            nodeId: node.id,
+                            field: 'conditions',
+                        });
+                    }
                 }
             }
         }
@@ -659,7 +885,12 @@ export function getUnconnectedBlocks(doc: FlowDocument): string[] {
 
 /** Предупреждение о поведении сгенерированного бота (экспорт не блокирует). */
 export interface FlowWarning {
-    code: 'MULTIPLE_NEXT' | 'COMMAND_TEXT_HIDDEN' | 'BUTTONS_WITHOUT_TEXT';
+    code:
+        | 'MULTIPLE_NEXT'
+        | 'COMMAND_TEXT_HIDDEN'
+        | 'BUTTONS_WITHOUT_TEXT'
+        | 'MAX_BUTTONS_LIMIT'
+        | 'VIBER_BUTTONS_LIMIT';
     message: string;
     nodeId?: string;
 }
@@ -723,6 +954,11 @@ function sameTurnHasText(doc: FlowDocument, node: FlowDocument['nodes'][number])
 export function getFlowWarnings(doc: FlowDocument): FlowWarning[] {
     const warnings: FlowWarning[] = [];
     const byId = new Map(doc.nodes.map((n) => [n.id, n]));
+    // Пустой platforms в CLI = все платформы, значит лимиты MAX/Viber тоже применимы
+    const platforms = doc.platforms ?? [];
+    const allPlatforms = platforms.length === 0;
+    const maxEnabled = allPlatforms || platforms.includes('max_app');
+    const viberEnabled = allPlatforms || platforms.includes('viber');
 
     // Приветствие из настроек (без ноды welcome) с кнопками, но без текста
     const hasWelcomeNode = doc.nodes.some(
@@ -740,6 +976,39 @@ export function getFlowWarnings(doc: FlowDocument): FlowWarning[] {
             code: 'BUTTONS_WITHOUT_TEXT',
             message: tf('validation.w.buttonsWithoutText', { name: t('db.welcome') }),
         });
+    }
+
+    // Лимиты клавиатур MAX/Viber (umbot 3.2.0): плоские кнопки flow идут по одной в ряд,
+    // лишние ряды платформа отбрасывает с предупреждением в лог.
+    const checkKeyboardLimits = (buttons: FlowButton[], name: string, nodeId?: string) => {
+        if (!maxEnabled && !viberEnabled) return;
+        const count = buttons.filter((b) => b.title?.trim()).length;
+        if (maxEnabled && count > MAX_KEYBOARD_ROWS) {
+            warnings.push({
+                code: 'MAX_BUTTONS_LIMIT',
+                message: tf('validation.w.maxButtonsLimit', {
+                    name,
+                    count,
+                    limit: MAX_KEYBOARD_ROWS,
+                }),
+                nodeId,
+            });
+        }
+        if (viberEnabled && count > VIBER_KEYBOARD_ROWS) {
+            warnings.push({
+                code: 'VIBER_BUTTONS_LIMIT',
+                message: tf('validation.w.viberButtonsLimit', {
+                    name,
+                    count,
+                    limit: VIBER_KEYBOARD_ROWS,
+                }),
+                nodeId,
+            });
+        }
+    };
+    // Приветствие из настроек без ноды welcome тоже выводится на клавиатуру
+    if (!hasWelcomeNode) {
+        checkKeyboardLimits(doc.welcome?.buttons ?? [], t('db.welcome'));
     }
 
     for (const node of doc.nodes) {
@@ -791,6 +1060,19 @@ export function getFlowWarnings(doc: FlowDocument): FlowWarning[] {
                     }),
                     nodeId: node.id,
                 });
+            }
+        }
+
+        // Лимиты клавиатур MAX/Viber: собственные кнопки ноды и ветки инлайн-условий
+        checkKeyboardLimits(reply.buttons, nodeName(node), node.id);
+        const conditions =
+            (node as { conditions?: CommandNodeData['conditions'] }).conditions ?? [];
+        for (const cond of conditions) {
+            if (cond.responseTrue?.buttons) {
+                checkKeyboardLimits(cond.responseTrue.buttons, nodeName(node), node.id);
+            }
+            if (cond.responseFalse?.buttons) {
+                checkKeyboardLimits(cond.responseFalse.buttons, nodeName(node), node.id);
             }
         }
     }

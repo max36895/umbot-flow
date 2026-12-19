@@ -39,7 +39,6 @@ npm run dev
     "description": "Описание бота",
     "platforms": ["telegram", "alisa"],
     "database": { "type": "file", "config": {} },
-    "mode": "dev",
     "isLocalStorage": true,
     "nodes": [],
     "edges": [],
@@ -58,7 +57,6 @@ npm run dev
 | `description`    | string   | Описание бота.                                                                                              |
 | `platforms`      | string[] | Платформы: `"telegram"`, `"alisa"`, `"marusia"`, `"vk"`, `"smart_app"`, `"max_app"`, `"viber"`.             |
 | `database`       | object   | Конфигурация БД (см. ниже).                                                                                 |
-| `mode`           | string   | `"dev"` / `"prod"` / `"strict_prod"`.                                                                       |
 | `isLocalStorage` | boolean  | Сохранять userData в localStorage (для тестов).                                                             |
 | `nodes`          | array    | Все узлы графа (команды, шаги, условия, действия, ответы).                                                  |
 | `edges`          | array    | Связи между узлами.                                                                                         |
@@ -66,6 +64,8 @@ npm run dev
 | `welcome`        | object   | Приветственное сообщение: `{ "text": "...", "buttons": [] }`.                                               |
 | `helpText`       | object   | Текст справки (опционально): `{ "text": "..." }`.                                                           |
 | `variables`      | object   | Зарегистрированные переменные: `{ "name": "comment", ... }`. Ключ — имя переменной, значение — комментарий. |
+
+> Поле `mode` из старых файлов игнорируется: CLI всегда генерирует `bot.setAppMode('strict_prod')`, редактор его не экспортирует.
 
 ---
 
@@ -358,10 +358,14 @@ npm run dev
 | `min`            | number | Минимум для random_number (по умолчанию 1)              |
 | `max`            | number | Максимум для random_number (по умолчанию 10)            |
 | `url`            | string | URL для http_request (поддерживает `{{var}}`)           |
-| `method`         | string | HTTP метод: `"GET"` / `"POST"`                          |
-| `headers`        | string | Заголовки как JSON строка                               |
-| `body`           | string | Тело запроса как JSON строка (поддерживает `{{var}}`)   |
+| `method`         | string | HTTP метод: `GET` / `POST` / `PUT` / `PATCH` / `DELETE` / `HEAD` / `OPTIONS` |
+| `headers`        | string \| object | Заголовки: JSON-строка или объект; поддерживают `{{var}}` и `{{env.NAME}}` |
+| `body`           | string \| object \| array | Тело запроса: JSON-строка, объект или массив (поддерживает `{{var}}`) |
 | `saveResponseTo` | string | Сохранить ответ в userData                              |
+
+> В `{{env.NAME}}` сценарию доступны только собственные переменные HTTP-запроса с префиксом `HTTP_`
+> (например, `{{env.HTTP_AUTHORIZATION}}`); секреты платформ и БД CLI отклоняет. Переменные сценария
+> в URL допустимы только в пути и параметрах после хоста.
 
 ### FlowCondition
 
@@ -376,11 +380,13 @@ npm run dev
 ```
 
 > Применяется для inline conditions в command/step. Standalone condition узлы используют edges.
+> `targetNodeId` задаётся на верхнем уровне условия (`{ "variable": "...", "targetNodeId": "step_id" }`)
+> и только для ветки true; цель — шаг или команда. Когда он указан, `responseTrue` не отправляется.
 
 ### ConditionResponse
 
 ```json
-{ "text": "Текст", "buttons": [], "targetNodeId": "step_id" }
+{ "text": "Текст", "buttons": [] }
 ```
 
 ---

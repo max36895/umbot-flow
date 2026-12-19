@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback } from 'react';
 import useFlowStore from '../../store/flowStore';
 import useUiStore from '../../store/uiStore';
 import { t, tf } from '../../i18n';
-import type { ActionBlock, DatabaseType, BotMode } from '../../types/flow';
+import type { ActionBlock, DatabaseType } from '../../types/flow';
 import { TextArea } from '../ui/TextArea';
 import HelpButton from '../ui/HelpButton';
 import { Modal } from '../ui/Modal';
@@ -37,7 +37,7 @@ function collectVariables(nodes: { data: Record<string, unknown> }[]): VariableI
 
     const checkText = (text: string, node: Record<string, unknown>) => {
         if (!text) return;
-        const matches = text.match(/\{\{(\w+)\}\}/g);
+        const matches = text.match(/\{\{([\w.]+)\}\}/g);
         if (!matches) return;
         for (const m of matches) {
             const varName = m.slice(2, -2);
@@ -59,7 +59,10 @@ function collectVariables(nodes: { data: Record<string, unknown> }[]): VariableI
                 addRef(info.definedIn, node);
             }
             if (action.value) checkText(action.value, node);
-            if (action.body) checkText(action.body, node);
+            if (typeof action.body === 'string') checkText(action.body, node);
+            else if (action.body) checkText(JSON.stringify(action.body), node);
+            if (typeof action.headers === 'string') checkText(action.headers, node);
+            else if (action.headers) checkText(JSON.stringify(action.headers), node);
         }
     };
 
@@ -284,29 +287,6 @@ export default function BotSettingsModal() {
                         </div>
                         <span>{t('db.localStorageDesc')}</span>
                     </button>
-                </div>
-
-                {/* Режим бота */}
-                <div>
-                    <div className="mb-1 flex items-center gap-1">
-                        <label className="text-xs font-medium text-fg/55">{t('db.mode')}</label>
-                        <HelpButton content={t('settings.modeHelp')} />
-                    </div>
-                    <div className="flex gap-2">
-                        {(['dev', 'prod', 'strict_prod'] as BotMode[]).map((mode) => (
-                            <button
-                                key={mode}
-                                onClick={() => setMetadata({ mode })}
-                                className={`flex-1 rounded-lg px-3 py-2 text-xs transition-colors ${
-                                    metadata.mode === mode
-                                        ? 'bg-info/15 text-info border border-info/30'
-                                        : 'bg-fg/5 text-fg/50 border border-outline-variant hover:bg-fg/10'
-                                }`}
-                            >
-                                {t(`settings.mode.${mode}`)}
-                            </button>
-                        ))}
-                    </div>
                 </div>
 
                 {/* Токены платформ */}

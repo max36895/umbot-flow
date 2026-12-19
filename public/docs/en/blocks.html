@@ -7,11 +7,13 @@
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>Block Types of the Chatbot Builder — Umbot Flow</title>
         <meta
             name="description"
-            content="Detailed description of each block type in the Umbot Flow chatbot builder: commands, steps, conditions, actions, responses, end, and service blocks (start, help, fallback)."
+            content="Description of each block type in the Umbot Flow chatbot builder: commands, steps, conditions, actions, responses, end, and service blocks (start, help, fallback)."
         />
         <link rel="canonical" href="https://flow.maxim-m.ru/docs/en/blocks/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/blocks/" />
@@ -20,16 +22,22 @@
         <meta property="og:title" content="Block Types of the Chatbot Builder — Umbot Flow" />
         <meta
             property="og:description"
-            content="Detailed description of each block type in the Umbot Flow chatbot builder: commands, steps, conditions, actions, responses, end, and service blocks."
+            content="Description of each block type in the Umbot Flow chatbot builder: commands, steps, conditions, actions, responses, end, and service blocks (start, help, fallback)."
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://flow.maxim-m.ru/docs/en/blocks/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta name="twitter:title" content="Block Types of the Chatbot Builder — Umbot Flow" />
+        <meta name="twitter:description" content="Description of each block type in the Umbot Flow chatbot builder: commands, steps, conditions, actions, responses, end, and service blocks (start, help, fallback)." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
 
-        <link rel="stylesheet" href="/docs/docs.css?v=1" />
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
     </head>
     <body>
         <div class="container">
@@ -39,6 +47,8 @@
             </div>
             <h1>Block Types</h1>
             <p class="subtitle">Detailed description of each block type in the editor</p>
+
+            <h2>Core blocks</h2>
 
             <div class="block cmd">
                 <h3>Command</h3>
@@ -167,6 +177,64 @@
                 one output for "yes", another for "no".
             </p>
         </div>
-        <script src="/metrika.js" async></script>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Documentation sections">
+                    <a href="/docs/en/quick-start/">Quick Start</a>
+                    <a href="/docs/en/blocks/">Block Types</a>
+                    <a href="/docs/en/json-format/">JSON Format</a>
+                    <a href="/docs/en/faq/">FAQ</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/en/">English landing</a>
+                    <a href="/docs/en/">Documentation</a>
+                    <a href="/compare/">Comparison</a>
+                    <a href="/app">Open editor</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Documentation",
+                        "item": "https://flow.maxim-m.ru/docs/en/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Block Types",
+                        "item": "https://flow.maxim-m.ru/docs/en/blocks/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "TechArticle",
+                "headline": "Block Types of the Chatbot Builder — Umbot Flow",
+                "description": "Description of each block type in the Umbot Flow chatbot builder: commands, steps, conditions, actions, responses, end, and service blocks.",
+                "url": "https://flow.maxim-m.ru/docs/en/blocks/",
+                "inLanguage": "en-US",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Umbot Flow",
+                    "url": "https://flow.maxim-m.ru/"
+                }
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
     </body>
 </html>

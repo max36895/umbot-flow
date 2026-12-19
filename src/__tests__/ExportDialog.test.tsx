@@ -20,7 +20,6 @@ const UM13_DEMO: FlowDocument = {
     description: 'UM-13 demo',
     platforms: ['telegram'],
     database: { type: 'file', config: {} },
-    mode: 'prod',
     isLocalStorage: true,
     fallback: { text: 'UM-13: я вас не понял' },
     welcome: { text: '', buttons: [] },

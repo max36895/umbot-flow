@@ -1,9 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
+// Inter только кириллица + латиница с unicode-range (единый источник с лендингом):
+// @fontsource-подмножества без unicode-range перекрывали бы друг друга.
+import './landing-fonts.css';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import './index.css';

@@ -1,9 +1,11 @@
 import { Field } from './Field';
 import { t } from '../../../i18n';
 
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
+
 interface HttpConfigProps {
     method?: string;
-    onMethodChange: (val: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE') => void;
+    onMethodChange: (val: HttpMethod) => void;
     url: string;
     onUrlChange: (val: string) => void;
     body?: string;
@@ -36,11 +38,7 @@ export function HttpConfig({
             <Field label={t('props.httpMethod')}>
                 <select
                     value={method ?? 'GET'}
-                    onChange={(e) =>
-                        onMethodChange(
-                            e.target.value as 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-                        )
-                    }
+                    onChange={(e) => onMethodChange(e.target.value as HttpMethod)}
                     className="w-full border-0 border-b border-outline bg-transparent px-0 py-2 text-sm text-fg/80 focus:border-b-2 focus:border-info focus:outline-none"
                 >
                     <option value="GET">GET</option>
@@ -48,6 +46,8 @@ export function HttpConfig({
                     <option value="PUT">PUT</option>
                     <option value="PATCH">PATCH</option>
                     <option value="DELETE">DELETE</option>
+                    <option value="HEAD">HEAD</option>
+                    <option value="OPTIONS">OPTIONS</option>
                 </select>
             </Field>
 

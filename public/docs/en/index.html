@@ -7,11 +7,13 @@
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>Umbot Flow Documentation — open-source chatbot builder</title>
         <meta
             name="description"
-            content="Documentation for Umbot Flow, the open-source visual chatbot builder: quick start, block types, flow.json format specification, FAQ."
+            content="Documentation for Umbot Flow, the open-source visual chatbot builder: quick start, block types, flow.json format and FAQ for building bots without code."
         />
         <link rel="canonical" href="https://flow.maxim-m.ru/docs/en/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/" />
@@ -20,16 +22,22 @@
         <meta property="og:title" content="Umbot Flow Documentation — open-source chatbot builder" />
         <meta
             property="og:description"
-            content="Documentation for Umbot Flow, the open-source visual chatbot builder: quick start, block types, flow.json format specification, FAQ."
+            content="Documentation for Umbot Flow, the open-source visual chatbot builder: quick start, block types, flow.json format and FAQ for building bots without code."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://flow.maxim-m.ru/docs/en/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta name="twitter:title" content="Umbot Flow Documentation — open-source chatbot builder" />
+        <meta name="twitter:description" content="Documentation for Umbot Flow, the open-source visual chatbot builder: quick start, block types, flow.json format and FAQ for building bots without code." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
 
-        <link rel="stylesheet" href="/docs/docs.css?v=1" />
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
     </head>
     <body class="page-home">
         <div class="container">
@@ -79,6 +87,43 @@
                 </a>
             </div>
         </div>
-        <script src="/metrika.js" async></script>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Documentation sections">
+                    <a href="/docs/en/quick-start/">Quick Start</a>
+                    <a href="/docs/en/blocks/">Block Types</a>
+                    <a href="/docs/en/json-format/">JSON Format</a>
+                    <a href="/docs/en/faq/">FAQ</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/en/">English landing</a>
+                    <a href="/docs/en/">Documentation</a>
+                    <a href="/compare/">Comparison</a>
+                    <a href="/app">Open editor</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Documentation",
+                        "item": "https://flow.maxim-m.ru/docs/en/"
+                    }
+                ]
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
     </body>
 </html>

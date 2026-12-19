@@ -377,13 +377,21 @@ export default function Um13Watches() {
     // Реплики живут в призраке (L.lightLines в um13-ghost.js: слушатель
     // um13:theme сам их скажет) — здесь только событие, без дублей строк
     useEffect(() => {
-        const unsubTheme = useUiStore.subscribe((state, prev) => {
-            if (state.theme === prev.theme) return;
-            if (state.theme === 'light') {
+        const syncTheme = () => {
+            if (useUiStore.getState().theme === 'light') {
                 window.dispatchEvent(new CustomEvent('um13:theme', { detail: { theme: 'light' } }));
             }
+        };
+        const unsubTheme = useUiStore.subscribe((state, prev) => {
+            if (state.theme === prev.theme) return;
+            if (state.theme === 'light') syncTheme();
         });
-        return unsubTheme;
+        // Призрак грузится лениво — досылаем текущую тему, когда он подключился
+        window.addEventListener('um13:ghost-ready', syncTheme);
+        return () => {
+            unsubTheme();
+            window.removeEventListener('um13:ghost-ready', syncTheme);
+        };
     }, []);
 
     // ── 11. Локаль: призрак говорит на языке редактора ──
@@ -399,8 +407,13 @@ export default function Um13Watches() {
         });
         // первичная синхронизация: хранилище могло восстановить локаль,
         // отличную от um13-locale (например, другой браузер-дефолт)
-        ghost()?.setLocale(useUiStore.getState().locale);
-        return unsub;
+        const syncLocale = () => ghost()?.setLocale(useUiStore.getState().locale);
+        syncLocale();
+        window.addEventListener('um13:ghost-ready', syncLocale);
+        return () => {
+            unsub();
+            window.removeEventListener('um13:ghost-ready', syncLocale);
+        };
     }, []);
 
     // ── 12. Кличка (v1.1): человек назвал ноду «ум13»/«um13» — призрак

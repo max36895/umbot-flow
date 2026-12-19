@@ -84,6 +84,18 @@ function textExpr(text: string): string {
     return `'${escapeStr(text)}'`;
 }
 
+/** Значение JSON-тела как TS-выражение с подстановкой {{var}} (как templateValueExpr CLI). */
+function jsonValueExpr(value: unknown): string {
+    if (typeof value === 'string') return textExpr(value);
+    if (Array.isArray(value)) return `[${value.map(jsonValueExpr).join(', ')}]`;
+    if (value && typeof value === 'object') {
+        return `{ ${Object.entries(value)
+            .map(([key, item]) => `${JSON.stringify(key)}: ${jsonValueExpr(item)}`)
+            .join(', ')} }`;
+    }
+    return JSON.stringify(value);
+}
+
 /** Оборачивает текст в вызов setText(ctrl, text). */
 function setTextExpr(text: string): string {
     return `setText(ctrl, ${textExpr(text)})`;
@@ -167,30 +179,41 @@ function generateActionCode(actions: ActionBlock[], varNames: string[], indent =
                     if (method !== 'GET') {
                         fetchOpts.push(`method: '${method}'`);
                     }
-                    // Безопасная сериализация headers
+                    // Безопасная сериализация headers (строка JSON или объект — как у CLI)
                     if (block.headers) {
+                        const headersRaw =
+                            typeof block.headers === 'string'
+                                ? block.headers
+                                : JSON.stringify(block.headers);
                         try {
-                            const safeHeaders = JSON.stringify(JSON.parse(block.headers));
+                            const safeHeaders = JSON.stringify(JSON.parse(headersRaw));
                             fetchOpts.push(`headers: ${safeHeaders}`);
                         } catch {
                             fetchOpts.push(`headers: {}`);
                         }
                     }
                     if (block.body && method !== 'GET') {
-                        // Если body содержит {{variables}}, передаём как template literal
-                        const bodyHasVars = block.body.includes('{{');
-                        if (bodyHasVars) {
-                            let templateBody = String(block.body)
-                                .replace(/\\/g, '\\\\')
-                                .replace(/`/g, '\\`')
-                                .replace(/\$\{/g, '\\${');
-                            templateBody = templateBody.replace(
-                                /\{\{(\w+)\}\}/g,
-                                (_, name: string) => `\${${safeVar(name)}}`,
-                            );
-                            fetchOpts.push(`body: \`${templateBody}\``);
+                        if (typeof block.body === 'object') {
+                            // Объект/массив: JSON.stringify экранирует значения переменных
+                            // (в отличие от шаблонной строки — как httpBodyExpr CLI)
+                            fetchOpts.push(`body: JSON.stringify(${jsonValueExpr(block.body)})`);
                         } else {
-                            fetchOpts.push(`body: ${block.body}`);
+                            const bodyRaw = block.body;
+                            // Если body содержит {{variables}}, передаём как template literal
+                            const bodyHasVars = bodyRaw.includes('{{');
+                            if (bodyHasVars) {
+                                let templateBody = bodyRaw
+                                    .replace(/\\/g, '\\\\')
+                                    .replace(/`/g, '\\`')
+                                    .replace(/\$\{/g, '\\${');
+                                templateBody = templateBody.replace(
+                                    /\{\{([\w.]+)\}\}/g,
+                                    (_, name: string) => `\${${safeVar(name)}}`,
+                                );
+                                fetchOpts.push(`body: \`${templateBody}\``);
+                            } else {
+                                fetchOpts.push(`body: ${bodyRaw}`);
+                            }
                         }
                     }
                     const optsStr = fetchOpts.length > 0 ? `, { ${fetchOpts.join(', ')} }` : '';

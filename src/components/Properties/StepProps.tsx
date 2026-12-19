@@ -123,6 +123,7 @@ export function StepProps({ nodeId }: Props) {
                         <ConditionEditor
                             conditions={data.conditions ?? []}
                             onChange={(conditions) => update({ conditions })}
+                            excludeId={data.id}
                         />
                     </Field>
                 }

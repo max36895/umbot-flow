@@ -19,7 +19,6 @@ function makeDoc(nodes: FlowNodeData[], edges: FlowEdge[] = []): FlowDocument {
         description: '',
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'dev',
         isLocalStorage: true,
         nodes,
         edges,
@@ -548,10 +547,26 @@ describe('previewEngine: старт диалога, настройки, усло
             ],
         );
         const answer = (text: string) => play(doc, [text]).texts[1];
-        for (const text of ['да', 'Да!', 'конечно', 'согласен', 'подтверждаю']) {
+        for (const text of [
+            'да',
+            'Да!',
+            'конечно',
+            'конечно!',
+            'согласен',
+            'подтверждаю',
+            'да, согласен!',
+        ]) {
             expect(answer(text), text).toBe('ПРИНЯТ');
         }
-        for (const text of ['нет', 'неа', 'не знаю']) {
+        for (const text of [
+            'нет',
+            'неа',
+            'не знаю',
+            // umbot 3.2.0: отрицание перед согласием и после «конечно» — отказ
+            'не согласен',
+            'конечно нет',
+            'конечно не дам',
+        ]) {
             expect(answer(text), text).toBe('ОТМЕНА');
         }
         // Подстрока «да»/«не» и слова, которых нет в umbot, согласием/отказом не считаются
@@ -604,6 +619,73 @@ describe('previewEngine: старт диалога, настройки, усло
             sendInput(urlDoc, startDialog(urlDoc).state, text).reply?.text;
         expect(sayUrl('HTTPS://Example.com/path')).toBe('URL');
         expect(sayUrl('http://')).toBe('НЕ URL');
+    });
+
+    it('isUrl по переменной: схема без учёта регистра, как Text.isUrl umbot', () => {
+        const doc = makeDoc(
+            [
+                cmd('welcome', 'Ссылка?', { role: 'welcome' }),
+                step('ask', 'link'),
+                cond('c', 'link', 'isUrl'),
+                resp('yes', 'URL'),
+                resp('no', 'НЕ URL'),
+            ],
+            [
+                next('welcome', 'ask'),
+                next('ask', 'c'),
+                yes('c', 'yes'),
+                no('c', 'no'),
+            ],
+        );
+        expect(play(doc, ['HTTPS://Example.com/path']).texts[1]).toBe('URL');
+        expect(play(doc, ['example.com']).texts[1]).toBe('НЕ URL');
+    });
+
+    it('инлайн-условие: targetNodeId верхнего уровня ведёт к шагу, как в CLI', () => {
+        const doc = makeDoc(
+            [
+                cmd('go', '', {
+                    slots: ['go'],
+                    conditions: [
+                        {
+                            variable: 'name',
+                            operator: 'isEmpty',
+                            value: '',
+                            targetNodeId: 'ask',
+                        },
+                    ],
+                }),
+                step('ask', 'name', 'Имя?'),
+            ],
+            [],
+        );
+        const turn = sendInput(doc, startDialog(doc).state, 'go');
+        expect(turn.state.waitStep).toBe('ask');
+        expect(sendInput(doc, turn.state, 'Иван').reply?.text).toBe('Имя?');
+    });
+
+    it('инлайн-условие с targetNodeId не отправляет responseTrue (как CLI)', () => {
+        const doc = makeDoc(
+            [
+                cmd('yes', '', {
+                    slots: ['да'],
+                    conditions: [
+                        {
+                            variable: '',
+                            operator: 'isSayTrue',
+                            value: '',
+                            targetNodeId: 'ask',
+                            responseTrue: { text: 'СКРЫТО' },
+                        },
+                    ],
+                }),
+                step('ask', 'name', 'Имя?'),
+            ],
+            [],
+        );
+        const turn = sendInput(doc, startDialog(doc).state, 'да');
+        expect(turn.reply).toBeNull();
+        expect(turn.state.waitStep).toBe('ask');
     });
 
     it('точное совпадение слота важнее вхождения (как в umbot)', () => {

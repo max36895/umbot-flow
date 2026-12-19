@@ -111,7 +111,6 @@ function normalizeMetadata(src: MetadataSource): FlowMetadata {
         description: src.description ?? '',
         platforms: src.platforms ?? DEFAULT_METADATA.platforms,
         database: src.database ?? DEFAULT_METADATA.database,
-        mode: src.mode ?? DEFAULT_METADATA.mode,
         isLocalStorage: src.isLocalStorage ?? DEFAULT_METADATA.isLocalStorage,
         fallback: src.fallback ?? { text: '' },
         welcome: src.welcome ?? { text: '', buttons: [] },
@@ -154,6 +153,103 @@ function syncNextMirrors(nodes: Node[], edges: Edge[]): Node[] {
         return n;
     });
     return changed ? result : nodes;
+}
+
+/**
+ * Приводит данные узла из внешнего/старого flow.json к формату редактора и CLI:
+ * - http_request: headers/body-объекты → JSON-строка (UI ждёт строку, CLI принимает оба),
+ *   метод → верхний регистр;
+ * - инлайн-условие: старый responseTrue.targetNodeId → targetNodeId верхнего уровня
+ *   (CLI читает только его и только для ветки true); responseFalse.targetNodeId убирается.
+ */
+function normalizeImportedNodeData<T extends Record<string, unknown>>(data: T): T {
+    let out: Record<string, unknown> = data;
+
+    // Standalone condition из CLI может не содержать variable/value (isEmpty/isSayTrue)
+    if (out.type === 'condition') {
+        const next = { ...out };
+        let changed = false;
+        if (typeof next.variable !== 'string') {
+            next.variable = '';
+            changed = true;
+        }
+        if (next.value === undefined) {
+            next.value = '';
+            changed = true;
+        }
+        if (changed) out = next;
+    }
+
+    if (Array.isArray(data.actions)) {
+        let changed = false;
+        const actions = data.actions.map((item) => {
+            if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+            const action = item as Record<string, unknown>;
+            const next = { ...action };
+            let actionChanged = false;
+            for (const field of ['headers', 'body'] as const) {
+                const value = next[field];
+                if (value !== null && typeof value === 'object') {
+                    next[field] = JSON.stringify(value);
+                    actionChanged = true;
+                }
+            }
+            if (typeof next.method === 'string') {
+                const upper = next.method.toUpperCase();
+                if (upper !== next.method) {
+                    next.method = upper;
+                    actionChanged = true;
+                }
+            }
+            if (actionChanged) changed = true;
+            return actionChanged ? next : item;
+        });
+        if (changed) out = { ...out, actions };
+    }
+
+    if (Array.isArray(data.conditions)) {
+        let changed = false;
+        const conditions = data.conditions.map((item) => {
+            if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+            const cond = item as Record<string, unknown>;
+            const trueResp =
+                cond.responseTrue && typeof cond.responseTrue === 'object'
+                    ? (cond.responseTrue as Record<string, unknown>)
+                    : undefined;
+            const falseResp =
+                cond.responseFalse && typeof cond.responseFalse === 'object'
+                    ? (cond.responseFalse as Record<string, unknown>)
+                    : undefined;
+            const legacyTarget =
+                trueResp && typeof trueResp.targetNodeId === 'string'
+                    ? trueResp.targetNodeId
+                    : undefined;
+            const dropTrue = !!trueResp && 'targetNodeId' in trueResp;
+            const dropFalse = !!falseResp && 'targetNodeId' in falseResp;
+            const needsFill = typeof cond.variable !== 'string' || cond.value === undefined;
+            if (!legacyTarget && !dropTrue && !dropFalse && !needsFill) return item;
+
+            const next = { ...cond };
+            if (typeof next.variable !== 'string') next.variable = '';
+            if (next.value === undefined) next.value = '';
+            if (legacyTarget && !next.targetNodeId) next.targetNodeId = legacyTarget;
+            if (dropTrue && trueResp) {
+                const rest = { ...trueResp };
+                delete rest.targetNodeId;
+                next.responseTrue = rest;
+            }
+            if (dropFalse && falseResp) {
+                const rest = { ...falseResp };
+                delete rest.targetNodeId;
+                next.responseFalse = rest;
+            }
+            changed = true;
+            return next;
+        });
+        if (changed) out = { ...out, conditions };
+    }
+
+    return out as T;
 }
 
 /**
@@ -538,11 +634,12 @@ const useFlowStore = create<FlowStore>((set, get) => {
                           : n.type === 'command' && name === 'fallback'
                             ? 'fallback'
                             : (n as { role?: string }).role;
+                const data = normalizeImportedNodeData(role ? { ...n, role } : n);
                 return {
                     id: n.id,
                     type: n.type,
                     position: { x: 0, y: 0 },
-                    data: role ? { ...n, role } : n,
+                    data: data as NodeData,
                 };
             });
 
@@ -676,9 +773,18 @@ const useFlowStore = create<FlowStore>((set, get) => {
                         localStorage.removeItem(STORAGE_KEY);
                         return;
                     }
-                    // Нормализация переходов из старых сохранений: data.next без ребра
-                    // → создаём ребро (как fromJSON), затем поле — зеркало рёбер.
-                    const restored = normalizeNextState(data.nodes, data.edges);
+                    // Нормализация данных узлов из внешних/старых документов + переходов step
+                    const loadedNodes = (data.nodes as Node[]).map((n) =>
+                        n && n.data && typeof n.data === 'object'
+                            ? {
+                                  ...n,
+                                  data: normalizeImportedNodeData(
+                                      n.data as Record<string, unknown>,
+                                  ) as NodeData,
+                              }
+                            : n,
+                    );
+                    const restored = normalizeNextState(loadedNodes, data.edges);
                     set({
                         nodes: restored.nodes,
                         edges: restored.edges,

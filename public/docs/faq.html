@@ -7,11 +7,13 @@
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>Как создать и запустить бота — FAQ | Umbot Flow</title>
         <meta
             name="description"
-            content="Ответы на частые вопросы о бесплатном конструкторе чат-ботов Umbot Flow. Как создать и запустить бота для Telegram, Алисы и VK без программирования, подписки и лимитов."
+            content="Ответы на частые вопросы о бесплатном конструкторе чат-ботов Umbot Flow: платформы, экспорт flow.json, запуск на своём сервере и отличия от облачных сервисов."
         />
         <link rel="canonical" href="https://flow.maxim-m.ru/docs/faq/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/faq/" />
@@ -20,15 +22,21 @@
         <meta property="og:title" content="Как создать и запустить бота — FAQ | Umbot Flow" />
         <meta
             property="og:description"
-            content="Ответы на частые вопросы о бесплатном конструкторе чат-ботов Umbot Flow. Как создать и запустить бота для Telegram, Алисы и VK без программирования, подписки и лимитов."
+            content="Ответы на частые вопросы о бесплатном конструкторе чат-ботов Umbot Flow: платформы, экспорт flow.json, запуск на своём сервере и отличия от облачных сервисов."
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://flow.maxim-m.ru/docs/faq/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
         <meta property="og:locale" content="ru_RU" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
-        <link rel="stylesheet" href="/docs/docs.css?v=1" />
+        <meta name="twitter:title" content="Как создать и запустить бота — FAQ | Umbot Flow" />
+        <meta name="twitter:description" content="Ответы на частые вопросы о бесплатном конструкторе чат-ботов Umbot Flow: платформы, экспорт flow.json, запуск на своём сервере и отличия от облачных сервисов." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
     </head>
     <body>
         <div class="container">
@@ -51,7 +59,7 @@
                 <h2>Нужен ли свой сервер?</h2>
                 <p>
                     Редактор работает в браузере — сервер не нужен. Для запуска сгенерированного
-                    бота нужен компьютер с Node.js 22+. Бот будет работать на вашем сервере, данные
+                    бота нужен компьютер с Node.js 24+. Бот будет работать на вашем сервере, данные
                     хранятся локально.
                 </p>
             </div>
@@ -59,7 +67,7 @@
             <div class="faq-item">
                 <h2>Какие платформы поддерживаются?</h2>
                 <p>
-                    Поддерживаются: Алиса (Яндекс), Telegram, VK, Маруся (Сбер), Max (VK), Viber,
+                    Поддерживаются: Алиса (Яндекс), Telegram, VK, Маруся (Сбер), MAX (VK), Viber,
                     SmartApp (Сбер). Можно выбрать одну или несколько платформ одновременно.
                 </p>
             </div>
@@ -118,7 +126,55 @@
                 </p>
             </div>
         </div>
-        <script src="/metrika.js" async></script>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Разделы документации">
+                    <a href="/docs/">Документация</a>
+                    <a href="/docs/quick-start/">Быстрый старт</a>
+                    <a href="/docs/blocks/">Типы блоков</a>
+                    <a href="/docs/json-format/">JSON-формат</a>
+                    <a href="/docs/faq/">FAQ</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/">На главную</a>
+                    <a href="/telegram-bot/">Telegram-бот</a>
+                    <a href="/alice-skill/">Навык для Алисы</a>
+                    <a href="/vk-bot/">VK-бот</a>
+                    <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+                    <a href="/problems/">Проблемы и решения</a>
+                    <a href="/compare/">Сравнение</a>
+                    <a href="/app">Открыть редактор</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Документация",
+                        "item": "https://flow.maxim-m.ru/docs/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "FAQ",
+                        "item": "https://flow.maxim-m.ru/docs/faq/"
+                    }
+                ]
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -137,7 +193,7 @@
                         "name": "Нужен ли свой сервер?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Редактор работает в браузере — сервер не нужен. Для запуска сгенерированного бота нужен компьютер с Node.js 22+. Бот будет работать на вашем сервере, данные хранятся локально."
+                            "text": "Редактор работает в браузере — сервер не нужен. Для запуска сгенерированного бота нужен компьютер с Node.js 24+. Бот будет работать на вашем сервере, данные хранятся локально."
                         }
                     },
                     {
@@ -145,7 +201,7 @@
                         "name": "Какие платформы поддерживаются?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Поддерживаются: Алиса (Яндекс), Telegram, VK, Маруся (Сбер), Max (VK), Viber, SmartApp (Сбер). Можно выбрать одну или несколько платформ одновременно."
+                            "text": "Поддерживаются: Алиса (Яндекс), Telegram, VK, Маруся (Сбер), MAX (VK), Viber, SmartApp (Сбер). Можно выбрать одну или несколько платформ одновременно."
                         }
                     },
                     {

@@ -7,11 +7,13 @@
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>FAQ — Umbot Flow, free open-source chatbot builder</title>
         <meta
             name="description"
-            content="Answers about Umbot Flow, the free open-source chatbot builder: supported platforms (Telegram, Alice, VK), running the bot on your own server, flow.json format."
+            content="Answers about Umbot Flow, the free open-source chatbot builder: platforms, flow.json format, running the bot on your own server, and cloud-builder differences."
         />
         <link rel="canonical" href="https://flow.maxim-m.ru/docs/en/faq/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/faq/" />
@@ -20,15 +22,21 @@
         <meta property="og:title" content="FAQ — Umbot Flow, free open-source chatbot builder" />
         <meta
             property="og:description"
-            content="Answers about Umbot Flow, the free open-source chatbot builder: supported platforms (Telegram, Alice, VK), running the bot on your own server, flow.json format."
+            content="Answers about Umbot Flow, the free open-source chatbot builder: platforms, flow.json format, running the bot on your own server, and cloud-builder differences."
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://flow.maxim-m.ru/docs/en/faq/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
-        <link rel="stylesheet" href="/docs/docs.css?v=1" />
+        <meta name="twitter:title" content="FAQ — Umbot Flow, free open-source chatbot builder" />
+        <meta name="twitter:description" content="Answers about Umbot Flow, the free open-source chatbot builder: platforms, flow.json format, running the bot on your own server, and cloud-builder differences." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
     </head>
     <body>
         <div class="container">
@@ -52,7 +60,7 @@
                 <h2>Do I need my own server?</h2>
                 <p>
                     The editor runs in the browser — no server needed. To run the generated bot you
-                    need a computer with Node.js 22+. The bot runs on your server, and data is
+                    need a computer with Node.js 24+. The bot runs on your server, and data is
                     stored locally.
                 </p>
             </div>
@@ -60,7 +68,7 @@
             <div class="faq-item">
                 <h2>Which platforms are supported?</h2>
                 <p>
-                    Supported platforms: Alisa (Yandex), Telegram, VK, Marusia (Sber), Max (VK),
+                    Supported platforms: Alisa (Yandex), Telegram, VK, Marusia (Sber), MAX (VK),
                     Viber, SmartApp (Sber). You can choose one or several platforms at once.
                 </p>
             </div>
@@ -109,7 +117,50 @@
                 </p>
             </div>
         </div>
-        <script src="/metrika.js" async></script>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Documentation sections">
+                    <a href="/docs/en/quick-start/">Quick Start</a>
+                    <a href="/docs/en/blocks/">Block Types</a>
+                    <a href="/docs/en/json-format/">JSON Format</a>
+                    <a href="/docs/en/faq/">FAQ</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/en/">English landing</a>
+                    <a href="/docs/en/">Documentation</a>
+                    <a href="/compare/">Comparison</a>
+                    <a href="/app">Open editor</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Documentation",
+                        "item": "https://flow.maxim-m.ru/docs/en/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "FAQ",
+                        "item": "https://flow.maxim-m.ru/docs/en/faq/"
+                    }
+                ]
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -128,7 +179,7 @@
                         "name": "Do I need my own server?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "The editor runs in the browser — no server needed. To run the generated bot you need a computer with Node.js 22+. The bot runs on your server, and data is stored locally."
+                            "text": "The editor runs in the browser — no server needed. To run the generated bot you need a computer with Node.js 24+. The bot runs on your server, and data is stored locally."
                         }
                     },
                     {
@@ -136,7 +187,7 @@
                         "name": "Which platforms are supported?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Supported platforms: Alisa (Yandex), Telegram, VK, Marusia (Sber), Max (VK), Viber, SmartApp (Sber). You can choose one or several platforms at once."
+                            "text": "Supported platforms: Alisa (Yandex), Telegram, VK, Marusia (Sber), MAX (VK), Viber, SmartApp (Sber). You can choose one or several platforms at once."
                         }
                     },
                     {

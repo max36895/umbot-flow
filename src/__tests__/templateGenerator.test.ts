@@ -9,7 +9,6 @@ const simpleDoc: FlowDocument = {
     description: '',
     platforms: ['telegram'],
     database: { type: 'file', config: {} },
-    mode: 'dev',
     isLocalStorage: true,
     nodes: [
         {
@@ -971,7 +970,6 @@ describe('templateGenerator', () => {
                 description: '',
                 platforms: ['telegram'],
                 database: { type: 'file', config: {} },
-                mode: 'dev',
                 isLocalStorage: true,
                 nodes: [
                     {
@@ -2084,6 +2082,42 @@ describe('templateGenerator', () => {
             expect(code).not.toContain('JSON.parse');
         });
 
+        it('http body as object with {{variables}} uses JSON.stringify (as CLI)', () => {
+            const doc: FlowDocument = {
+                ...simpleDoc,
+                nodes: [
+                    {
+                        type: 'command',
+                        id: 'c',
+                        name: 'c',
+                        slots: ['t'],
+                        isPattern: false,
+                        saveTo: 'userId',
+                        response: { text: '', buttons: [], sounds: [] },
+                    },
+                    {
+                        type: 'step',
+                        id: 's',
+                        name: 's',
+                        prompt: { text: '', buttons: [] },
+                        saveTo: '',
+                        saveAs: 'original',
+                        actions: [
+                            {
+                                type: 'http_request',
+                                url: 'https://api.test',
+                                method: 'POST',
+                                body: { userId: '{{userId}}' },
+                            },
+                        ],
+                    },
+                ],
+            };
+            const code = generateProject(doc).find((f) => f.path === 'src/index.ts')?.content ?? '';
+            expect(code).toContain('body: JSON.stringify(');
+            expect(code).toContain('${ctrl.userData.userId}');
+        });
+
         it('setTTS import absent when only standalone response has TTS (no command/step TTS)', () => {
             // Standalone response с TTS — needsSetTTS должен это учитывать
             const doc: FlowDocument = {
@@ -2501,7 +2535,6 @@ describe('templateGenerator', () => {
                 description: 'Integration test bot',
                 platforms: ['telegram', 'vk'],
                 database: { type: 'file', config: {} },
-                mode: 'dev',
                 isLocalStorage: true,
                 nodes: [
                     {
@@ -2673,7 +2706,6 @@ describe('templateGenerator', () => {
             description: '',
             platforms: ['telegram'],
             database: { type: 'file', config: {} },
-            mode: 'dev',
             isLocalStorage: true,
             nodes: [],
             edges: [],

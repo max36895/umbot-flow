@@ -13,54 +13,166 @@ um13-ghost.js — режим editor (появляется только когд�
 ты не трогаешь редактор, шутит и уплывает)
 ═══════════════════════════════════════════════════════════════
 -->
-<html lang="ru">
+<html lang="ru" data-um13-mode="editor">
     <head>
         <meta charset="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Собрать чат-бота онлайн бесплатно — визуальный редактор Umbot Flow</title>
+        <meta name="theme-color" content="#0a0a0f" />
+        <meta name="color-scheme" content="dark" />
+        <title>Визуальный редактор чат-ботов онлайн — Umbot Flow</title>
         <meta
             name="description"
-            content="Откройте визуальный редактор Umbot Flow и соберите чат-бота для Telegram, Алисы и VK из блоков — прямо в браузере, бесплатно и без регистрации. Скачайте конфигурацию и сгенерируйте готовый проект с кодом."
+            content="Откройте визуальный редактор Umbot Flow и соберите чат-бота для Telegram, Алисы и VK из блоков прямо в браузере. Бесплатно и без регистрации."
         />
-        <meta
-            property="og:title"
-            content="Собрать чат-бота онлайн бесплатно — визуальный редактор Umbot Flow"
-        />
+        <meta property="og:title" content="Визуальный редактор чат-ботов онлайн — Umbot Flow" />
         <meta
             property="og:description"
-            content="Откройте визуальный редактор Umbot Flow и соберите чат-бота для Telegram, Алисы и VK из блоков. Скачивайте готовый код проекта. Работает в браузере, бесплатно и без регистрации."
+            content="Откройте визуальный редактор Umbot Flow и соберите чат-бота для Telegram, Алисы и VK из блоков прямо в браузере. Бесплатно и без регистрации."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://flow.maxim-m.ru/app" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta
-            name="twitter:title"
-            content="Собрать чат-бота онлайн бесплатно — визуальный редактор Umbot Flow"
+            property="og:image:alt"
+            content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария"
         />
+        <meta property="og:locale" content="ru_RU" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Визуальный редактор чат-ботов онлайн — Umbot Flow" />
         <meta
             name="twitter:description"
-            content="Откройте визуальный редактор Umbot Flow и соберите чат-бота для Telegram, Алисы и VK из блоков. Скачивайте готовый код проекта. Работает в браузере, бесплатно и без регистрации."
+            content="Откройте визуальный редактор Umbot Flow и соберите чат-бота для Telegram, Алисы и VK из блоков прямо в браузере. Бесплатно и без регистрации."
         />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
         <link rel="canonical" href="https://flow.maxim-m.ru/app" />
-        <link rel="stylesheet" href="/styles/um13-ghost.css" />
+        <noscript>
+            <style>
+                #root {
+                    display: none;
+                }
+            </style>
+        </noscript>
+        <style>
+            /* Статическая заглушка до загрузки React: видна, пока не пришли JS/CSS,
+               и остаётся, если скрипты не загрузились (полезно и краулерам). */
+            html,
+            body {
+                margin: 0;
+                background: #0a0a0f;
+            }
+            .boot {
+                box-sizing: border-box;
+                min-height: 100vh;
+                min-height: 100svh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                padding: 24px;
+                text-align: center;
+                font-family:
+                    Inter,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    Roboto,
+                    sans-serif;
+                background: #0a0a0f;
+                color: #e8e8ef;
+            }
+            .boot h1,
+            .boot-title {
+                margin: 0;
+                font-size: 22px;
+                font-weight: 600;
+            }
+            .boot p {
+                margin: 0;
+                max-width: 520px;
+                color: rgba(232, 232, 239, 0.65);
+                line-height: 1.5;
+            }
+            .boot-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+                margin-top: 6px;
+                font-size: 14px;
+            }
+            .boot a {
+                color: #00f0ff;
+            }
+            .boot-spinner {
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                border: 2px solid rgba(0, 240, 255, 0.25);
+                border-top-color: #00f0ff;
+                animation: boot-spin 0.8s linear infinite;
+            }
+            @keyframes boot-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .boot-spinner {
+                    animation: none;
+                }
+            }
+        </style>
     </head>
     <body>
-        <div id="root"></div>
-        <script src="/um13-ghost.js?v=5" data-um13-mode="editor" defer></script>
+        <div id="root">
+            <div class="boot">
+                <div class="boot-spinner" aria-hidden="true"></div>
+                <h1>Визуальный редактор чат-ботов Umbot Flow</h1>
+                <p>
+                    Соберите сценарий из блоков для Telegram, Алисы, VK и других платформ,
+                    проверьте его в превью и скачайте готовый TypeScript-проект. Загружаем
+                    редактор…
+                </p>
+                <div class="boot-links">
+                    <a href="/docs/quick-start/">Быстрый старт</a>
+                    <a href="/docs/">Документация</a>
+                    <a href="/">На главную</a>
+                </div>
+            </div>
+        </div>
+        <noscript>
+            <div class="boot">
+                <p class="boot-title">Для работы редактора нужен JavaScript</p>
+                <p>
+                    Включите JavaScript в браузере и обновите страницу. Познакомиться с Umbot Flow
+                    можно на главной странице и в документации.
+                </p>
+                <div class="boot-links">
+                    <a href="/">На главную</a>
+                    <a href="/docs/quick-start/">Быстрый старт</a>
+                    <a href="/docs/">Документация</a>
+                </div>
+            </div>
+        </noscript>
+        <script type="module" src="/scripts/ghost-loader.js"></script>
         <script type="module" src="/src/main.tsx"></script>
-        <script src="/metrika.js" async></script>
+        <script src="/metrika.js?v=1" async></script>
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
                 "@type": "WebApplication",
                 "name": "Umbot Flow",
                 "url": "https://flow.maxim-m.ru/app",
+                "description": "Визуальный редактор чат-ботов: сценарий собирается из блоков на холсте, проверяется в превью и экспортируется в TypeScript-проект.",
                 "applicationCategory": "DeveloperApplication",
                 "operatingSystem": "Web",
                 "isAccessibleForFree": true,

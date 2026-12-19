@@ -42,7 +42,7 @@ npm run dev        # dev-сервер на http://localhost:3001
 
 ```bash
 npm run build      # tsc + vite build (в dist/)
-npm run test       # vitest: 178 тестов (утилиты, сторы, компоненты)
+npm run test       # vitest: юнит- и компонентные тесты (утилиты, сторы, компоненты)
 npm run lint       # eslint (flat config)
 npm run prettier   # форматирование
 ```
@@ -91,12 +91,13 @@ src/
 │   ├── Toolbar/           # Тулбар, экспорт, недавние проекты
 │   ├── StatusBar/         # Статус-бар с ошибками валидации
 │   ├── Palette/           # Палитра команд (Ctrl+K)
-│   ├── Settings/          # Настройки бота (тексты, БД, режим, токены)
+│   ├── Settings/          # Настройки бота (тексты, БД, токены)
 │   ├── Help/              # Справка
 │   └── ui/                # Общие компоненты (модалки, иконки, пикеры)
 ├── utils/
-│   ├── validator.ts       # Schema + графовая валидация
-│   ├── templateGenerator.ts # JSON → код umbot-проекта
+│   ├── validator.ts       # Schema + графовая валидация + правила CLI
+│   ├── previewEngine.ts   # Симуляция бота для превью (семантика CLI umbot)
+│   ├── templateGenerator.ts # Устаревший генератор TS-кода (приложением не используется)
 │   ├── safeMath.ts        # Безопасный парсер арифметики (замена eval)
 │   └── identifiers.ts     # Проверка имён идентификаторов
 └── __tests__/             # Модульные и компонентные тесты
@@ -128,4 +129,4 @@ src/
 }
 ```
 
-Типы рёбер: `next`, `branch_true`, `branch_false`. Полная схема — в `src/schemas/flow.schema.json`.
+Типы рёбер: `next`, `branch_true`, `branch_false`, `slot_match`. Полная схема — в `src/schemas/flow.schema.json`.

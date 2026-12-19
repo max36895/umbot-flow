@@ -4,7 +4,7 @@ import type { FlowNodeData } from '../../types/flow';
 import { useCompactLayout } from '../../hooks/useCompactLayout';
 import { Modal } from '../ui/Modal';
 import { t } from '../../i18n';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NodeIcon, type NodeIconName } from '../ui/NodeIcons';
 import { NODE_COLORS, nodeColorAlpha, type NodeTypeKey } from '../Canvas/nodes/nodeColors';
 import { um13NameFor, um13BaptismLine } from '../../utils/um13Names';
@@ -104,6 +104,14 @@ export default function Sidebar() {
     const addNode = useFlowStore((s) => s.addNode);
     const nodes = useFlowStore((s) => s.nodes);
     const [searchQuery, setSearchQuery] = useState('');
+    const selectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // Отложенный выбор новой ноды не должен срабатывать после размонтирования
+    useEffect(() => {
+        return () => {
+            if (selectTimerRef.current) clearTimeout(selectTimerRef.current);
+        };
+    }, []);
 
     const handleAddNode = (
         type: FlowNodeData['type'] | 'welcome' | 'help' | 'fallback',
@@ -129,7 +137,8 @@ export default function Sidebar() {
         }
         if (isCompact) setMobileOpen(false);
         const newId = addNode(type as FlowNodeData['type'], { x, y });
-        setTimeout(() => selectNode(newId), 50);
+        if (selectTimerRef.current) clearTimeout(selectTimerRef.current);
+        selectTimerRef.current = setTimeout(() => selectNode(newId), 50);
 
         // Пасхалка «UM-13 крестит ноды»: 1 раз из 3 призрак даёт ноде
         // своё имя вместо скучного дефолта (command/command_2/…)

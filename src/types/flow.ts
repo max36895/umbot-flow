@@ -4,9 +4,6 @@ export type Platform = 'alisa' | 'marusia' | 'smart_app' | 'telegram' | 'vk' | '
 /** Database type. */
 export type DatabaseType = 'file' | 'mongo' | 'none';
 
-/** Bot mode. */
-export type BotMode = 'dev' | 'prod' | 'strict_prod';
-
 /** Edge type between nodes. */
 export type EdgeType = 'next' | 'slot_match' | 'branch_true' | 'branch_false';
 
@@ -56,11 +53,11 @@ export interface ActionBlock {
     /** http_request: URL (supports {{variable}}) */
     url?: string;
     /** http_request: HTTP method */
-    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-    /** http_request: headers as JSON string */
-    headers?: string;
-    /** http_request: body as JSON string (supports {{variable}}) */
-    body?: string;
+    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
+    /** http_request: headers as JSON string or object (CLI accepts both) */
+    headers?: string | Record<string, unknown>;
+    /** http_request: body as JSON string, object or array (supports {{variable}}) */
+    body?: string | Record<string, unknown> | unknown[];
     /** http_request: save response to this userData field */
     saveResponseTo?: string;
     /** show_text: text to display (supports {{variable}}) */
@@ -128,7 +125,6 @@ export interface FlowPrompt {
 export interface ConditionResponse {
     text?: string;
     buttons?: FlowButton[];
-    targetNodeId?: string;
 }
 
 /** Condition definition (inline in command/step). */
@@ -136,6 +132,8 @@ export interface FlowCondition {
     variable: string;
     operator: ConditionOperator;
     value: string | number;
+    /** Переход при истине (шаг/команда) — CLI читает targetNodeId только на верхнем уровне условия */
+    targetNodeId?: string;
     responseTrue?: ConditionResponse;
     responseFalse?: ConditionResponse;
 }
@@ -256,7 +254,6 @@ export interface FlowMetadata {
     description: string;
     platforms: Platform[];
     database: FlowDatabase;
-    mode: BotMode;
     isLocalStorage: boolean;
     fallback: { text: string };
     welcome: { text: string; buttons: FlowButton[] };
@@ -273,7 +270,6 @@ export interface FlowDocument {
     description: string;
     platforms: Platform[];
     database: FlowDatabase;
-    mode: BotMode;
     isLocalStorage: boolean;
     nodes: FlowNodeData[];
     edges: FlowEdge[];
@@ -301,7 +297,6 @@ export const DEFAULT_METADATA: FlowMetadata = {
     description: '',
     platforms: ['alisa', 'telegram'],
     database: { type: 'file', config: {} },
-    mode: 'dev',
     isLocalStorage: true,
     fallback: { text: 'Извините, я вас не понял.' },
     welcome: { text: 'Привет!', buttons: [] },

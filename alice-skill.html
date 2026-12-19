@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Навык для Алисы без программирования — Umbot Flow</title>
+    <meta name="description" content="Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/alice-skill/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/alice-skill/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/alice-skill/" />
+    <meta property="og:title" content="Навык для Алисы без программирования — Umbot Flow" />
+    <meta property="og:description" content="Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/alice-skill/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Навык для Алисы без программирования — Umbot Flow" />
+    <meta name="twitter:description" content="Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
+            <a href="/#features">Возможности</a>
+            <a href="/#how">Как работает</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Открыть редактор</span>
+                <span class="cta-short">В редактор</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="/">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Навык для Алисы</span>
+                </nav>
+                <h1>Навык для Алисы без программирования</h1>
+                <p class="subtitle">Голосовой навык для Яндекса собирается из тех же блоков, что и чат-бот: команды, шаги, условия и ответы с TTS-озвучкой. Проверьте диалог в превью и заберите готовый код.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Открыть редактор <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/quick-start/">Быстрый старт</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="features">
+        <div class="block-head reveal">
+            <h2>Что вы получаете</h2>
+            <p>Блоки, кнопки, переменные, ветвления и HTTP-запросы — всё, что нужно настоящему боту, без написания кода сценария.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Сценарий голосового навыка</h3>
+                <p>Команды, шаги и ветвления на холсте. Реплики пользователя распознаются по словам-триггерам, а логика остаётся наглядной.</p>
+            </div>
+            <div class="feature reveal tone-step">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></svg></span>
+                <h3>TTS-озвучка</h3>
+                <p>У блоков есть поле TTS-текста: Алиса может произносить реплики голосом, пока на экране показывается отдельный текст.</p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Переменные и условия</h3>
+                <p>Навык запоминает имя, город, выбранную услугу или ответ на вопрос и подставляет значения в следующие реплики через <code>{{переменная}}</code>.</p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8zM8 10h8M8 14h5" /></svg></span>
+                <h3>Живое превью диалога</h3>
+                <p>Пишите реплики в чат-превью и смотрите, какие блоки срабатывают. Это быстрее проверки через личный кабинет платформы.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>HTTP и внешние сервисы</h3>
+                <p>Блок «Действие» отправляет запросы к внешнему API или CRM и сохраняет результат в переменную для следующих шагов.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Открытый TypeScript-проект</h3>
+                <p>Редактор отдаёт flow.json, а CLI umbot генерирует TypeScript-проект, который можно дорабатывать и держать в git.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="how">
+        <div class="block-head reveal">
+            <h2>Как это собрать</h2>
+            <p>Четыре шага от идеи до бота, работающего на вашем сервере.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Опишите сценарий навыка</h3>
+                <p>Решите, что делает навык: отвечает на вопросы, записывает на услугу или проводит квиз. Соберите блоки «Команда», «Шаг», «Условие» и «Ответ» на холсте редактора.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Добавьте TTS-озвучку</h3>
+                <p>В настройках блоков укажите TTS-текст для реплик. Генератор добавит <code>setTTS</code> — Алиса произнесёт ответ голосом, а на экране покажется ваш текст.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Проверьте в превью</h3>
+                <p>Прогоните диалог в чате превью: проверьте срабатывание команд, сохранение переменных и все ветки условий до экспорта.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Экспортируйте и сгенерируйте проект</h3>
+                <p>Скачайте flow.json и выполните <code>npx umbot create from-flow flow.json --output ./alice-skill</code>. Укажите ключи платформы в <code>.env</code> и запустите проект на своём сервере.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
+                />
+            </picture>
+            <figcaption>Редактор Umbot Flow: палитра блоков, холст со сценарием и панель инструментов</figcaption>
+        </figure>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Что можно сделать на навык Алисы</h2>
+            <p>
+                Визуальный сценарий подходит для голосовых навыков с понятной структурой:
+                консультант по услугам, запись, справочник с ветвлением по вопросам, квиз или
+                игра. Команда запускает диалог, шаги уточняют детали, условия ведут по веткам,
+                а ответы с TTS-текстом произносятся голосом.
+            </p>
+            <ul>
+                <li>Запись на услугу: шаг собирает имя и дату, действие отправляет заявку в API.</li>
+                <li>Навигационное меню: команда «меню» и кнопки переводят к нужной ветке.</li>
+                <li>Квиз: переменная хранит счёт, условия выбирают следующий вопрос.</li>
+                <li>Справочник: команды «цены», «адрес», «часы работы» с ответами из переменных.</li>
+            </ul>
+
+            <h2>Как устроен проект после экспорта</h2>
+            <p>
+                Редактор сохраняет сценарий в открытый формат <code>flow.json</code>.
+                Команда CLI создаёт TypeScript-проект: <code>src/index.ts</code>,
+                <code>src/utils.ts</code>, <code>package.json</code> и <code>tsconfig.json</code>.
+                Для запуска нужен Node.js 24+: установите зависимости, соберите проект и
+                запустите его. Подключение к платформе выполняется по инструкции umbot для
+                выбранного адаптера, а токены вы задаёте на своей стороне в <code>.env</code>.
+            </p>
+            <pre><code>npx umbot create from-flow flow.json --output ./alice-skill
+cd alice-skill
+npm install
+npm run build
+npm start</code></pre>
+
+            <h2>Как проверить навык до публикации</h2>
+            <p>
+                Сначала соберите минимальный сценарий: одна команда, один шаг и один ответ.
+                Проверьте его в чате превью — команда должна сработать на ключевое слово,
+                шаг — сохранить ответ в переменную, а следующий блок — подставить её в текст
+                через <code>{{userName}}</code>. Затем добавьте ветвление для другого варианта
+                ответа и TTS-текст для реплик.
+            </p>
+            <p>
+                Отдельно проверьте приветствие и ответ по умолчанию: если пользователь
+                сказал что-то не по сценарию, бот должен вежливо уточнить вопрос или
+                вернуть в меню. Превью показывает поведение так же, как сгенерированный
+                бот, поэтому основную логику можно отладить до экспорта.
+            </p>
+
+            <h2>Кому подходит визуальный конструктор навыков</h2>
+            <p>
+                Сценарий полезен, когда навык нужно быстро запустить без команды разработки:
+                консультация по услугам, запись, справочник или небольшой квиз. Логика
+                остаётся понятной и редактируемой — тексты и ветки меняются на холсте,
+                а TTS-озвучка добавляется прямо в свойствах блоков. Если позже понадобится
+                сложная интеграция, проект на TypeScript можно расширить кодом, не
+                переписывая сценарий с нуля.
+            </p>
+
+            <h2>Почему open-source</h2>
+            <p>
+                Навык принадлежит вам: нет подписки, тарифных лимитов и закрытого формата.
+                Сценарий можно править в редакторе или вручную в <code>flow.json</code>,
+                а сгенерированный код — дописывать под свои интеграции. Сравнение с
+                облачными конструкторами — <a href="/compare/">на отдельной странице</a>,
+                технические детали — в <a href="/docs/">документации</a>.
+            </p>
+            <p>
+                Другие платформы: <a href="/telegram-bot/">бот для Telegram</a>,
+                <a href="/vk-bot/">бот для VK</a> и
+                <a href="/multiplatform-bot/">один сценарий на несколько платформ</a>.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Можно ли создать навык для Алисы без кода?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да: логика собирается на холсте, а для запуска достаточно выполнить несколько команд в терминале. Код проекта открыт, его можно передать разработчику.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Поддерживается ли озвучка TTS?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да, у блоков есть поле TTS-текста — генератор добавляет setTTS для озвучки ответов в навыках Алисы.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Это бесплатно?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да, Umbot Flow — open-source под лицензией MIT. Редактор работает в браузере, а сгенерированный проект запускается на вашем сервере без подписок и лимитов.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Где запустить навык?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">На своём сервере с Node.js 24+. Проект собирается командой npx umbot create from-flow flow.json и работает без привязки к облачному сервису.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Что делать, если не хватает функции?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Откройте раздел Issues на GitHub и опишите, какой возможности не хватает. Мы берём предложения в работу и присылаем инструкцию после релиза.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Соберите навык для Алисы в редакторе</h2>
+            <p>Откройте демо-сценарий, добавьте TTS-реплики и получите открытый TypeScript-проект для своего сервера.</p>
+            <a class="btn-primary" href="/app">Открыть редактор →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · открытый код на
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/problems/">Проблемы и решения</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="/docs/faq/">FAQ</a>
+            <a href="/en/">English</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Навык для Алисы",
+                        "item": "https://flow.maxim-m.ru/alice-skill/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли создать навык для Алисы без кода?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да: логика собирается на холсте, а для запуска достаточно выполнить несколько команд в терминале. Код проекта открыт, его можно передать разработчику."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Поддерживается ли озвучка TTS?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да, у блоков есть поле TTS-текста — генератор добавляет setTTS для озвучки ответов в навыках Алисы."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Это бесплатно?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да, Umbot Flow — open-source под лицензией MIT. Редактор работает в браузере, а сгенерированный проект запускается на вашем сервере без подписок и лимитов."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Где запустить навык?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "На своём сервере с Node.js 24+. Проект собирается командой npx umbot create from-flow flow.json и работает без привязки к облачному сервису."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Что делать, если не хватает функции?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Откройте раздел Issues на GitHub и опишите, какой возможности не хватает. Мы берём предложения в работу и присылаем инструкцию после релиза."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Навык для Алисы без программирования",
+                "description": "Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере.",
+                "totalTime": "PT30M",
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": 1,
+                        "name": "Опишите сценарий навыка",
+                        "text": "Решите, что делает навык: отвечает на вопросы, записывает на услугу или проводит квиз. Соберите блоки «Команда», «Шаг», «Условие» и «Ответ» на холсте редактора."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 2,
+                        "name": "Добавьте TTS-озвучку",
+                        "text": "В настройках блоков укажите TTS-текст для реплик. Генератор добавит setTTS — Алиса произнесёт ответ голосом, а на экране покажется ваш текст."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 3,
+                        "name": "Проверьте в превью",
+                        "text": "Прогоните диалог в чате превью: проверьте срабатывание команд, сохранение переменных и все ветки условий до экспорта."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 4,
+                        "name": "Экспортируйте и сгенерируйте проект",
+                        "text": "Скачайте flow.json и выполните npx umbot create from-flow flow.json --output ./alice-skill. Укажите ключи платформы в .env и запустите проект на своём сервере."
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

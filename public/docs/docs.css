@@ -69,6 +69,7 @@ ul.muted {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     margin-bottom: 24px;
 }
 
@@ -76,6 +77,10 @@ ul.muted {
     color: #00f0ff;
     text-decoration: none;
     font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 4px;
 }
 
 .back:hover {
@@ -88,7 +93,10 @@ ul.muted {
     font-size: 0.85rem;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 8px;
-    padding: 4px 10px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
 }
 
 .lang:hover {
@@ -126,6 +134,23 @@ table {
     border-collapse: collapse;
     margin: 12px 0;
     font-size: 0.9rem;
+}
+
+/* Широкие таблицы (JSON-формат) скроллятся внутри себя, не ломая страницу */
+.table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.table-wrap table {
+    margin: 0;
+    min-width: 520px;
+}
+
+.table-wrap:focus-visible {
+    outline-offset: -2px;
 }
 
 th,
@@ -265,6 +290,7 @@ td:first-child {
     font-size: 0.9rem;
 }
 
+.step-content h2,
 .step-content h3 {
     font-size: 1rem;
     color: #fff;
@@ -390,9 +416,69 @@ td:first-child {
     color: #ff9d00;
 }
 
+/* ===== Фокус с клавиатуры ===== */
+:focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 3px;
+}
+
+/* ===== Уважение к prefers-reduced-motion ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* ===== Подвал документации: навигация по разделам и ссылки на сайт ===== */
+.docs-footer {
+    margin-top: 0;
+}
+
+.docs-footer-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 20px 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 24px;
+    font-size: 0.9rem;
+}
+
+/* Главная документации шире внутренних страниц (800px) */
+.page-home .docs-footer-inner {
+    max-width: 800px;
+}
+
+.docs-nav,
+.docs-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+}
+
+.docs-footer a {
+    color: #aaa;
+    text-decoration: none;
+    padding: 8px 0;
+}
+
+.docs-footer a:hover {
+    color: #00f0ff;
+}
+
 @media (max-width: 480px) {
     .container {
         padding: 24px 14px;
+    }
+
+    .docs-footer-inner {
+        padding: 20px 14px 24px;
     }
 
     h1 {

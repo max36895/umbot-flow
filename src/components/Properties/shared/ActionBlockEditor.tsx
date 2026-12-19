@@ -147,7 +147,13 @@ const ActionBlock = memo(function ActionBlock({
                     onMethodChange={(val) => onUpdate(index, { method: val })}
                     url={action.url ?? ''}
                     onUrlChange={(val) => onUpdate(index, { url: val })}
-                    body={action.body}
+                    body={
+                        typeof action.body === 'string'
+                            ? action.body
+                            : action.body === undefined || action.body === null
+                              ? ''
+                              : JSON.stringify(action.body, null, 2)
+                    }
                     onBodyChange={(val) => onUpdate(index, { body: val })}
                     saveResponseTo={action.saveResponseTo}
                     onSaveResponseToChange={(val) => onUpdate(index, { saveResponseTo: val })}

@@ -219,7 +219,6 @@ async function buildResult() {
         description: 'Внутренний бот ' + (P.name || 'анонима') + '. Собран исповедальней UM-13.',
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'prod',
         isLocalStorage: true,
         fallback: { text: 'Внутренний бот молчит. Спросите мягче.' },
         welcome: { text: '', buttons: [] },

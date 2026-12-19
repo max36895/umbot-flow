@@ -9,9 +9,12 @@
     по логотипу в шапке. но ты этого здесь не читал.
     ═══════════════════════════════════════════════════════════════
 -->
-<html lang="ru">
+<html lang="ru" data-um13-mode="quiet">
 <head>
-    <meta charset="UTF-8" />
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="manifest" href="/manifest.json" />
@@ -19,23 +22,21 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0f" />
-    <title>Конструктор чат-ботов с исходным кодом — Umbot Flow (open-source)</title>
+    <meta name="color-scheme" content="dark" />
+    <title>Конструктор чат-ботов с исходным кодом — Umbot Flow</title>
     <meta
         name="description"
-        content="Визуальный конструктор чат-ботов с открытым исходным кодом. Соберите сценарий из блоков для Telegram, Алисы, VK и MAX, скачайте JSON и сгенерируйте готовый TypeScript-проект — бот работает на вашем сервере, без подписки и лимитов."
+        content="Визуальный конструктор чат-ботов с открытым кодом: соберите сценарий из блоков для Telegram, Алисы, VK и MAX и скачайте готовый TypeScript-проект."
     />
-    <meta
-        property="og:title"
-        content="Конструктор чат-ботов с исходным кодом — Umbot Flow (open-source)"
-    />
+    <meta property="og:title" content="Конструктор чат-ботов с исходным кодом — Umbot Flow" />
     <meta
         property="og:description"
-        content="Визуальный конструктор чат-ботов с открытым исходным кодом. Соберите сценарий из блоков для Telegram, Алисы, VK и MAX, скачайте JSON и сгенерируйте готовый TypeScript-проект — бот работает на вашем сервере, без подписки и лимитов."
+        content="Визуальный конструктор чат-ботов с открытым кодом: соберите сценарий из блоков для Telegram, Алисы, VK и MAX и скачайте готовый TypeScript-проект."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://flow.maxim-m.ru/" />
     <meta property="og:site_name" content="Umbot Flow" />
-    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -44,19 +45,18 @@
     />
     <meta property="og:locale" content="ru_RU" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-        name="twitter:title"
-        content="Конструктор чат-ботов с исходным кодом — Umbot Flow (open-source)"
-    />
+    <meta name="twitter:title" content="Конструктор чат-ботов с исходным кодом — Umbot Flow" />
     <meta
         name="twitter:description"
-        content="Визуальный конструктор чат-ботов с открытым исходным кодом. Соберите сценарий из блоков для Telegram, Алисы, VK и MAX, скачайте JSON и сгенерируйте готовый TypeScript-проект — бот работает на вашем сервере, без подписки и лимитов."
+        content="Визуальный конструктор чат-ботов с открытым кодом: соберите сценарий из блоков для Telegram, Алисы, VK и MAX и скачайте готовый TypeScript-проект."
     />
-    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
     <link rel="canonical" href="https://flow.maxim-m.ru/" />
+    <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/" />
+    <link rel="alternate" hreflang="en" href="https://flow.maxim-m.ru/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/" />
     <link rel="stylesheet" href="/styles/landing.css" />
     <link rel="stylesheet" href="/src/landing-fonts.css" />
-    <link rel="stylesheet" href="/styles/um13-ghost.css" />
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -75,17 +75,33 @@
                     </span>
             Umbot Flow
         </a>
-        <nav class="main" aria-label="Основная навигация">
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
             <a href="#features">Возможности</a>
             <a href="#how">Как работает</a>
             <a href="/compare/">Сравнение</a>
             <a href="/docs/">Документация</a>
             <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
             <a class="cta-mini" href="/app">
                 <span class="cta-full">Открыть редактор</span>
                 <span class="cta-short">В редактор</span>
             </a>
-        </nav>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -132,8 +148,8 @@
                 </p>
                 <p class="subtitle">
                     Бесплатный визуальный конструктор ботов для
-                    <strong>Telegram, MAX, VK, Viber</strong>, навыков для <strong>Алисы, SmartApp CберCалют,
-                    Маруси</strong> и других платформ. Никакого кода на этапе проектирования — и готовый
+                    <strong>Telegram, MAX, VK, Viber</strong>, навыков для <strong>Алисы, СберСалют
+                    (SmartApp), Маруси</strong> и других платформ. Никакого кода на этапе проектирования — и готовый
                     TypeScript-проект на выходе, с возможностью дальнейшего редактирования в конструкторе.
                 </p>
                 <div class="cta-row">
@@ -371,26 +387,26 @@
                 </p>
             </div>
             <div class="platforms-row">
-                        <span class="platform tone-command">
+                        <a class="platform tone-command" href="/telegram-bot/">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M21 4L3 11l6 2 2 6 3-5 5 4 2-14z" />
                             </svg>
                             Telegram
-                        </span>
-                <span class="platform tone-response">
+                        </a>
+                <a class="platform tone-response" href="/alice-skill/">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="9" />
                                 <path d="M8 12h8M12 8v8" opacity="0" />
                                 <path d="M9 12a3 3 0 0 1 6 0c0 2-3 2-3 4" />
                             </svg>
                             Алиса
-                        </span>
-                <span class="platform tone-command">
+                        </a>
+                <a class="platform tone-command" href="/vk-bot/">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M4 6l8-3 8 3-8 3-8-3zM4 6v12l8 3 8-3V6M12 9v12" />
                             </svg>
                             VK
-                        </span>
+                        </a>
                 <span class="platform tone-step">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="9" />
@@ -421,6 +437,9 @@
                             SmartApp
                         </span>
             </div>
+            <p class="platforms-more reveal">
+                <a href="/multiplatform-bot/">Мультиплатформенный бот: один сценарий для всех платформ →</a>
+            </p>
         </div>
     </section>
 
@@ -603,9 +622,9 @@
                 вам — навсегда и бесплатно.
             </p>
         </div>
-        <div class="table-scroll reveal">
+        <div class="table-scroll reveal" tabindex="0" role="region" aria-labelledby="compare-caption">
             <table class="compare-table">
-                <caption class="visually-hidden">
+                <caption class="visually-hidden" id="compare-caption">
                     Краткое сравнение облачных конструкторов чат-ботов и Umbot
                     Flow
                 </caption>
@@ -656,6 +675,8 @@
             Полное сравнение по 9 критериям и честный разбор «кому что
             подходит» — на странице
             <a href="/compare/">«Umbot Flow против облачных конструкторов»</a>.
+            А разбор болей разработки ботов и того, что umbot решает из коробки, —
+            на странице <a href="/problems/">«Проблемы и решения»</a>.
         </p>
     </section>
 
@@ -692,7 +713,7 @@
                     </summary>
                     <div class="a">
                         Редактор работает в браузере — сервер не нужен. Для запуска
-                        сгенерированного бота нужен Node.js 22 или новее. Бот будет работать
+                        сгенерированного бота нужен Node.js 24 или новее. Бот будет работать
                         на вашем сервере, данные хранятся локально.
                     </div>
                 </details>
@@ -810,11 +831,15 @@
             <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
         </div>
         <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/problems/">Проблемы и решения</a>
             <a href="/compare/">Сравнение</a>
             <a href="/docs/">Документация</a>
-            <a href="/docs/quick-start/">Быстрый старт</a>
             <a href="/docs/faq/">FAQ</a>
-            <a href="/docs/en/">English</a>
+            <a href="/en/">English</a>
         </div>
     </div>
 </footer>
@@ -825,7 +850,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Umbot Flow",
-        "image": "https://flow.maxim-m.ru/og-image.png",
+        "image": "https://flow.maxim-m.ru/og-image.jpg",
         "description": "Визуальный редактор для создания чат-ботов. Логика собирается блоками на холсте, редактор генерирует конфигурацию, из которой CLI разворачивает готовый TypeScript-проект бота.",
         "url": "https://flow.maxim-m.ru/",
         "applicationCategory": "DeveloperApplication",
@@ -835,13 +860,13 @@
             "price": "0",
             "priceCurrency": "RUB"
         },
-        "softwareVersion": "1.0.0",
+        "softwareVersion": "1.1.0",
         "featureList": [
             "Визуальный флоу-редактор с drag-and-drop",
             "Живое превью чата внутри редактора",
             "Экспорт конфигурации в один клик",
             "Автоматическая генерация TypeScript-проекта",
-            "Поддержка Telegram, Алисы, VK, Маруси, Viber, MAX"
+            "Поддержка Telegram, Алисы, VK, Маруси, Viber, MAX, SmartApp"
         ],
         "programmingLanguage": "TypeScript",
         "applicationSubCategory": "Chatbot Builder",
@@ -867,7 +892,7 @@
                 "name": "Нужен ли свой сервер?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Редактор работает в браузере — сервер не нужен. Для запуска сгенерированного бота нужен Node.js 22 или новее. Бот будет работать на вашем сервере, данные хранятся локально."
+                    "text": "Редактор работает в браузере — сервер не нужен. Для запуска сгенерированного бота нужен Node.js 24 или новее. Бот будет работать на вашем сервере, данные хранятся локально."
                 }
             },
             {
@@ -916,7 +941,7 @@
 <!-- Призрак-спутник в ТИХОМ режиме: лендинг — витрина, не сцена.
 Он прилетает в нижний угол после 60с бездействия, дремлет там
 и уплывает, как только человек возвращается к чтению -->
-<script src="/um13-ghost.js?v=5" data-um13-mode="quiet" defer></script>
-<script src="/metrika.js" async></script>
+<script type="module" src="/scripts/ghost-loader.js"></script>
+<script src="/metrika.js?v=1" async></script>
 </body>
 </html>

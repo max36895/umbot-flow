@@ -5,33 +5,56 @@
 
 // === Template variable patterns ===
 
-/** Matches {{variable}} template syntax */
-export const TEMPLATE_VAR_REGEX = /\{\{(\w+)\}\}/g;
+/** Matches {{variable}} template syntax (включая dotted-имена user.name, как в CLI) */
+export const TEMPLATE_VAR_REGEX = /\{\{([\w.]+)\}\}/g;
 
 // === ChatPreview patterns ===
 
-// Согласие/отказ — ровно те же паттерны, что Text.isSayTrue/isSayFalse в umbot:
+// Согласие/отказ — ровно те же паттерны, что Text.isSayTrue/isSayFalse в umbot 3.2.0:
 // превью обязано отвечать как сгенерированный бот. Ключевое слово — отдельное слово
 // («да», но не «когда»/«абракадабра»); «ок», «ага», «хорошо» согласием в umbot не считаются.
+// Отрицание перед согласием («не согласен») или после «конечно» («конечно нет»,
+// «конечно не дам») подтверждением не считается.
 const WORD_START = '(?<![a-zа-яё0-9_])';
 const WORD_END = '(?![a-zа-яё0-9_])';
 
 /** Согласие пользователя (Text.isSayTrue umbot) */
 export const IS_SAY_TRUE_REGEX = new RegExp(
-    `${WORD_START}(?:да|конечно)${WORD_END}|${WORD_START}(?:соглас|подтвер)`,
+    `${WORD_START}(?:да|конечно)${WORD_END}` +
+        `(?!\\s+не(?:т)?${WORD_END})` +
+        `|(?<!не\\s)${WORD_START}(?:соглас|подтвер)`,
     'iu',
 );
 
 /** Отказ пользователя (Text.isSayFalse umbot) */
 export const IS_SAY_FALSE_REGEX = new RegExp(`${WORD_START}(?:нет|неа|не)${WORD_END}`, 'iu');
 
+/** Нормализация как Text.normalizeSayText: пунктуация и лишние пробелы не меняют смысл. */
+export function normalizeSayText(text: string): string {
+    return text
+        .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+/** Согласие пользователя — как Text.isSayTrue (umbot 3.2.0). */
+export function isSayTrue(text: string): boolean {
+    const normalized = text ? normalizeSayText(text) : '';
+    return normalized ? IS_SAY_TRUE_REGEX.test(normalized) : false;
+}
+
+/** Отказ пользователя — как Text.isSayFalse (umbot 3.2.0). */
+export function isSayFalse(text: string): boolean {
+    const normalized = text ? normalizeSayText(text) : '';
+    return normalized ? IS_SAY_FALSE_REGEX.test(normalized) : false;
+}
+
 /**
- * Ссылка — как Text.isUrl umbot: строка начинается с http(s):// и разбирается как URL.
- * Регистр важен (как в umbot): ввод пользователя umbot проверяет уже в нижнем регистре,
- * поэтому вызывающий код приводит ввод к нижнему регистру сам, а значение переменной — нет.
+ * Ссылка — как Text.isUrl umbot: схема http(s):// без учёта регистра,
+ * строка должна разбираться как URL.
  */
 export function isUrl(text: string): boolean {
-    if (!text.startsWith('https://') && !text.startsWith('http://')) return false;
+    if (!/^https?:\/\//i.test(text)) return false;
     try {
         new URL(text);
         return true;

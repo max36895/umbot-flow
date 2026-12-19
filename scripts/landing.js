@@ -38,7 +38,10 @@
                     const href = logo.getAttribute('href') || '/';
                     if (location.pathname === href) {
                         // уже здесь: прокрутим наверх, как честная ссылка на главную
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        const reduce =
+                            typeof window.matchMedia === 'function' &&
+                            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
                         clicks = 0;
                     } else {
                         window.location.href = href;
@@ -144,4 +147,90 @@
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+})();
+
+// Мобильное меню: ссылки навигации прячутся в выпадающий список под шапкой
+(function () {
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('main-nav');
+    if (!toggle || !nav) return;
+
+    const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+    const labelOpen = isEn ? 'Open menu' : 'Открыть меню';
+    const labelClose = isEn ? 'Close menu' : 'Закрыть меню';
+
+    function setOpen(open, moveFocus) {
+        const wasOpen = nav.classList.contains('open');
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
+        // Фокус уводим в меню, чтобы Tab шёл по ссылкам, а не мимо под оверлей
+        if (open && !wasOpen && moveFocus) {
+            const first = nav.querySelector('a');
+            if (first) first.focus();
+        } else if (!open && wasOpen && moveFocus) {
+            toggle.focus();
+        }
+    }
+
+    toggle.addEventListener('click', function () {
+        const open = !nav.classList.contains('open');
+        setOpen(open, open);
+    });
+
+    nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setOpen(false, false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+            setOpen(false, true);
+        }
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!nav.classList.contains('open')) return;
+        if (e.target.closest('.nav-toggle') || e.target.closest('#main-nav')) return;
+        setOpen(false, false);
+    });
+
+    // Закрываем меню, когда фокус ушёл из него (Tab по ссылкам меню)
+    nav.addEventListener('focusout', function (e) {
+        if (!nav.classList.contains('open')) return;
+        const next = e.relatedTarget;
+        if (!next) return;
+        if (next === toggle || toggle.contains(next) || nav.contains(next)) return;
+        setOpen(false, false);
+    });
+
+    // При переходе на десктоп сбрасываем открытое мобильное меню
+    if (typeof window.matchMedia === 'function') {
+        const mq = window.matchMedia('(min-width: 861px)');
+        const closeOnDesktop = function (e) {
+            if (e.matches) setOpen(false, false);
+        };
+        if (typeof mq.addEventListener === 'function') mq.addEventListener('change', closeOnDesktop);
+        else if (typeof mq.addListener === 'function') mq.addListener(closeOnDesktop);
+    }
+})();
+
+// Демо-флоу: SMIL-анимации искр не отключаются CSS-медиазапросом —
+// останавливаем их вручную, если пользователь просит меньше движения
+(function () {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function sync() {
+        document.querySelectorAll('.demo-canvas').forEach(function (svg) {
+            const fn = mq.matches ? 'pauseAnimations' : 'unpauseAnimations';
+            if (typeof svg[fn] === 'function') svg[fn]();
+        });
+    }
+
+    sync();
+    if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', sync);
+    } else if (typeof mq.addListener === 'function') {
+        mq.addListener(sync);
+    }
 })();

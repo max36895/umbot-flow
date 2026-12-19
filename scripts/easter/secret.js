@@ -195,7 +195,6 @@ function buildUm13Doc() {
             'UM-13. Бот, которого забыли экспортировать. Теперь он твой: собран из его истории.',
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'prod',
         isLocalStorage: true,
         fallback: { text: 'UM-13: я вас не понял. но я привык, что меня не понимают.' },
         welcome: { text: '', buttons: [] },

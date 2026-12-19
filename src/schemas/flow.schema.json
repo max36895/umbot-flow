@@ -12,8 +12,7 @@
             "items": {
                 "type": "string",
                 "enum": ["alisa", "marusia", "smart_app", "telegram", "vk", "max_app", "viber"]
-            },
-            "minItems": 1
+            }
         },
         "database": {
             "type": "object",
@@ -23,7 +22,6 @@
             },
             "required": ["type"]
         },
-        "mode": { "type": "string", "enum": ["dev", "prod", "strict_prod"] },
         "isLocalStorage": { "type": "boolean" },
         "nodes": {
             "type": "array",
@@ -97,7 +95,7 @@
         },
         "ConditionNode": {
             "type": "object",
-            "required": ["id", "type", "name", "variable", "operator"],
+            "required": ["id", "type", "name", "operator"],
             "properties": {
                 "id": { "type": "string" },
                 "type": { "type": "string", "const": "condition" },
@@ -173,15 +171,21 @@
                 "min": { "type": "number" },
                 "max": { "type": "number" },
                 "url": { "type": "string" },
-                "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
-                "headers": { "type": "string" },
-                "body": { "type": "string" },
+                "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] },
+                "headers": { "anyOf": [{ "type": "string" }, { "type": "object" }] },
+                "body": {
+                    "anyOf": [
+                        { "type": "string" },
+                        { "type": "object" },
+                        { "type": "array" }
+                    ]
+                },
                 "saveResponseTo": { "type": "string" }
             }
         },
         "FlowCondition": {
             "type": "object",
-            "required": ["variable", "operator", "value"],
+            "required": ["operator"],
             "properties": {
                 "variable": { "type": "string" },
                 "operator": {
@@ -202,6 +206,7 @@
                     ]
                 },
                 "value": {},
+                "targetNodeId": { "type": "string" },
                 "responseTrue": { "$ref": "#/$defs/ConditionResponse" },
                 "responseFalse": { "$ref": "#/$defs/ConditionResponse" }
             }
@@ -210,8 +215,7 @@
             "type": "object",
             "properties": {
                 "text": { "type": "string" },
-                "buttons": { "type": "array", "items": { "$ref": "#/$defs/Button" } },
-                "targetNodeId": { "type": "string" }
+                "buttons": { "type": "array", "items": { "$ref": "#/$defs/Button" } }
             }
         },
         "Edge": {

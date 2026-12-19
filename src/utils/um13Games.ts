@@ -45,7 +45,6 @@ function gameMeta(name: string, description: L): Omit<FlowDocument, 'nodes' | 'e
         description: loc(description),
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'prod',
         isLocalStorage: true,
         fallback: {
             text: loc({

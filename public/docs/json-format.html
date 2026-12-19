@@ -7,6 +7,8 @@
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>Формат flow.json — спецификация | Umbot Flow</title>
         <meta
@@ -24,16 +26,22 @@
         <meta property="og:title" content="Формат flow.json — спецификация | Umbot Flow" />
         <meta
             property="og:description"
-            content="Полная спецификация формата flow.json конструктора чат-ботов Umbot Flow: структура документа, типы узлов, связи, переменные."
+            content="Полная спецификация формата flow.json конструктора чат-ботов Umbot Flow: структура документа, типы узлов, связи, переменные, операторы условий."
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://flow.maxim-m.ru/docs/json-format/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
         <meta property="og:locale" content="ru_RU" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta name="twitter:title" content="Формат flow.json — спецификация | Umbot Flow" />
+        <meta name="twitter:description" content="Полная спецификация формата flow.json конструктора чат-ботов Umbot Flow: структура документа, типы узлов, связи, переменные, операторы условий." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
 
-        <link rel="stylesheet" href="/docs/docs.css?v=1" />
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
     </head>
     <body class="page-json">
         <div class="container">
@@ -74,7 +82,8 @@
     "welcome": { "text": "Привет!" }
 }</code></pre>
 
-            <table>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица раздела JSON-формат">
+                <table>
                 <tr>
                     <th>Поле</th>
                     <th>Описание</th>
@@ -127,9 +136,11 @@
                     <td>Комментарии к переменным: имя → описание</td>
                 </tr>
             </table>
+            </div>
 
             <h2>Типы узлов</h2>
-            <table>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица раздела JSON-формат">
+                <table>
                 <tr>
                     <th>Тип</th>
                     <th>Назначение</th>
@@ -159,6 +170,7 @@
                     <td>Завершение — закрывает диалог</td>
                 </tr>
             </table>
+            </div>
 
             <h3>Command — команда</h3>
             <pre><code>{
@@ -170,7 +182,8 @@
     "saveTo": "lastGreeting",
     "response": { "text": "Привет, {{userName}}!", "buttons": [] }
 }</code></pre>
-            <table>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица раздела JSON-формат">
+                <table>
                 <tr>
                     <th>Поле</th>
                     <th>Описание</th>
@@ -192,6 +205,7 @@
                     <td>Текст ответа, TTS, кнопки, карточка, завершение диалога</td>
                 </tr>
             </table>
+            </div>
 
             <h3>Step — шаг</h3>
             <pre><code>{
@@ -226,7 +240,8 @@
             </p>
 
             <h4>Операторы сравнения</h4>
-            <table>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица раздела JSON-формат">
+                <table>
                 <tr>
                     <th>Код</th>
                     <th>Проверка</th>
@@ -256,6 +271,7 @@
                     <td>Значение — корректный URL</td>
                 </tr>
             </table>
+            </div>
 
             <h3>Action — действие</h3>
             <p class="muted">
@@ -268,7 +284,8 @@
 
             <h2>Связи (edges)</h2>
             <pre><code>{ "from": "node_123", "to": "node_456", "type": "next" }</code></pre>
-            <table>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица раздела JSON-формат">
+                <table>
                 <tr>
                     <th>Тип</th>
                     <th>Описание</th>
@@ -290,6 +307,7 @@
                     <td>Переход при совпадении слота</td>
                 </tr>
             </table>
+            </div>
 
             <h2>Подстановка переменных</h2>
             <p class="muted">
@@ -323,6 +341,69 @@
                 </li>
             </ul>
         </div>
-        <script src="/metrika.js" async></script>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Разделы документации">
+                    <a href="/docs/">Документация</a>
+                    <a href="/docs/quick-start/">Быстрый старт</a>
+                    <a href="/docs/blocks/">Типы блоков</a>
+                    <a href="/docs/json-format/">JSON-формат</a>
+                    <a href="/docs/faq/">FAQ</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/">На главную</a>
+                    <a href="/telegram-bot/">Telegram-бот</a>
+                    <a href="/alice-skill/">Навык для Алисы</a>
+                    <a href="/vk-bot/">VK-бот</a>
+                    <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+                    <a href="/problems/">Проблемы и решения</a>
+                    <a href="/compare/">Сравнение</a>
+                    <a href="/app">Открыть редактор</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Документация",
+                        "item": "https://flow.maxim-m.ru/docs/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "JSON-формат",
+                        "item": "https://flow.maxim-m.ru/docs/json-format/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "TechArticle",
+                "headline": "Формат flow.json — спецификация | Umbot Flow",
+                "description": "Полная спецификация формата flow.json конструктора чат-ботов Umbot Flow: структура документа, типы узлов, связи, переменные, операторы условий.",
+                "url": "https://flow.maxim-m.ru/docs/json-format/",
+                "inLanguage": "ru-RU",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Umbot Flow",
+                    "url": "https://flow.maxim-m.ru/"
+                }
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
     </body>
 </html>

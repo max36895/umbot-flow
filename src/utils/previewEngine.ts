@@ -12,7 +12,7 @@ import type {
     StepNodeData,
 } from '../types/flow';
 import { t, tf } from '../i18n';
-import { TEMPLATE_VAR_REGEX, IS_SAY_TRUE_REGEX, IS_SAY_FALSE_REGEX, isUrl } from './regex';
+import { TEMPLATE_VAR_REGEX, isSayTrue, isSayFalse, isUrl } from './regex';
 
 /**
  * Движок превью чата — симуляция бота, сгенерированного `umbot create from-flow`.
@@ -98,7 +98,9 @@ export const EMPTY_STATE: DialogState = { vars: {}, waitStep: null };
 
 /** Защита от prototype pollution при записи в vars. */
 function isSafeVarName(name: string): boolean {
-    return name !== '__proto__' && name !== 'constructor' && name !== 'prototype';
+    return !String(name)
+        .split('.')
+        .some((part) => part === '__proto__' || part === 'constructor' || part === 'prototype');
 }
 
 /** Убирает обёртку {{ }} у имени переменной (VariablePicker вставляет {{var}}). */
@@ -329,9 +331,9 @@ function evaluateCondition(
         case 'isNotEmpty':
             return !!condVar;
         case 'isSayTrue':
-            return IS_SAY_TRUE_REGEX.test(condVar);
+            return isSayTrue(condVar);
         case 'isSayFalse':
-            return IS_SAY_FALSE_REGEX.test(condVar);
+            return isSayFalse(condVar);
         case 'isUrl':
             return isUrl(condVar);
         default:
@@ -461,8 +463,9 @@ function runInlineConditions(conditions: FlowCondition[] | undefined, ctx: TurnC
         if (!varName && !supportsInput) continue;
 
         if (evaluateCondition(cond, ctx)) {
-            const target = cond.responseTrue?.targetNodeId
-                ? nodeById(ctx.doc, cond.responseTrue.targetNodeId)
+            // CLI читает targetNodeId на верхнем уровне условия и только для ветки true
+            const target = cond.targetNodeId
+                ? nodeById(ctx.doc, cond.targetNodeId)
                 : undefined;
             if (target && (target.type === 'step' || target.type === 'command')) {
                 ctx.nextIntent = target.id;
@@ -486,16 +489,23 @@ function runBlock(block: FlowNodeData, ctx: TurnContext): void {
     const { doc } = ctx;
 
     if (block.type === 'condition') {
-        const result = evaluateCondition(block as FlowNodeData & FlowCondition, ctx);
+        const condBlock = block as FlowNodeData & FlowCondition;
+        const result = evaluateCondition(condBlock, ctx);
         const edge = doc.edges.find(
             (e) => e.from === block.id && e.type === (result ? 'branch_true' : 'branch_false'),
         );
         const target = edge ? nodeById(doc, edge.to) : undefined;
-        if (!target) return;
-        if (target.type === 'step' || target.type === 'command') {
+        if (target && (target.type === 'step' || target.type === 'command')) {
             ctx.nextIntent = target.id;
-        } else if (BLOCK_TYPES.has(target.type)) {
+        } else if (target && BLOCK_TYPES.has(target.type)) {
             runBlock(target, ctx);
+        } else {
+            // Как в CLI: если ветка без ребра (или ведёт на end), используется responseTrue/False
+            const branch = result ? condBlock.responseTrue : condBlock.responseFalse;
+            if (branch) {
+                addText(ctx, branch.text);
+                addButtons(ctx, branch.buttons);
+            }
         }
         return;
     }
@@ -539,7 +549,7 @@ function runCommand(cmd: CommandNodeData, ctx: TurnContext): void {
     addButtons(ctx, cmd.response?.buttons, cmd.response?.shuffleButtons);
     setCard(ctx, cmd.response?.card);
 
-    const hasConditionWithTarget = (cmd.conditions ?? []).some((c) => c.responseTrue?.targetNodeId);
+    const hasConditionWithTarget = (cmd.conditions ?? []).some((c) => c.targetNodeId);
     if (!hasConditionWithTarget) {
         const next = findNextNonBlockNode(ctx.doc, cmd.id);
         if (next) ctx.nextIntent = next.id;
@@ -560,9 +570,7 @@ function runStep(step: StepNodeData, ctx: TurnContext): void {
 
     for (const b of outgoingBlocks(ctx.doc, step.id)) runBlock(b, ctx);
 
-    const hasConditionWithTarget = (step.conditions ?? []).some(
-        (c) => c.responseTrue?.targetNodeId,
-    );
+    const hasConditionWithTarget = (step.conditions ?? []).some((c) => c.targetNodeId);
     if (!hasConditionWithTarget) {
         const next = findNextNonBlockNode(ctx.doc, step.id);
         if (next) ctx.nextIntent = next.id;

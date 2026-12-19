@@ -9,7 +9,6 @@ const validDoc: FlowDocument = {
     description: '',
     platforms: ['telegram'],
     database: { type: 'file', config: {} },
-    mode: 'dev',
     isLocalStorage: true,
     nodes: [
         {
@@ -580,6 +579,40 @@ describe('ValidationError.field — для подсветки полей в UI',
         expect(err?.field).toBe('saveTo');
     });
 
+    it('dotted-имя переменной из валидных идентификаторов допустимо (как в CLI)', () => {
+        const doc: FlowDocument = {
+            ...validDoc,
+            nodes: [
+                {
+                    type: 'command',
+                    id: 'c1',
+                    name: 'c1',
+                    slots: ['go'],
+                    isPattern: false,
+                    response: { text: 'ok', buttons: [], sounds: [] },
+                    saveTo: 'user.name',
+                    actions: [{ type: 'set_variable', field: 'profile.city', value: 'Moscow' }],
+                },
+                {
+                    type: 'step',
+                    id: 's1',
+                    name: 's1',
+                    prompt: { text: 'q', buttons: [] },
+                    saveTo: 'user.age',
+                    saveAs: 'original',
+                },
+            ],
+            edges: [],
+        };
+        expect(validateGraph(doc).some((e) => e.code === 'INVALID_VAR_NAME')).toBe(false);
+
+        const bad: FlowDocument = {
+            ...doc,
+            nodes: [{ ...(doc.nodes[0] as FlowDocument['nodes'][number]), saveTo: 'user..name' }],
+        };
+        expect(validateGraph(bad).some((e) => e.code === 'INVALID_VAR_NAME')).toBe(true);
+    });
+
     it('ACTION_MISSING_VALUE помечает field=actions', () => {
         const doc: FlowDocument = {
             ...validDoc,
@@ -823,5 +856,282 @@ describe('getFlowWarnings (как поведёт себя сгенерирова
         };
         const errors = validateGraph(doc).filter((e) => e.code === 'INVALID_TARGET');
         expect(errors.map((e) => e.nodeId)).toEqual(['a']);
+    });
+
+    it('MAX/Viber: предупреждает о лишних кнопках только для выбранных платформ', () => {
+        const withButtons = (count: number, platforms: FlowDocument['platforms']) =>
+            ({
+                ...validDoc,
+                platforms,
+                nodes: [
+                    {
+                        ...command('Меню'),
+                        response: {
+                            text: 'Меню',
+                            buttons: Array.from({ length: count }, (_, i) => ({
+                                title: `Кнопка ${i + 1}`,
+                                type: 'action' as const,
+                            })),
+                            sounds: [],
+                        },
+                    },
+                ],
+                edges: [],
+            }) as FlowDocument;
+
+        expect(getFlowWarnings(withButtons(31, ['max_app'])).map((w) => w.code)).toEqual([
+            'MAX_BUTTONS_LIMIT',
+        ]);
+        expect(getFlowWarnings(withButtons(25, ['viber'])).map((w) => w.code)).toEqual([
+            'VIBER_BUTTONS_LIMIT',
+        ]);
+        expect(getFlowWarnings(withButtons(31, ['telegram']))).toEqual([]);
+        expect(getFlowWarnings(withButtons(25, ['telegram']))).toEqual([]);
+    });
+
+    it('MAX/Viber: кнопки приветствия из настроек без ноды welcome тоже учитываются', () => {
+        const doc: FlowDocument = {
+            ...validDoc,
+            platforms: ['max_app'],
+            nodes: [command('Меню')],
+            edges: [],
+            welcome: {
+                text: 'Привет',
+                buttons: Array.from({ length: 31 }, (_, i) => ({
+                    title: `Кнопка ${i + 1}`,
+                    type: 'action' as const,
+                })),
+            },
+        };
+        const warnings = getFlowWarnings(doc);
+        expect(warnings.some((w) => w.code === 'MAX_BUTTONS_LIMIT')).toBe(true);
+    });
+});
+
+describe('правила CLI umbot 3.2.0', () => {
+    const httpCommand = (action: {
+        url?: string;
+        method?: string;
+        headers?: unknown;
+        body?: unknown;
+    }): FlowDocument => ({
+        ...validDoc,
+        nodes: [
+            {
+                type: 'command',
+                id: 'http',
+                name: 'http',
+                slots: ['go'],
+                isPattern: false,
+                response: { text: '', buttons: [], sounds: [] },
+                actions: [{ type: 'http_request', ...action } as never],
+            },
+            { type: 'end', id: 'end1' },
+        ],
+        edges: [{ from: 'http', to: 'end1', type: 'next' }],
+    });
+
+    it('схема принимает http_request как CLI: headers-объект, body-объект/массив, HEAD/OPTIONS, platforms: []', () => {
+        const doc: FlowDocument = {
+            ...validDoc,
+            platforms: [],
+            nodes: [
+                {
+                    type: 'action',
+                    id: 'a',
+                    name: 'a',
+                    text: '',
+                    buttons: [],
+                    actions: [
+                        {
+                            type: 'http_request',
+                            url: 'https://api.example.com/x',
+                            method: 'HEAD',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: { a: 1 },
+                            saveResponseTo: 'r',
+                        },
+                        {
+                            type: 'http_request',
+                            url: 'https://api.example.com/y',
+                            method: 'OPTIONS',
+                            body: [1, 2, 3],
+                        },
+                    ],
+                },
+            ],
+            edges: [],
+        };
+        expect(validateSchemaLevel(doc)).toEqual([]);
+    });
+
+    it('схема принимает условия без value/variable, как CLI (isSayTrue/isEmpty)', () => {
+        const doc: FlowDocument = {
+            ...validDoc,
+            nodes: [
+                {
+                    type: 'command',
+                    id: 'c',
+                    name: 'c',
+                    slots: ['go'],
+                    isPattern: false,
+                    response: { text: '', buttons: [], sounds: [] },
+                    conditions: [{ operator: 'isSayTrue' } as never],
+                },
+                { type: 'end', id: 'end1' },
+            ],
+            edges: [{ from: 'c', to: 'end1', type: 'next' }],
+        };
+        expect(validateSchemaLevel(doc)).toEqual([]);
+    });
+
+    it('DUPLICATE_PLATFORMS: дубликат платформы отклоняется, как в CLI', () => {
+        const doc: FlowDocument = { ...validDoc, platforms: ['telegram', 'telegram'] };
+        expect(validateGraph(doc).some((e) => e.code === 'DUPLICATE_PLATFORMS')).toBe(true);
+    });
+
+    it('INVALID_REGEX_SLOT: битая регулярка при isPattern', () => {
+        const doc: FlowDocument = {
+            ...validDoc,
+            nodes: [
+                {
+                    type: 'command',
+                    id: 'c',
+                    name: 'c',
+                    slots: ['('],
+                    isPattern: true,
+                    response: { text: '', buttons: [], sounds: [] },
+                },
+                { type: 'end', id: 'end1' },
+            ],
+            edges: [{ from: 'c', to: 'end1', type: 'next' }],
+        };
+        expect(validateGraph(doc).some((e) => e.code === 'INVALID_REGEX_SLOT')).toBe(true);
+    });
+
+    it('INVALID_CONDITION_TARGET: цель условия только существующий шаг/команда', () => {
+        const makeCmd = (targetNodeId: string) => ({
+            ...validDoc,
+            nodes: [
+                {
+                    type: 'command' as const,
+                    id: 'c',
+                    name: 'c',
+                    slots: ['go'],
+                    isPattern: false,
+                    response: { text: '', buttons: [], sounds: [] },
+                    conditions: [
+                        {
+                            variable: 'x',
+                            operator: 'isEmpty' as const,
+                            value: '',
+                            targetNodeId,
+                        },
+                    ],
+                },
+                {
+                    type: 'step' as const,
+                    id: 'ask',
+                    name: 'ask',
+                    prompt: { text: '', buttons: [] },
+                    saveTo: 'name',
+                    saveAs: 'original' as const,
+                },
+                { type: 'end' as const, id: 'end1' },
+            ],
+            edges: [{ from: 'ask', to: 'end1' as const, type: 'next' as const }],
+        });
+        expect(
+            validateGraph(makeCmd('missing') as FlowDocument).some(
+                (e) => e.code === 'INVALID_CONDITION_TARGET',
+            ),
+        ).toBe(true);
+        expect(
+            validateGraph(makeCmd('end1') as FlowDocument).some(
+                (e) => e.code === 'INVALID_CONDITION_TARGET',
+            ),
+        ).toBe(true);
+        expect(
+            validateGraph(makeCmd('ask') as FlowDocument).some(
+                (e) => e.code === 'INVALID_CONDITION_TARGET',
+            ),
+        ).toBe(false);
+    });
+
+    it('{{env.*}} в http_request: секреты платформ запрещены, HTTP_* разрешены', () => {
+        const restricted = validateGraph(
+            httpCommand({
+                url: 'https://api.example.com',
+                method: 'GET',
+                headers: { Authorization: 'Bearer {{env.TELEGRAM_TOKEN}}' },
+            }),
+        );
+        expect(restricted.some((e) => e.code === 'RESTRICTED_ENV_NAME')).toBe(true);
+        expect(
+            restricted.some((e) => e.code === 'INVALID_ENV_NAME'),
+            'должно быть только restricted',
+        ).toBe(false);
+
+        const restrictedKey = validateGraph(
+            httpCommand({
+                url: 'https://api.example.com',
+                method: 'GET',
+                headers: { '{{env.TELEGRAM_TOKEN}}': 'x' },
+            }),
+        );
+        expect(restrictedKey.some((e) => e.code === 'RESTRICTED_ENV_NAME')).toBe(true);
+
+        const allowed = validateGraph(
+            httpCommand({
+                url: 'https://api.example.com',
+                method: 'GET',
+                headers: { Authorization: 'Bearer {{env.HTTP_AUTHORIZATION}}' },
+            }),
+        );
+        expect(allowed.some((e) => e.code === 'RESTRICTED_ENV_NAME')).toBe(false);
+
+        const invalid = validateGraph(
+            httpCommand({ url: 'https://api.example.com/{{env.1BAD}}', method: 'GET' }),
+        );
+        expect(invalid.some((e) => e.code === 'INVALID_ENV_NAME')).toBe(true);
+    });
+
+    it('HTTP_URL_ORIGIN: переменная сценария не может выбирать хост', () => {
+        expect(
+            validateGraph(httpCommand({ url: '{{host}}/api', method: 'GET' })).some(
+                (e) => e.code === 'HTTP_URL_ORIGIN',
+            ),
+        ).toBe(true);
+        expect(
+            validateGraph(
+                httpCommand({ url: 'https://api.example.com/{{id}}', method: 'GET' }),
+            ).some((e) => e.code === 'HTTP_URL_ORIGIN'),
+        ).toBe(false);
+        expect(
+            validateGraph(httpCommand({ url: '{{env.API_HOST}}/path', method: 'GET' })).some(
+                (e) => e.code === 'HTTP_URL_ORIGIN',
+            ),
+        ).toBe(false);
+    });
+
+    it('UNSAFE_VAR_NAME / UNSAFE_VAR_REF: ключи прототипа отклоняются, как в CLI', () => {
+        const doc: FlowDocument = {
+            ...validDoc,
+            nodes: [
+                {
+                    type: 'step',
+                    id: 'ask',
+                    name: 'ask',
+                    prompt: { text: 'Привет {{user.__proto__}}', buttons: [] },
+                    saveTo: '__proto__',
+                    saveAs: 'original',
+                },
+                { type: 'end', id: 'end1' },
+            ],
+            edges: [{ from: 'ask', to: 'end1', type: 'next' }],
+        };
+        const codes = validateGraph(doc).map((e) => e.code);
+        expect(codes).toContain('UNSAFE_VAR_NAME');
+        expect(codes).toContain('UNSAFE_VAR_REF');
     });
 });

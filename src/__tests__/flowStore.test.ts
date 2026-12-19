@@ -14,7 +14,6 @@ beforeEach(() => {
             description: '',
             platforms: ['telegram'],
             database: { type: 'file', config: {} },
-            mode: 'dev',
             isLocalStorage: true,
             fallback: { text: 'Sorry' },
             welcome: { text: 'Hi', buttons: [] },
@@ -117,7 +116,6 @@ describe('flowStore', () => {
             description: '',
             platforms: ['telegram'],
             database: { type: 'file', config: {} },
-            mode: 'dev',
             isLocalStorage: true,
             nodes: [
                 {
@@ -139,6 +137,28 @@ describe('flowStore', () => {
         useFlowStore.getState().fromJSON(doc);
         expect(useFlowStore.getState().nodes).toHaveLength(1);
         expect(useFlowStore.getState().metadata.name).toBe('imported');
+    });
+
+    it('не экспортирует устаревшее поле mode (CLI 3.2.0 его игнорирует)', () => {
+        const legacy = {
+            schemaVersion: '1.0',
+            name: 'legacy-mode',
+            version: '1.0.0',
+            description: '',
+            platforms: ['telegram'],
+            database: { type: 'file', config: {} },
+            mode: 'prod',
+            isLocalStorage: true,
+            nodes: [],
+            edges: [],
+            fallback: { text: '' },
+            welcome: { text: '', buttons: [] },
+            helpText: { text: '' },
+            variables: {},
+        } as unknown as FlowDocument;
+
+        useFlowStore.getState().fromJSON(legacy);
+        expect('mode' in useFlowStore.getState().toJSON()).toBe(false);
     });
 
     it('metadata updates', () => {
@@ -301,7 +321,6 @@ describe('flowStore', () => {
             description: '',
             platforms: ['telegram'],
             database: { type: 'file', config: {} },
-            mode: 'dev',
             isLocalStorage: true,
             fallback: { text: '' },
             welcome: { text: '', buttons: [] },
@@ -342,7 +361,6 @@ describe('flowStore', () => {
             description: '',
             platforms: ['telegram'],
             database: { type: 'file', config: {} },
-            mode: 'dev',
             isLocalStorage: true,
             fallback: { text: '' },
             welcome: { text: '', buttons: [] },
@@ -435,7 +453,6 @@ describe('flowStore', () => {
                     description: '',
                     platforms: ['telegram'],
                     database: { type: 'file', config: {} },
-                    mode: 'dev',
                     isLocalStorage: true,
                     fallback: { text: '' },
                     welcome: { text: '', buttons: [] },
@@ -487,7 +504,6 @@ describe('flowStore', () => {
                     description: '',
                     platforms: ['telegram'],
                     database: { type: 'file', config: {} },
-                    mode: 'dev',
                     isLocalStorage: true,
                     fallback: { text: '' },
                     welcome: { text: '', buttons: [] },
@@ -517,5 +533,71 @@ describe('flowStore', () => {
             next?: string;
         };
         expect(pasted.next).toBeUndefined();
+    });
+
+    it('fromJSON нормализует данные CLI: targetNodeId условия и headers/body-объекты', () => {
+        const doc: FlowDocument = {
+            schemaVersion: '1.0',
+            name: 'cli',
+            version: '1.0.0',
+            description: '',
+            platforms: ['telegram'],
+            database: { type: 'file', config: {} },
+            isLocalStorage: true,
+            nodes: [
+                {
+                    type: 'command',
+                    id: 'c',
+                    name: 'c',
+                    slots: ['go'],
+                    isPattern: false,
+                    response: { text: '', buttons: [], sounds: [] },
+                    actions: [
+                        {
+                            type: 'http_request',
+                            url: 'https://api.example.com',
+                            method: 'post' as never,
+                            headers: { Authorization: 'Bearer x' },
+                            body: { a: '{{b}}' },
+                        },
+                    ],
+                    conditions: [
+                        {
+                            variable: 'x',
+                            operator: 'isEmpty',
+                            value: '',
+                            responseTrue: {
+                                text: 'ok',
+                                targetNodeId: 'next',
+                            } as never,
+                        },
+                    ],
+                },
+                {
+                    type: 'step',
+                    id: 'next',
+                    name: 'next',
+                    prompt: { text: '', buttons: [] },
+                    saveTo: 'name',
+                    saveAs: 'original',
+                },
+            ],
+            edges: [],
+            fallback: { text: '' },
+            welcome: { text: '', buttons: [] },
+            helpText: { text: '' },
+            variables: {},
+        };
+        useFlowStore.getState().fromJSON(doc);
+        const cmd = useFlowStore.getState().nodes.find((n) => n.id === 'c')
+            ?.data as unknown as {
+            conditions?: { targetNodeId?: string; responseTrue?: Record<string, unknown> }[];
+            actions?: { method?: string; headers?: unknown; body?: unknown }[];
+        };
+        expect(cmd.conditions?.[0]?.targetNodeId).toBe('next');
+        expect(cmd.conditions?.[0]?.responseTrue?.targetNodeId).toBeUndefined();
+        expect(cmd.actions?.[0]?.method).toBe('POST');
+        expect(cmd.actions?.[0]?.headers).toBe(JSON.stringify({ Authorization: 'Bearer x' }));
+        expect(cmd.actions?.[0]?.body).toBe(JSON.stringify({ a: '{{b}}' }));
     });
 });

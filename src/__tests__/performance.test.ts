@@ -16,7 +16,6 @@ function makeMetadata() {
         description: '',
         platforms: ['telegram'] as FlowDocument['platforms'],
         database: { type: 'file', config: {} } as FlowDocument['database'],
-        mode: 'dev' as FlowDocument['mode'],
         isLocalStorage: true,
         fallback: { text: 'Sorry' },
         welcome: { text: 'Welcome', buttons: [] },

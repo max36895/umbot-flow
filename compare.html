@@ -7,7 +7,10 @@
 -->
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="manifest" href="/manifest.json">
@@ -15,10 +18,11 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
     <title>Umbot Flow против облачных конструкторов ботов — сравнение</title>
     <meta
         name="description"
-        content="Чем Umbot Flow отличается от SaleBot, Botmother и других облачных конструкторов чат-ботов: открытый исходный код, без подписок и платежей, бот работает на вашем сервере, без лимитов на сообщения. Open-source аналог конструкторов ботов."
+        content="Чем открытый конструктор Umbot Flow отличается от SaleBot, Botmother и других облачных сервисов: код и данные у вас, без подписок и лимитов."
     />
     <meta
         property="og:title"
@@ -26,11 +30,11 @@
     />
     <meta
         property="og:description"
-        content="Открытый исходный код, без подписок и платежей, бот на вашем сервере и без лимитов. Чем open-source конструктор Umbot Flow отличается от SaleBot, Botmother и других облачных сервисов."
+        content="Чем открытый конструктор Umbot Flow отличается от SaleBot, Botmother и других облачных сервисов: код и данные у вас, без подписок и лимитов."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://flow.maxim-m.ru/compare/" />
-    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt"
@@ -44,9 +48,9 @@
     />
     <meta
         name="twitter:description"
-        content="Открытый исходный код, без подписок и платежей, бот на вашем сервере и без лимитов. Open-source альтернатива облачным конструкторам чат-ботов."
+        content="Чем открытый конструктор Umbot Flow отличается от SaleBot, Botmother и других облачных сервисов: код и данные у вас, без подписок и лимитов."
     />
-    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
     <link rel="canonical" href="https://flow.maxim-m.ru/compare/" />
     <link rel="stylesheet" href="/styles/landing.css" />
     <link rel="stylesheet" href="/src/landing-fonts.css" />
@@ -68,16 +72,32 @@
                     </span>
             Umbot Flow
         </a>
-        <nav class="main" aria-label="Основная навигация">
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
             <a href="/#features">Возможности</a>
             <a href="/#how">Как работает</a>
             <a href="/docs/">Документация</a>
             <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
             <a class="cta-mini" href="/app">
                 <span class="cta-full">Открыть редактор</span>
                 <span class="cta-short">В редактор</span>
             </a>
-        </nav>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -106,9 +126,9 @@
 
     <!-- ============ ТАБЛИЦА СРАВНЕНИЯ ============ -->
     <section class="block container">
-        <div class="table-scroll reveal">
+        <div class="table-scroll reveal" tabindex="0" role="region" aria-labelledby="compare-caption">
             <table class="compare-table">
-                <caption class="visually-hidden">
+                <caption class="visually-hidden" id="compare-caption">
                     Сравнение облачных конструкторов чат-ботов и Umbot Flow
                 </caption>
                 <thead>
@@ -176,7 +196,7 @@
                     <th scope="row">Платформы</th>
                     <td class="cell-mid">Обычно 1–3 мессенджера на тариф</td>
                     <td class="cell-good">
-                        7 платформ из одной логики: Telegram, Алиса, VK, Маруся, Max,
+                        7 платформ из одной логики: Telegram, Алиса, VK, Маруся, MAX,
                         Viber, SmartApp. Дополнительно можно подключить любую свою платформу
                     </td>
                 </tr>
@@ -184,7 +204,7 @@
                     <th scope="row">Что нужно для запуска</th>
                     <td class="cell-mid">Только браузер — всё в облаке</td>
                     <td class="cell-mid">
-                        Node.js 22+ на вашем VPS (или час работы разработчика)
+                        Node.js 24+ на вашем VPS (или час работы разработчика)
                     </td>
                 </tr>
                 </tbody>
@@ -320,7 +340,7 @@
                     </summary>
                     <div class="a">
                         Сценарий собирается визуально, без кода. Для запуска нужен сервер
-                        с Node.js 22+ и одна команда CLI — по
+                        с Node.js 24+ и одна команда CLI — по
                         <a href="/docs/quick-start/">пошаговой инструкции</a> это делает
                         любой человек за вечер. Если совсем не хочется — передайте
                         скачанный проект разработчику или нейросети: это обычный TypeScript-код.
@@ -401,8 +421,12 @@
         </div>
         <div class="footer-links">
             <a href="/">Главная</a>
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/problems/">Проблемы и решения</a>
             <a href="/docs/">Документация</a>
-            <a href="/docs/quick-start/">Быстрый старт</a>
             <a href="/docs/faq/">FAQ</a>
         </div>
     </div>
@@ -455,7 +479,7 @@
                 "name": "Нужен ли разработчик?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Сценарий собирается визуально, без кода. Для запуска нужен сервер с Node.js 22+ и одна команда CLI — по пошаговой инструкции это делает любой человек за вечер. Если совсем не хочется — передайте скачанный проект разработчику: это обычный TypeScript-код."
+                    "text": "Сценарий собирается визуально, без кода. Для запуска нужен сервер с Node.js 24+ и одна команда CLI — по пошаговой инструкции это делает любой человек за вечер. Если совсем не хочется — передайте скачанный проект разработчику: это обычный TypeScript-код."
                 }
             },
             {
@@ -485,6 +509,6 @@
         ]
     }
 </script>
-<script src="/metrika.js" async></script>
+<script src="/metrika.js?v=1" async></script>
 </body>
 </html>

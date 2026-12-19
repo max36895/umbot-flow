@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ru">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Мультиплатформенный чат-бот из одного сценария — Umbot Flow</title>
+    <meta name="description" content="Один визуальный сценарий для Telegram, Алисы, VK, Маруси, MAX, Viber и SmartApp. Umbot Flow генерирует открытый TypeScript-проект для вашего сервера." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/multiplatform-bot/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/multiplatform-bot/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/multiplatform-bot/" />
+    <meta property="og:title" content="Мультиплатформенный чат-бот из одного сценария — Umbot Flow" />
+    <meta property="og:description" content="Один визуальный сценарий для Telegram, Алисы, VK, Маруси, MAX, Viber и SmartApp. Umbot Flow генерирует открытый TypeScript-проект для вашего сервера." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/multiplatform-bot/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Мультиплатформенный чат-бот из одного сценария — Umbot Flow" />
+    <meta name="twitter:description" content="Один визуальный сценарий для Telegram, Алисы, VK, Маруси, MAX, Viber и SmartApp. Umbot Flow генерирует открытый TypeScript-проект для вашего сервера." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
+            <a href="/#features">Возможности</a>
+            <a href="/#how">Как работает</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Открыть редактор</span>
+                <span class="cta-short">В редактор</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="/">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Мультиплатформенный бот</span>
+                </nav>
+                <h1>Мультиплатформенный чат-бот: один сценарий — семь платформ</h1>
+                <p class="subtitle">Не копируйте диалоги для каждого мессенджера: соберите логику один раз, а umbot развернёт её для Telegram, Алисы, VK, Маруси, MAX, Viber и SmartApp.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Открыть редактор <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/quick-start/">Быстрый старт</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="features">
+        <div class="block-head reveal">
+            <h2>Что вы получаете</h2>
+            <p>Блоки, кнопки, переменные, ветвления и HTTP-запросы — всё, что нужно настоящему боту, без написания кода сценария.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg></span>
+                <h3>Семь платформ из одной схемы</h3>
+                <p>Telegram, Алиса, VK, Маруся, MAX, Viber и SmartApp — нужные платформы включаются комбинацией в настройках сценария.</p>
+            </div>
+            <div class="feature reveal tone-step">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Единая логика диалога</h3>
+                <p>Команды, шаги, условия, действия и ответы собираются один раз на холсте. Изменение сценария сразу относится ко всем платформам.</p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Переменные и ветвления</h3>
+                <p>Общие переменные, условия и подстановки <code>{{переменная}}</code> работают одинаково на всех платформах.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>HTTP общий для всех</h3>
+                <p>Запросы к API и CRM через блок «Действие» не зависят от платформы: логика интеграции пишется один раз.</p>
+            </div>
+            <div class="feature reveal tone-help">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></svg></span>
+                <h3>Голос и текст</h3>
+                <p>Для Алисы можно добавить TTS-озвучку у блоков, а текстовые платформы покажут обычный текст ответа.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Один открытый проект</h3>
+                <p>CLI umbot генерирует TypeScript-проект с адаптерами выбранных платформ. Код и данные остаются у вас.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="how">
+        <div class="block-head reveal">
+            <h2>Как это собрать</h2>
+            <p>Четыре шага от идеи до бота, работающего на вашем сервере.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Соберите сценарий один раз</h3>
+                <p>Опишите диалог блоками на холсте: команды-триггеры, шаги для уточнений, условия для веток и ответы с кнопками. Отметьте платформы, для которых нужен бот.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Проверьте в превью</h3>
+                <p>Превью моделирует поведение сгенерированного бота: слоты, шаги, переменные и кнопки. Ошибки проверяются до экспорта.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Экспортируйте flow.json</h3>
+                <p>Редактор проверит схему и граф и отдаст один файл конфигурации для всех платформ.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Запустите на нужных платформах</h3>
+                <p>Выполните <code>npx umbot create from-flow flow.json --output ./my-bot</code>, укажите токены платформ в <code>.env</code> и запустите проект на своём сервере.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
+                />
+            </picture>
+            <figcaption>Редактор Umbot Flow: палитра блоков, холст со сценарием и панель инструментов</figcaption>
+        </figure>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Платформы и что важно знать</h2>
+            <ul>
+                <li><a href="/telegram-bot/">Telegram</a> — inline-кнопки, команды, меню и шаги ввода.</li>
+                <li><a href="/alice-skill/">Алиса</a> — голосовой навык с TTS-озвучкой реплик.</li>
+                <li><a href="/vk-bot/">VK</a> — бот для сообщества с сообщениями и кнопками.</li>
+                <li>Маруся — голосовой навык платформы Сбера.</li>
+                <li>MAX — мессенджер VK.</li>
+                <li>Viber — бот для сообществ и чатов Viber.</li>
+                <li>SmartApp (СберСалют) — смартап для экосистемы Сбера.</li>
+            </ul>
+            <p>
+                У каждой платформы свои адаптеры umbot: генератор сам подключает нужные и
+                собирает единый TypeScript-проект. Не нужно держать пять копий сценария и
+                синхронизировать тексты вручную.
+            </p>
+
+            <h2>Практический пример: один бот для трёх каналов</h2>
+            <p>
+                Допустим, у сервиса есть меню «Услуги», «Цены» и «Записаться». В редакторе
+                это одна команда с кнопками, несколько шагов и условие проверки города.
+                После экспорта <code>flow.json</code> можно сгенерировать проект сразу с
+                Telegram, VK и Алисой: в первых двух каналах пользователь получит кнопки,
+                а в навыке та же ветка прозвучит голосом, если у блоков заполнен TTS-текст.
+            </p>
+            <p>
+                Переменные, собранные в одном канале, имеют одинаковые имена в сценарии,
+                а HTTP-действие выполняет один и тот же запрос к вашему API. Если для
+                конкретной платформы нужна своя логика, сгенерированный TypeScript-проект
+                открыт для правок: адаптеры платформ подключаются в одном месте.
+            </p>
+
+            <h2>Что получается на выходе</h2>
+            <p>
+                Вы получаете открытый <code>flow.json</code> с описанием диалога и
+                TypeScript-проект, который поднимает адаптеры выбранных платформ. Проект
+                можно развернуть на одном сервере, хранить в git и обновлять: изменили
+                сценарий в редакторе — заново экспортировали конфигурацию и пересобрали
+                проект. Никаких дублирующихся копий логики для каждого мессенджера.
+            </p>
+
+            <h2>Что учесть при переносе сценария</h2>
+            <p>
+                Некоторые возможности платформ отличаются: голосовые навыки требуют
+                TTS-текста, а в мессенджерах важнее кнопки и короткие сообщения. Поэтому
+                в редакторе предусмотрены служебные блоки приветствия, помощи и ответа по
+                умолчанию — их можно настроить под каждый канал, а основную ветку оставить
+                общей. Тексты ответов стоит писать короткими: они одинаково хорошо
+                читаются в чате и звучат в озвучке.
+            </p>
+
+            <h2>Зачем нужен мультиплатформенный подход</h2>
+            <p>
+                Один и тот же бот нужен пользователям в разных мессенджерах: кому-то удобно
+                писать в Telegram, кому-то — в VK, а для голосовых сценариев нужна Алиса.
+                Облачные конструкторы часто ограничивают набор платформ тарифом, а закрытый
+                формат не даёт перенести логику. В Umbot Flow сценарий хранится в открытом
+                <code>flow.json</code>, а итоговый проект принадлежит вам.
+            </p>
+            <pre><code>npx umbot create from-flow flow.json --output ./my-bot
+cd my-bot
+npm install
+npm run build
+npm start</code></pre>
+            <p>
+                Дальше проект можно развернуть на VPS или в контейнере, дописать интеграции
+                и обновлять сценарий через редактор. Сравнение с облачными сервисами —
+                <a href="/compare/">на отдельной странице</a>, устройство формата — в
+                <a href="/docs/json-format/">спецификации flow.json</a>.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Какие платформы поддерживаются?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Семь платформ: Telegram, Алиса, VK, Маруся, MAX, Viber и SmartApp (СберСалют). Можно выбрать одну или несколько платформ одновременно.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли запустить один сценарий на нескольких платформах?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Платформы включаются комбинацией в настройках сценария, и umbot генерирует проект с адаптерами для выбранных платформ.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Нужны ли отдельные сценарии для голоса и текста?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Нет, логика общая: для Алисы можно добавить TTS-текст у блоков, а текстовые платформы покажут обычный текст ответа.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Это бесплатно?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да, Umbot Flow — open-source проект под лицензией MIT. Вы платите только за свой сервер, если он нужен для запуска бота.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Чем это отличается от облачного мультиплатформенного конструктора?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Облачные сервисы сдают бота в аренду и обычно ограничивают платформы тарифом. Umbot Flow отдаёт TypeScript-проект и flow.json, которые остаются у вас навсегда.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Один сценарий — все платформы</h2>
+            <p>Соберите логику в визуальном редакторе и получите открытый TypeScript-проект для семи платформ.</p>
+            <a class="btn-primary" href="/app">Открыть редактор →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · открытый код на
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/problems/">Проблемы и решения</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="/docs/faq/">FAQ</a>
+            <a href="/en/">English</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Мультиплатформенный бот",
+                        "item": "https://flow.maxim-m.ru/multiplatform-bot/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Какие платформы поддерживаются?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Семь платформ: Telegram, Алиса, VK, Маруся, MAX, Viber и SmartApp (СберСалют). Можно выбрать одну или несколько платформ одновременно."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли запустить один сценарий на нескольких платформах?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Платформы включаются комбинацией в настройках сценария, и umbot генерирует проект с адаптерами для выбранных платформ."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Нужны ли отдельные сценарии для голоса и текста?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Нет, логика общая: для Алисы можно добавить TTS-текст у блоков, а текстовые платформы покажут обычный текст ответа."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Это бесплатно?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да, Umbot Flow — open-source проект под лицензией MIT. Вы платите только за свой сервер, если он нужен для запуска бота."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Чем это отличается от облачного мультиплатформенного конструктора?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Облачные сервисы сдают бота в аренду и обычно ограничивают платформы тарифом. Umbot Flow отдаёт TypeScript-проект и flow.json, которые остаются у вас навсегда."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Мультиплатформенный чат-бот: один сценарий — семь платформ",
+                "description": "Один визуальный сценарий для Telegram, Алисы, VK, Маруси, MAX, Viber и SmartApp. Umbot Flow генерирует открытый TypeScript-проект для вашего сервера.",
+                "totalTime": "PT30M",
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": 1,
+                        "name": "Соберите сценарий один раз",
+                        "text": "Опишите диалог блоками на холсте: команды-триггеры, шаги для уточнений, условия для веток и ответы с кнопками. Отметьте платформы, для которых нужен бот."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 2,
+                        "name": "Проверьте в превью",
+                        "text": "Превью моделирует поведение сгенерированного бота: слоты, шаги, переменные и кнопки. Ошибки проверяются до экспорта."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 3,
+                        "name": "Экспортируйте flow.json",
+                        "text": "Редактор проверит схему и граф и отдаст один файл конфигурации для всех платформ."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 4,
+                        "name": "Запустите на нужных платформах",
+                        "text": "Выполните npx umbot create from-flow flow.json --output ./my-bot, укажите токены платформ в .env и запустите проект на своём сервере."
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

@@ -8,10 +8,12 @@
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
-        <title>Как создать чат-бота и навык за 15 минут — Быстрый старт | Umbot Flow</title>
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
+        <title>Быстрый старт: чат-бот за 15 минут — Umbot Flow</title>
         <meta
             name="description"
-            content="Пошаговая инструкция по созданию бота для Telegram и VK или навыка Алисы в визуальном конструкторе: от первого блока на холсте до запущенного проекта на своём сервере за 15 минут."
+            content="Пошагово: как собрать бота для Telegram и VK или навык Алисы в визуальном конструкторе, проверить сценарий и запустить проект на своём сервере за 15 минут."
         />
         <link rel="canonical" href="https://flow.maxim-m.ru/docs/quick-start/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/quick-start/" />
@@ -23,20 +25,26 @@
         />
         <meta
             property="og:title"
-            content="Как создать чат-бота и навык за 15 минут — Быстрый старт | Umbot Flow"
+            content="Быстрый старт: чат-бот за 15 минут — Umbot Flow"
         />
         <meta
             property="og:description"
-            content="Пошаговая инструкция по созданию бота для Telegram и VK или навыка Алисы в визуальном конструкторе: от первого блока на холсте до запущенного проекта на своём сервере за 15 минут."
+            content="Пошагово: как собрать бота для Telegram и VK или навык Алисы в визуальном конструкторе, проверить сценарий и запустить проект на своём сервере за 15 минут."
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://flow.maxim-m.ru/docs/quick-start/" />
-        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
         <meta property="og:locale" content="ru_RU" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.png" />
+        <meta name="twitter:title" content="Быстрый старт: чат-бот за 15 минут — Umbot Flow" />
+        <meta name="twitter:description" content="Пошагово: как собрать бота для Telegram и VK или навык Алисы в визуальном конструкторе, проверить сценарий и запустить проект на своём сервере за 15 минут." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
 
-        <link rel="stylesheet" href="/docs/docs.css?v=1" />
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
     </head>
     <body>
         <div class="container">
@@ -52,29 +60,32 @@
             <div class="step-card">
                 <div class="step-num">1</div>
                 <div class="step-content">
-                    <h3>Откройте редактор</h3>
+                    <h2>Откройте редактор</h2>
                     <p>
                         На <a href="/">главной странице</a> нажмите «Открыть редактор». Редактор
                         работает прямо в браузере: слева — палитра блоков, в центре — холст, сверху
                         — панель инструментов. Проект автоматически сохраняется, файл конфигурации
                         можно забрать в любой момент.
                     </p>
-                    <img
-                        class="doc-shot"
-                        loading="lazy"
-                        decoding="async"
-                        src="/docs/img/quick-start-overview.png"
-                        width="1440"
-                        height="900"
-                        alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
-                    />
+                    <picture>
+                        <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                        <img
+                            class="doc-shot"
+                            loading="lazy"
+                            decoding="async"
+                            src="/docs/img/quick-start-overview.png"
+                            width="1440"
+                            height="900"
+                            alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
+                        />
+                    </picture>
                 </div>
             </div>
 
             <div class="step-card">
                 <div class="step-num">2</div>
                 <div class="step-content">
-                    <h3>Поставьте блок команды</h3>
+                    <h2>Поставьте блок команды</h2>
                     <p>
                         Перетащите блок «Команда» из палитры на холст. Команда — это реакция на
                         слова пользователя: он пишет «привет», бот отвечает настроенным текстом.
@@ -87,28 +98,31 @@
             <div class="step-card">
                 <div class="step-num">3</div>
                 <div class="step-content">
-                    <h3>Настройте триггеры и ответ</h3>
+                    <h2>Настройте триггеры и ответ</h2>
                     <p>
                         Нажмите на блок — откроется панель свойств. Заполните слова-триггеры
                         («привет», «здравствуй») и текст ответа («Привет! Я бот книжного магазина.
                         Как вас зовут?»). У каждого поля есть подсказка, которая объясняет значение.
                     </p>
-                    <img
-                        class="doc-shot"
-                        loading="lazy"
-                        decoding="async"
-                        src="/docs/img/quick-start-props.png"
-                        width="1440"
-                        height="900"
-                        alt="Панель свойств блока редактора: поля имени блока, слов-триггеров и текста ответа"
-                    />
+                    <picture>
+                        <source type="image/webp" srcset="/docs/img/quick-start-props.webp" />
+                        <img
+                            class="doc-shot"
+                            loading="lazy"
+                            decoding="async"
+                            src="/docs/img/quick-start-props.png"
+                            width="1440"
+                            height="900"
+                            alt="Панель свойств блока редактора: поля имени блока, слов-триггеров и текста ответа"
+                        />
+                    </picture>
                 </div>
             </div>
 
             <div class="step-card">
                 <div class="step-num">4</div>
                 <div class="step-content">
-                    <h3>Сохраните ответ пользователя в переменную</h3>
+                    <h2>Сохраните ответ пользователя в переменную</h2>
                     <p>
                         Добавьте блок «Шаг» и протяните связь от первого блока ко второму. Вопрос
                         «Как вас зовут?» уже задан в ответе первого блока, поэтому в шаге достаточно
@@ -124,7 +138,7 @@
             <div class="step-card">
                 <div class="step-num">5</div>
                 <div class="step-content">
-                    <h3>Проверьте сценарий в превью</h3>
+                    <h2>Проверьте сценарий в превью</h2>
                     <p>
                         Нажмите «Предпросмотр чата» на верхней панели и напишите «привет». Превью
                         проигрывает сценарий так же, как это сделает платформа: показывает
@@ -137,7 +151,7 @@
             <div class="step-card">
                 <div class="step-num">6</div>
                 <div class="step-content">
-                    <h3>Экспортируйте конфигурацию</h3>
+                    <h2>Экспортируйте конфигурацию</h2>
                     <p>
                         Нажмите «Проверить и экспортировать». Редактор проверит сценарий (пустые
                         ответы, потерянные блоки, дубли имён) и предложит скачать файл
@@ -156,9 +170,9 @@
             <div class="step-card">
                 <div class="step-num">7</div>
                 <div class="step-content">
-                    <h3>Установите Node.js</h3>
+                    <h2>Установите Node.js</h2>
                     <p>
-                        Для запуска бота нужен Node.js версии 22 или новее — скачайте его с
+                        Для запуска бота нужен Node.js версии 24 или новее — скачайте его с
                         <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.
                         Если Node.js уже установлен, проверьте версию командой <code>node -v</code>.
                     </p>
@@ -168,7 +182,7 @@
             <div class="step-card">
                 <div class="step-num">8</div>
                 <div class="step-content">
-                    <h3>Сгенерируйте проект</h3>
+                    <h2>Сгенерируйте проект</h2>
                     <p>Откройте терминал в папке с файлом <code>flow.json</code> и выполните:</p>
                     <pre><code>npx umbot create from-flow flow.json --output ./my-bot</code></pre>
                     <p>
@@ -182,7 +196,7 @@
             <div class="step-card">
                 <div class="step-num">9</div>
                 <div class="step-content">
-                    <h3>Запустите бота</h3>
+                    <h2>Запустите бота</h2>
                     <p>Установите зависимости, соберите проект и запустите бота:</p>
                     <pre><code>cd my-bot
 npm install
@@ -259,7 +273,7 @@ npm start</code></pre>
                         "@type": "HowToStep",
                         "position": 7,
                         "name": "Установите Node.js",
-                        "text": "Для запуска бота нужен Node.js версии 22 или новее — скачайте его с nodejs.org. Если Node.js уже установлен, проверьте версию командой node -v."
+                        "text": "Для запуска бота нужен Node.js версии 24 или новее — скачайте его с nodejs.org. Если Node.js уже установлен, проверьте версию командой node -v."
                     },
                     {
                         "@type": "HowToStep",
@@ -276,6 +290,54 @@ npm start</code></pre>
                 ]
             }
         </script>
-        <script src="/metrika.js" async></script>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Разделы документации">
+                    <a href="/docs/">Документация</a>
+                    <a href="/docs/quick-start/">Быстрый старт</a>
+                    <a href="/docs/blocks/">Типы блоков</a>
+                    <a href="/docs/json-format/">JSON-формат</a>
+                    <a href="/docs/faq/">FAQ</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/">На главную</a>
+                    <a href="/telegram-bot/">Telegram-бот</a>
+                    <a href="/alice-skill/">Навык для Алисы</a>
+                    <a href="/vk-bot/">VK-бот</a>
+                    <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+                    <a href="/problems/">Проблемы и решения</a>
+                    <a href="/compare/">Сравнение</a>
+                    <a href="/app">Открыть редактор</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Документация",
+                        "item": "https://flow.maxim-m.ru/docs/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Быстрый старт",
+                        "item": "https://flow.maxim-m.ru/docs/quick-start/"
+                    }
+                ]
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
     </body>
 </html>

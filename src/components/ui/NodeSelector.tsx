@@ -4,6 +4,8 @@ interface NodeSelectorProps {
     value: string;
     onChange: (nodeId: string) => void;
     excludeId?: string;
+    /** Ограничить список типами нод (например, только command/step для цели условия). */
+    allowedTypes?: string[];
     className?: string;
 }
 
@@ -12,13 +14,19 @@ export default function NodeSelector({
     value,
     onChange,
     excludeId,
+    allowedTypes,
     className = '',
 }: NodeSelectorProps) {
     const nodes = useFlowStore((s) => s.nodes);
 
     // Исключаем текущую ноду и стартовую: End — легитимная цель
     // («после этого шага завершить диалог»). Welcome остаётся в списке.
-    const availableNodes = nodes.filter((n) => n.id !== excludeId && n.type !== 'start');
+    const availableNodes = nodes.filter(
+        (n) =>
+            n.id !== excludeId &&
+            n.type !== 'start' &&
+            (!allowedTypes || (!!n.type && allowedTypes.includes(n.type))),
+    );
 
     return (
         <select

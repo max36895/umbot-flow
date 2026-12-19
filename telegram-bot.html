@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Конструктор ботов для Telegram без кода — Umbot Flow</title>
+    <meta name="description" content="Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/telegram-bot/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/telegram-bot/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/telegram-bot/" />
+    <meta property="og:title" content="Конструктор ботов для Telegram без кода — Umbot Flow" />
+    <meta property="og:description" content="Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/telegram-bot/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Конструктор ботов для Telegram без кода — Umbot Flow" />
+    <meta name="twitter:description" content="Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
+            <a href="/#features">Возможности</a>
+            <a href="/#how">Как работает</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Открыть редактор</span>
+                <span class="cta-short">В редактор</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="/">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Бот для Telegram</span>
+                </nav>
+                <h1>Конструктор чат-ботов для Telegram</h1>
+                <p class="subtitle">Сценарий из блоков — как в Figma: команды, шаги, условия, кнопки и HTTP-запросы. Проверьте диалог в превью и получите готовый TypeScript-проект, который работает на вашем сервере.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Открыть редактор <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/quick-start/">Быстрый старт</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="features">
+        <div class="block-head reveal">
+            <h2>Что вы получаете</h2>
+            <p>Блоки, кнопки, переменные, ветвления и HTTP-запросы — всё, что нужно настоящему боту, без написания кода сценария.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Блоки вместо кода</h3>
+                <p>Команды, шаги, условия, действия, ответы и завершение соединяются рёбрами на холсте. Никакого синтаксиса и ручной вёрстки сценария.</p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8zM8 10h8M8 14h5" /></svg></span>
+                <h3>Кнопки и меню</h3>
+                <p>Добавляйте кнопки к ответам: простая кнопка отправляет свой текст боту, кнопка-цель сразу запускает связанный блок. В Telegram кнопки показываются inline.</p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Переменные и ветвления</h3>
+                <p>Сохраняйте ответы пользователя в переменные, проверяйте условия и ведите диалог по разным веткам. Подставляйте значения в текст через <code>{{userName}}</code>.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>HTTP и интеграции</h3>
+                <p>Блок «Действие» отправляет HTTP-запросы к внешнему API или CRM, сохраняет ответ в переменную и использует его дальше в диалоге.</p>
+            </div>
+            <div class="feature reveal tone-help">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 8l6 4-6 4V8z" /></svg></span>
+                <h3>Живое превью чата</h3>
+                <p>Проверьте сценарий до запуска: превью повторяет логику сгенерированного бота — слоты, шаги, условия и кнопки.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Открытый TypeScript-проект</h3>
+                <p>На выходе — flow.json и проект на фреймворке umbot. Код можно читать, версионировать в git и дописывать вручную.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="how">
+        <div class="block-head reveal">
+            <h2>Как это собрать</h2>
+            <p>Четыре шага от идеи до бота, работающего на вашем сервере.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Соберите сценарий на холсте</h3>
+                <p>Перетащите блоки «Команда», «Шаг», «Условие» и «Ответ», соедините их рёбрами. В редакторе уже есть демо-сценарий знакомства — его можно менять под свою задачу.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Проверьте диалог в превью</h3>
+                <p>Напишите боту «привет» в панели превью. Превью ведёт себя как сгенерированный бот: сохраняет переменные, ветвится по условиям и показывает ошибки прямо на блоках.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Скачайте flow.json</h3>
+                <p>Нажмите «Проверить и экспортировать»: редактор проверит сценарий по JSON Schema и графовым правилам — висячие рёбра, дубли имён, пустые ответы — и предложит файл конфигурации.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Сгенерируйте и запустите проект</h3>
+                <p>Выполните <code>npx umbot create from-flow flow.json --output ./my-bot</code>, установите зависимости, укажите токен бота в <code>.env</code> и запустите проект на своём сервере (Node.js 24+).</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="Редактор Umbot Flow: палитра блоков слева, холст с блоками сценария бота в центре и панель инструментов сверху"
+                />
+            </picture>
+            <figcaption>Редактор Umbot Flow: палитра блоков, холст со сценарием и панель инструментов</figcaption>
+        </figure>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Пример: бот записи на услугу</h2>
+            <p>
+                Команда «записаться» отвечает вопросом «На какую услугу хотите записаться?» с
+                кнопками. Шаг сохраняет выбор в переменную <code>service</code>, следующий шаг
+                запрашивает имя и пишет его в <code>userName</code>. Условие проверяет, что
+                данные заполнены, действие отправляет HTTP-запрос к вашей CRM, а финальный ответ
+                подтверждает запись текстом с подстановкой <code>{{userName}}</code>.
+            </p>
+            <p>
+                Такой сценарий собирается из шести типов блоков: команда, шаг, условие, действие,
+                ответ и завершение. Служебные блоки — старт, помощь и ответ по умолчанию —
+                настраиваются отдельно и не требуют кода.
+            </p>
+
+            <h2>Где запускать Telegram-бота</h2>
+            <p>
+                Редактор работает в браузере и не требует сервера. Сгенерированный бот — обычный
+                TypeScript-проект: для запуска нужен Node.js 24+ и ваш сервер или VPS. Токен
+                платформы указывается в <code>.env</code>, данные пользователей хранятся у вас
+                (файл или MongoDB — выбирается в настройках сценария).
+            </p>
+            <pre><code>npx umbot create from-flow flow.json --output ./my-bot
+cd my-bot
+npm install
+npm run build
+npm start</code></pre>
+            <p>
+                Проект поднимает локальный сервер на <code>localhost:3000</code>. Дальше его можно
+                развернуть на VPS, в контейнере или на любом хостинге с Node.js — код открыт,
+                его можно дописывать и версионировать в git.
+            </p>
+
+            <h2>Почему open-source, а не облачный конструктор</h2>
+            <p>
+                Облачные сервисы сдают бота в аренду: сценарий, код и данные живут у них, а вы
+                платите подписку и упираетесь в тарифные лимиты. Umbot Flow отдаёт весь
+                TypeScript-проект вам: без подписки, регистрации и привязки к чужому сервису.
+                Подробное сравнение по критериям — на странице
+                <a href="/compare/">«Umbot Flow против облачных конструкторов»</a>, пошаговая
+                инструкция — в <a href="/docs/quick-start/">быстром старте</a>.
+            </p>
+            <h2>Как устроены команды и шаги</h2>
+            <p>
+                Команда — это реакция на слова-триггеры: пользователь пишет «привет» или
+                «записаться», и бот отвечает текстом с кнопками. Шаг останавливает диалог и
+                ждёт ответа: его можно сохранить в переменную. Вопрос задаёт блок перед шагом,
+                а текст самого шага отправляется уже после ответа пользователя — так диалог
+                звучит естественно.
+            </p>
+            <p>
+                Условие проверяет значение переменной и разводит диалог по веткам «да/нет»,
+                действие выполняет HTTP-запрос или генерирует значение, а блок завершения
+                закрывает диалог. Если блоков несколько, рёбра «next» ведут к следующему
+                шагу цепочки. Перед экспортом редактор проверяет и схему документа, и граф:
+                пустые ответы, дубли имён, потерянные блоки — всё это видно до запуска.
+            </p>
+            <p>
+                Смотрите также: <a href="/alice-skill/">навык для Алисы</a>,
+                <a href="/vk-bot/">бот для VK</a> и
+                <a href="/multiplatform-bot/">мультиплатформенный бот</a> из одного сценария.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Это бесплатно?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Umbot Flow — open-source проект под лицензией MIT: редактор работает в браузере, а сгенерированный TypeScript-проект вы запускаете на своём сервере без подписок и лимитов.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Нужно ли уметь программировать?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Сценарий собирается визуально, без кода. Для запуска проекта понадобятся Node.js 24+ и терминал — пошаговая инструкция занимает около 15 минут. Готовый проект можно передать разработчику.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Какие кнопки поддерживаются в Telegram?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">К ответу можно привязать кнопки. Кнопка без цели отправляет свой текст боту как обычное сообщение, кнопка с целью сразу выполняет связанный блок сценария. При генерации для Telegram кнопки становятся inline-кнопками.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Где хранятся токен и данные пользователей?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Токен указывается в .env вашего проекта, данные хранятся на вашем сервере — в файле или MongoDB. Редактор работает в браузере и не отправляет сценарий наружу.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Чем это отличается от облачного конструктора?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Облачные сервисы сдают бота в аренду за подписку, а Umbot Flow отдаёт открытый TypeScript-проект: код, данные и логика остаются у вас. Подробнее — на странице сравнения.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Соберите Telegram-бота за вечер</h2>
+            <p>Откройте редактор с демо-сценарием, соберите логику и получите проект с исходным кодом на своём сервере.</p>
+            <a class="btn-primary" href="/app">Открыть редактор →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · открытый код на
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/problems/">Проблемы и решения</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="/docs/faq/">FAQ</a>
+            <a href="/en/">English</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Бот для Telegram",
+                        "item": "https://flow.maxim-m.ru/telegram-bot/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Это бесплатно?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Umbot Flow — open-source проект под лицензией MIT: редактор работает в браузере, а сгенерированный TypeScript-проект вы запускаете на своём сервере без подписок и лимитов."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Нужно ли уметь программировать?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Сценарий собирается визуально, без кода. Для запуска проекта понадобятся Node.js 24+ и терминал — пошаговая инструкция занимает около 15 минут. Готовый проект можно передать разработчику."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Какие кнопки поддерживаются в Telegram?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "К ответу можно привязать кнопки. Кнопка без цели отправляет свой текст боту как обычное сообщение, кнопка с целью сразу выполняет связанный блок сценария. При генерации для Telegram кнопки становятся inline-кнопками."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Где хранятся токен и данные пользователей?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Токен указывается в .env вашего проекта, данные хранятся на вашем сервере — в файле или MongoDB. Редактор работает в браузере и не отправляет сценарий наружу."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Чем это отличается от облачного конструктора?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Облачные сервисы сдают бота в аренду за подписку, а Umbot Flow отдаёт открытый TypeScript-проект: код, данные и логика остаются у вас. Подробнее — на странице сравнения."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Конструктор чат-ботов для Telegram",
+                "description": "Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере.",
+                "totalTime": "PT30M",
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": 1,
+                        "name": "Соберите сценарий на холсте",
+                        "text": "Перетащите блоки «Команда», «Шаг», «Условие» и «Ответ», соедините их рёбрами. В редакторе уже есть демо-сценарий знакомства — его можно менять под свою задачу."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 2,
+                        "name": "Проверьте диалог в превью",
+                        "text": "Напишите боту «привет» в панели превью. Превью ведёт себя как сгенерированный бот: сохраняет переменные, ветвится по условиям и показывает ошибки прямо на блоках."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 3,
+                        "name": "Скачайте flow.json",
+                        "text": "Нажмите «Проверить и экспортировать»: редактор проверит сценарий по JSON Schema и графовым правилам — висячие рёбра, дубли имён, пустые ответы — и предложит файл конфигурации."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 4,
+                        "name": "Сгенерируйте и запустите проект",
+                        "text": "Выполните npx umbot create from-flow flow.json --output ./my-bot, установите зависимости, укажите токен бота в .env и запустите проект на своём сервере (Node.js 24+)."
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

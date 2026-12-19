@@ -131,7 +131,6 @@ export default function Toolbar() {
             description: '',
             platforms: [],
             database: { type: 'file', config: {} },
-            mode: 'prod',
             isLocalStorage: true,
             nodes: [],
             edges: [],

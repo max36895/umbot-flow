@@ -11,7 +11,6 @@ function baseDoc(nodes: FlowDocument['nodes'], edges: FlowDocument['edges']): Fl
         description: '',
         platforms: ['telegram'],
         database: { type: 'file', config: {} },
-        mode: 'dev',
         isLocalStorage: true,
         fallback: { text: 'x' },
         welcome: { text: 'x', buttons: [] },

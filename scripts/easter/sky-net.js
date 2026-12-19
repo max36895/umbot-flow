@@ -459,7 +459,6 @@ function startGame(M) {
             description: 'СКУНЕТ. Собран из кнопок, слотов и квизов. Помнит каждую.',
             platforms: ['telegram'],
             database: { type: 'file', config: {} },
-            mode: 'prod',
             isLocalStorage: true,
             fallback: { text: 'СКУНЕТ не понял. СКУНЕТ пересчитывает вероятности.' },
             welcome: { text: '', buttons: [] },
