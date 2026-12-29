@@ -589,4 +589,7 @@ export default {
         'Create a new project? The current flow will be replaced (it stays in the recent list).',
     'projects.openTitle': 'Open project',
     'error.exportTitle': 'Export failed',
+    'demo.loaded': 'Template opened as a new project.',
+    'demo.loadedSaved':
+        'Template opened as a new project. The previous project is saved in the recent list.',
 } as const;

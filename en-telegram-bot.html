@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Open-Source Telegram Bot Builder — Umbot Flow</title>
+    <meta name="description" content="Open-source Telegram bot builder: design buttons, steps and branches on a visual canvas, test in a live preview and export a TypeScript project you own." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/en/telegram-bot/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/telegram-bot/" />
+        <link rel="alternate" hreflang="en" href="https://flow.maxim-m.ru/en/telegram-bot/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/telegram-bot/" />
+    <meta property="og:title" content="Open-Source Telegram Bot Builder — Umbot Flow" />
+    <meta property="og:description" content="Open-source Telegram bot builder: design buttons, steps and branches on a visual canvas, test in a live preview and export a TypeScript project you own." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/en/telegram-bot/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open-Source Telegram Bot Builder — Umbot Flow" />
+    <meta name="twitter:description" content="Open-source Telegram bot builder: design buttons, steps and branches on a visual canvas, test in a live preview and export a TypeScript project you own." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/en/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Main navigation">
+            <a href="/en/#features">Features</a>
+            <a href="/en/#how">How it works</a>
+            <a href="/docs/en/">Docs</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Open editor</span>
+                <span class="cta-short">Editor</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                    <a href="/en/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Telegram bot</span>
+                </nav>
+                <h1>Telegram bot builder with TypeScript source code you own</h1>
+                <p class="subtitle">Build the scenario from blocks on a canvas: commands, steps, conditions, buttons and HTTP requests. Test the dialog in the live preview and get a ready-to-run TypeScript project for your own server.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Open editor <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/en/quick-start/">Quick start</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="features">
+        <div class="block-head reveal">
+            <h2>What you get</h2>
+            <p>Blocks, buttons, variables, branches and HTTP requests — everything a real Telegram bot needs, without writing scenario code.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Blocks instead of code</h3>
+                <p>Commands, steps, conditions, actions, responses and end blocks are connected with edges on a canvas. No syntax to learn and no hand-written scenario code.</p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8zM8 10h8M8 14h5" /></svg></span>
+                <h3>Buttons and menus</h3>
+                <p>Attach buttons to replies: a plain button sends its text to the bot, while a button with a target runs the linked block immediately. In Telegram they are rendered as inline buttons.</p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Variables and branches</h3>
+                <p>Save user answers in variables, check conditions and route the dialog. Insert values into replies with <code>{{userName}}</code>.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>HTTP and integrations</h3>
+                <p>An Action block sends HTTP requests to an external API or CRM, saves the response to a variable and uses it later in the dialog.</p>
+            </div>
+            <div class="feature reveal tone-help">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 8l6 4-6 4V8z" /></svg></span>
+                <h3>Live chat preview</h3>
+                <p>Test the scenario before deploying: the preview mirrors the generated bot — slots, steps, conditions and buttons.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Open TypeScript project</h3>
+                <p>You get flow.json and a project built on the umbot framework. Read the code, version it in git and extend it by hand.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="how">
+        <div class="block-head reveal">
+            <h2>How to build it</h2>
+            <p>Four steps from an idea to a Telegram bot running on your own server.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Build the scenario on the canvas</h3>
+                <p>Drag Command, Step, Condition and Response blocks and connect them with edges. The editor opens with a demo scenario and ready-made templates — a booking form, a branching quiz and a support FAQ bot — that you can open in one click from the <a href="/en/examples/">examples page</a> and edit to fit your task.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Test the dialog in the preview</h3>
+                <p>Open the chat preview: the demo bot greets you and asks your name; reply to see how it saves variables and branches on conditions. Validation errors are highlighted on blocks in the editor.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Export flow.json</h3>
+                <p>Click "Validate & Export": the editor checks the scenario against the JSON Schema and graph rules — dangling edges, duplicate names, empty replies — and offers the configuration file.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Generate and run the project</h3>
+                <p>Run <code>npx umbot create from-flow flow.json --output ./my-bot</code>, install dependencies, run <code>npm run build</code>, put your @BotFather bot token into <code>.env</code> and start the bot on your server (Node.js 24+).</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="The Umbot Flow editor: block palette, scenario canvas and toolbar"
+                />
+            </picture>
+            <figcaption>The Umbot Flow editor: block palette, scenario canvas and toolbar</figcaption>
+        </figure>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Example: a booking bot for a service business</h2>
+            <p>
+                A command "book" replies with the question "Which service do you need?" and
+                buttons. A step saves the choice to the <code>service</code> variable; the next
+                response asks for a name, and the following step writes it to <code>userName</code>.
+                A condition checks that the data is filled in; an action sends an HTTP request
+                to your CRM; and the final response confirms the booking with
+                <code>{{userName}}</code> substituted into the text.
+            </p>
+            <p>
+                The scenario is built from six block types: command, step, condition, action,
+                response and end. Service blocks — start, help and fallback — are
+                configured separately and need no code.
+            </p>
+
+            <h2>Where to run the Telegram bot</h2>
+            <p>
+                The editor runs in the browser and needs no server. The generated bot is a regular
+                TypeScript project: it needs Node.js 24+ and your server or VPS. Create a bot with
+                @BotFather, put its token into <code>.env</code>, and user data stays with you
+                (a file or MongoDB — selected in the scenario settings).
+            </p>
+            <pre><code>npx umbot create from-flow flow.json --output ./my-bot
+cd my-bot
+npm install
+npm run build
+npm start</code></pre>
+            <p>
+                The project starts a local server on <code>localhost:3000</code>. From there it can
+                be deployed to a VPS, a container or any Node.js hosting — the code is open, can
+                be extended and versioned in git.
+            </p>
+
+            <h2>Why open source instead of a cloud bot builder</h2>
+            <p>
+                Cloud services rent you a bot: the scenario, code and data live on their side;
+                you pay a subscription and hit plan limits. Umbot Flow gives you the whole
+                TypeScript project — no subscription, no signup and no vendor lock-in. Read more
+                about the <a href="/en/">open-source chatbot builder</a> or follow the
+                <a href="/docs/en/quick-start/">quick start guide</a>.
+            </p>
+
+            <h2>How commands, steps and buttons work in Telegram</h2>
+            <p>
+                A command reacts to trigger words: a user writes "hello" or "book" and the bot
+                replies with text and buttons. A step stops the dialog and waits for an answer
+                that can be saved to a variable. The question is asked by the block before the
+                step, while the step's own text is sent after the user's answer — so the dialog
+                reads naturally.
+            </p>
+            <p>
+                A condition checks a variable and splits the flow into branches; an action sends
+                an HTTP request or generates a value; and an end block closes the dialog. In
+                Telegram, buttons become inline keyboard buttons. Before export, the editor checks
+                both the schema and the graph: empty replies, duplicate names and orphaned blocks
+                are visible before you run the bot.
+            </p>
+            <p>
+                See also: <a href="/en/">the main Umbot Flow page</a>,
+                <a href="/docs/en/blocks/">block types reference</a> and
+                <a href="/docs/en/faq/">FAQ</a>.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">How do I build a Telegram bot without code?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Build the scenario from blocks on the canvas, test it in the live chat preview and export flow.json. Then run npx umbot create from-flow flow.json --output ./my-bot, put the token from @BotFather into .env and start the project on your server (Node.js 24+).</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Is it free?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes. Umbot Flow is an open-source MIT project: the editor runs in your browser and the generated TypeScript project runs on your own server without subscriptions or message limits.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">What Telegram buttons are supported?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Attach buttons to a reply. A button without a target sends its text to the bot as a regular message; a button with a target runs the linked scenario block immediately. When generating for Telegram, buttons become inline keyboard buttons.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Where are the token and user data stored?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">The bot token is set in your project .env, and user data stays on your server — in a file or MongoDB. The editor works in the browser and never sends the scenario to a third party.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">How is it different from a cloud bot builder?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Cloud builders rent you a bot with a subscription and plan limits. Umbot Flow exports an open TypeScript project and flow.json that belong to you. See the <a href="/en/">main page</a> for the full overview.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Can one scenario work for Telegram and other platforms?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes. Umbot Flow is multi-platform: one scenario can be enabled for Telegram, Alice, VK, MAX, Marusia, Viber and SmartApp, and the CLI generates the project with the needed adapters.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Build your Telegram bot this evening</h2>
+            <p>Open the editor with a demo scenario, design the logic and get a project with source code on your own server.</p>
+            <a class="btn-primary" href="/app">Open editor →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · open source on
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/en/">Home</a>
+            <a href="/en/telegram-bot/">Telegram bot</a>
+            <a href="/en/examples/">Examples</a>
+            <a href="/en/compare/">Comparison</a>
+            <a href="/docs/en/">Documentation</a>
+            <a href="/docs/en/quick-start/">Quick Start</a>
+            <a href="/docs/en/faq/">FAQ</a>
+            <a href="/telegram-bot/">Русский</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://flow.maxim-m.ru/en/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Telegram bot",
+                        "item": "https://flow.maxim-m.ru/en/telegram-bot/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How do I build a Telegram bot without code?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Build the scenario from blocks on the canvas, test it in the live chat preview and export flow.json. Then run npx umbot create from-flow flow.json --output ./my-bot, put the token from @BotFather into .env and start the project on your server (Node.js 24+)."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is it free?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Umbot Flow is an open-source MIT project: the editor runs in your browser and the generated TypeScript project runs on your own server without subscriptions or message limits."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What Telegram buttons are supported?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Attach buttons to a reply. A button without a target sends its text to the bot as a regular message; a button with a target runs the linked scenario block immediately. When generating for Telegram, buttons become inline keyboard buttons."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Where are the token and user data stored?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The bot token is set in your project .env, and user data stays on your server — in a file or MongoDB. The editor works in the browser and never sends the scenario to a third party."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How is it different from a cloud bot builder?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Cloud builders rent you a bot with a subscription and plan limits. Umbot Flow exports an open TypeScript project and flow.json that belong to you. See the main page for the full overview."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can one scenario work for Telegram and other platforms?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Umbot Flow is multi-platform: one scenario can be enabled for Telegram, Alice, VK, MAX, Marusia, Viber and SmartApp, and the CLI generates the project with the needed adapters."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Telegram bot builder with TypeScript source code you own",
+                "description": "Open-source Telegram bot builder: design buttons, steps and branches on a visual canvas, test in a live preview and export a TypeScript project you own.",
+                "totalTime": "PT30M",
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": 1,
+                        "name": "Build the scenario on the canvas",
+                        "text": "Drag Command, Step, Condition and Response blocks and connect them with edges. The editor opens with a demo scenario and ready-made templates — a booking form, a branching quiz and a support FAQ bot — that you can open in one click from the examples page and edit to fit your task."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 2,
+                        "name": "Test the dialog in the preview",
+                        "text": "Open the chat preview: the demo bot greets you and asks your name; reply to see how it saves variables and branches on conditions. Validation errors are highlighted on blocks in the editor."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 3,
+                        "name": "Export flow.json",
+                        "text": "Click \"Validate & Export\": the editor checks the scenario against the JSON Schema and graph rules — dangling edges, duplicate names, empty replies — and offers the configuration file."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 4,
+                        "name": "Generate and run the project",
+                        "text": "Run npx umbot create from-flow flow.json --output ./my-bot, install dependencies, run npm run build, put your @BotFather bot token into .env and start the bot on your server (Node.js 24+)."
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

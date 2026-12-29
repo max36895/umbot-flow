@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Chatbot Examples: Booking, Quiz, FAQ, CRM — Umbot Flow</title>
+    <meta name="description" content="Six Umbot Flow examples: a booking form bot, a branching quiz, a support FAQ bot, a CRM/API request via HTTP, an Alice skill with TTS and a multi-platform bot." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/en/examples/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/examples/" />
+        <link rel="alternate" hreflang="en" href="https://flow.maxim-m.ru/en/examples/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/examples/" />
+    <meta property="og:title" content="Chatbot Examples: Booking, Quiz, FAQ, CRM — Umbot Flow" />
+    <meta property="og:description" content="Six Umbot Flow examples: a booking form bot, a branching quiz, a support FAQ bot, a CRM/API request via HTTP, an Alice skill with TTS and a multi-platform bot." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/en/examples/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chatbot Examples: Booking, Quiz, FAQ, CRM — Umbot Flow" />
+    <meta name="twitter:description" content="Six Umbot Flow examples: a booking form bot, a branching quiz, a support FAQ bot, a CRM/API request via HTTP, an Alice skill with TTS and a multi-platform bot." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/en/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Main navigation">
+            <a href="/en/#features">Features</a>
+            <a href="/en/#how">How it works</a>
+            <a href="/docs/en/">Docs</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Open editor</span>
+                <span class="cta-short">Editor</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                    <a href="/en/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Examples</span>
+                </nav>
+                <h1>Chatbot examples and scenarios</h1>
+                <p class="subtitle">How the same blocks build a booking bot, a quiz, a support FAQ and a CRM integration. The schemes below help you recreate the scenario in the editor and test it in the preview.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Open editor <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/en/quick-start/">Quick start</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="examples">
+        <div class="block-head reveal">
+            <h2>Six examples</h2>
+            <p>Every scenario is assembled from commands, steps, conditions, actions and responses — no code.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Booking form bot</h3>
+                <p>A "book" command with service buttons, steps save the service, name and phone, a condition validates the answers, an action sends the request to your CRM, and a response confirms the booking.</p>
+                <p><a href="/app?demo=anketa">Open in the editor →</a> · <a href="/en/telegram-bot/">Telegram bot builder →</a></p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Branching quiz</h3>
+                <p>A "start" command, question-and-answer steps, and conditions that route chosen answers to the next questions and the final text. Answers can be sent to an external service via HTTP.</p>
+                <p><a href="/app?demo=quiz">Open in the editor →</a> · <a href="/docs/en/blocks/">How conditions work →</a></p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8zM8 10h8M8 14h5" /></svg></span>
+                <h3>Support FAQ bot</h3>
+                <p>A "help" command with section buttons, responses with prices and terms, and the service Help and Fallback blocks that tell the user what to write when the bot does not understand a request.</p>
+                <p><a href="/app?demo=faq">Open in the editor →</a> · <a href="/en/telegram-bot/">Telegram example →</a></p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>CRM or API request</h3>
+                <p>An Action block sends an HTTP request: method, URL and a body with variables <code>{{service}}</code>, <code>{{userName}}</code>, <code>{{phone}}</code>. The API response can be saved to a variable and shown to the user.</p>
+                <p><a href="/docs/en/blocks/">Blocks and actions →</a></p>
+            </div>
+            <div class="feature reveal tone-help">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 8l6 4-6 4V8z" /></svg></span>
+                <h3>Alice skill with TTS</h3>
+                <p>Commands, steps and conditions plus TTS voice replies: a voice skill for Yandex Alice is assembled from the same blocks and tested in the preview before publishing.</p>
+                <p><a href="/en/telegram-bot/">Bot builder basics →</a></p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Multi-platform bot</h3>
+                <p>One scenario can be enabled for Telegram, Alice, VK, MAX, Marusia, Viber and SmartApp at once — platforms are selected in settings and the CLI generates the project with the needed adapters.</p>
+                <p><a href="/en/">Seven platforms from one scenario →</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>What these examples are made of</h2>
+            <p>
+                Every scenario uses the same block types. A <strong>Command</strong> reacts to trigger
+                words, a <strong>Step</strong> waits for an answer and saves it to a variable, a
+                <strong>Condition</strong> routes the dialog into branches, an <strong>Action</strong>
+                sends an HTTP request or changes variables, a <strong>Response</strong> shows text,
+                and an <strong>End</strong> block closes the dialog. Service blocks Start, Help and
+                Fallback are configured separately.
+            </p>
+            <p>
+                The block before a step asks the question, and the step saves the user's answer.
+                Variable values are inserted into replies with <code>{{userName}}</code>. Before
+                export the editor checks both the schema and the graph: empty replies, duplicate
+                names and unconnected blocks are visible before you run anything, and the resulting
+                <code>flow.json</code> turns into a TypeScript project with
+                <code>npx umbot create from-flow</code>.
+            </p>
+
+            <h2>How to recreate an example in the editor</h2>
+            <p>
+                Open the <a href="/app">editor</a> — it already contains a starter greeting scenario
+                and three ready-made templates: a <a href="/app?demo=anketa">booking form</a>,
+                a <a href="/app?demo=quiz">branching quiz</a> and a
+                <a href="/app?demo=faq">support FAQ bot</a>. A template opens as a new project:
+                edit it, test the dialog in the chat preview and export it with
+                "Validate &amp; Export". Step-by-step instructions are in the
+                <a href="/docs/en/quick-start/">quick start guide</a> and the
+                <a href="/docs/en/blocks/">block reference</a>.
+            </p>
+            <p>
+                Ready to put it on a server? See
+                <a href="/docs/en/deploy/">deploying to production</a>: build, nginx, HTTPS,
+                webhooks and Docker.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Are there ready-made bot templates?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes — the editor includes three ready-made templates: a <a href="/app?demo=anketa">booking form</a>, a <a href="/app?demo=quiz">branching quiz</a> and a <a href="/app?demo=faq">support FAQ bot</a>. They open as a new project and can be tested in the preview right away; the other schemes on this page are built from the same blocks in a few minutes.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Can I adapt an example to my business?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes. Texts, buttons, branches and variables are edited on the canvas without code: add your services, questions and contacts, then test the dialog in the preview.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Do I need to know how to code?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">The scenario is built visually, without code. Running it requires Node.js 24+ and basic terminal skills — the quick start takes about 15 minutes. You can also hand the project to a developer.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">How do I connect a CRM or another API?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">An Action block sends an HTTP request: you set the method, URL and request body with variables, and the response can be saved to a variable. If an API needs headers, add them manually in flow.json.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Can one scenario run on several platforms?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes. One flow.json can be enabled for Telegram, Alice, VK, MAX, Marusia, Viber and SmartApp. See the main page for details.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Is it free?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes. Umbot Flow is an open-source MIT project: the editor runs in your browser and the generated TypeScript project runs on your own server without subscriptions or message limits.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Build your own example this evening</h2>
+            <p>Open the editor with a demo scenario, assemble the logic from blocks and get a project with source code on your own server.</p>
+            <a class="btn-primary" href="/app">Open editor →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · open source on
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/en/">Home</a>
+            <a href="/en/telegram-bot/">Telegram bot</a>
+            <a href="/en/examples/">Examples</a>
+            <a href="/en/compare/">Comparison</a>
+            <a href="/docs/en/">Documentation</a>
+            <a href="/docs/en/quick-start/">Quick Start</a>
+            <a href="/docs/en/faq/">FAQ</a>
+            <a href="/examples/">Русский</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://flow.maxim-m.ru/en/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Examples",
+                        "item": "https://flow.maxim-m.ru/en/examples/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Are there ready-made bot templates?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes — the editor includes three ready-made templates: a booking form, a branching quiz and a support FAQ bot. They open as a new project and can be tested in the preview right away; the other schemes on this page are built from the same blocks in a few minutes."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I adapt an example to my business?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Texts, buttons, branches and variables are edited on the canvas without code: add your services, questions and contacts, then test the dialog in the preview."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Do I need to know how to code?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The scenario is built visually, without code. Running it requires Node.js 24+ and basic terminal skills — the quick start takes about 15 minutes. You can also hand the project to a developer."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I connect a CRM or another API?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "An Action block sends an HTTP request: you set the method, URL and request body with variables, and the response can be saved to a variable. If an API needs headers, add them manually in flow.json."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can one scenario run on several platforms?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. One flow.json can be enabled for Telegram, Alice, VK, MAX, Marusia, Viber and SmartApp. See the main page for details."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is it free?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Umbot Flow is an open-source MIT project: the editor runs in your browser and the generated TypeScript project runs on your own server without subscriptions or message limits."
+                        }
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

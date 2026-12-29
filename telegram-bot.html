@@ -13,13 +13,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0f" />
     <meta name="color-scheme" content="dark" />
-    <title>Конструктор ботов для Telegram без кода — Umbot Flow</title>
-    <meta name="description" content="Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере." />
+    <title>Бесплатный конструктор чат-ботов для Telegram — Umbot Flow</title>
+    <meta name="description" content="Бесплатный конструктор чат-ботов для Telegram: кнопки, ветвления и шаги на холсте. Открытый TypeScript-проект для вашего сервера, без регистрации и подписок." />
     <link rel="canonical" href="https://flow.maxim-m.ru/telegram-bot/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/telegram-bot/" />
+        <link rel="alternate" hreflang="en" href="https://flow.maxim-m.ru/en/telegram-bot/" />
         <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/telegram-bot/" />
-    <meta property="og:title" content="Конструктор ботов для Telegram без кода — Umbot Flow" />
-    <meta property="og:description" content="Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере." />
+    <meta property="og:title" content="Бесплатный конструктор чат-ботов для Telegram — Umbot Flow" />
+    <meta property="og:description" content="Бесплатный конструктор чат-ботов для Telegram: кнопки, ветвления и шаги на холсте. Открытый TypeScript-проект для вашего сервера, без регистрации и подписок." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://flow.maxim-m.ru/telegram-bot/" />
     <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
@@ -29,8 +30,8 @@
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="Umbot Flow" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Конструктор ботов для Telegram без кода — Umbot Flow" />
-    <meta name="twitter:description" content="Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере." />
+    <meta name="twitter:title" content="Бесплатный конструктор чат-ботов для Telegram — Umbot Flow" />
+    <meta name="twitter:description" content="Бесплатный конструктор чат-ботов для Telegram: кнопки, ветвления и шаги на холсте. Открытый TypeScript-проект для вашего сервера, без регистрации и подписок." />
     <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
     <link rel="stylesheet" href="/styles/landing.css" />
     <link rel="stylesheet" href="/src/landing-fonts.css" />
@@ -134,11 +135,11 @@
         <div class="steps">
             <div class="step reveal">
                 <h3>Соберите сценарий на холсте</h3>
-                <p>Перетащите блоки «Команда», «Шаг», «Условие» и «Ответ», соедините их рёбрами. В редакторе уже есть демо-сценарий знакомства — его можно менять под свою задачу.</p>
+                <p>Перетащите блоки «Команда», «Шаг», «Условие» и «Ответ», соедините их рёбрами. В редакторе уже есть демо-сценарий знакомства и готовые шаблоны — анкета записи, квиз и FAQ-бот; их можно открыть в один клик на странице <a href="/examples/">примеров</a> и менять под свою задачу.</p>
             </div>
             <div class="step reveal">
                 <h3>Проверьте диалог в превью</h3>
-                <p>Напишите боту «привет» в панели превью. Превью ведёт себя как сгенерированный бот: сохраняет переменные, ветвится по условиям и показывает ошибки прямо на блоках.</p>
+                <p>Напишите боту «привет» в панели превью. Превью сохраняет переменные и ветвится по условиям, а ошибки валидации подсвечиваются на блоках в редакторе.</p>
             </div>
             <div class="step reveal">
                 <h3>Скачайте flow.json</h3>
@@ -228,8 +229,9 @@ npm start</code></pre>
             </p>
             <p>
                 Смотрите также: <a href="/alice-skill/">навык для Алисы</a>,
-                <a href="/vk-bot/">бот для VK</a> и
-                <a href="/multiplatform-bot/">мультиплатформенный бот</a> из одного сценария.
+                <a href="/vk-bot/">бот для VK</a>,
+                <a href="/multiplatform-bot/">мультиплатформенный бот</a> из одного сценария и
+                <a href="/anketa-bot/">анкета-бот для записи клиентов</a>.
             </p>
         </div>
     </section>
@@ -299,6 +301,18 @@ npm start</code></pre>
                     <div class="a">Облачные сервисы сдают бота в аренду за подписку, а Umbot Flow отдаёт открытый TypeScript-проект: код, данные и логика остаются у вас. Подробнее — на странице сравнения.</div>
                 </details>
             </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли сделать бота для Telegram и Алисы в одном конструкторе?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Umbot Flow — мультиплатформенный конструктор: один сценарий включается для Telegram, Алисы, VK, MAX и других платформ. Подробнее — на странице <a href="/multiplatform-bot/">мультиплатформенного бота</a>.</div>
+                </details>
+            </div>
         </div>
     </section>
 
@@ -322,11 +336,13 @@ npm start</code></pre>
             <a href="/alice-skill/">Навык для Алисы</a>
             <a href="/vk-bot/">VK-бот</a>
             <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/anketa-bot/">Бот для записи клиентов</a>
+            <a href="/examples/">Примеры ботов</a>
             <a href="/problems/">Проблемы и решения</a>
             <a href="/compare/">Сравнение</a>
             <a href="/docs/">Документация</a>
             <a href="/docs/faq/">FAQ</a>
-            <a href="/en/">English</a>
+            <a href="/en/telegram-bot/">English</a>
         </div>
     </div>
 </footer>
@@ -396,6 +412,14 @@ npm start</code></pre>
                             "@type": "Answer",
                             "text": "Облачные сервисы сдают бота в аренду за подписку, а Umbot Flow отдаёт открытый TypeScript-проект: код, данные и логика остаются у вас. Подробнее — на странице сравнения."
                         }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли сделать бота для Telegram и Алисы в одном конструкторе?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Umbot Flow — мультиплатформенный конструктор: один сценарий включается для Telegram, Алисы, VK, MAX и других платформ. Подробнее — на странице мультиплатформенного бота."
+                        }
                     }
                 ]
             }
@@ -405,20 +429,20 @@ npm start</code></pre>
                 "@context": "https://schema.org",
                 "@type": "HowTo",
                 "name": "Конструктор чат-ботов для Telegram",
-                "description": "Соберите Telegram-бота с кнопками и ветвлениями в визуальном конструкторе Umbot Flow — бесплатно, без регистрации, с открытым TypeScript-кодом на вашем сервере.",
+                "description": "Бесплатный конструктор чат-ботов для Telegram: кнопки, ветвления и шаги на холсте. Открытый TypeScript-проект для вашего сервера, без регистрации и подписок.",
                 "totalTime": "PT30M",
                 "step": [
                     {
                         "@type": "HowToStep",
                         "position": 1,
                         "name": "Соберите сценарий на холсте",
-                        "text": "Перетащите блоки «Команда», «Шаг», «Условие» и «Ответ», соедините их рёбрами. В редакторе уже есть демо-сценарий знакомства — его можно менять под свою задачу."
+                        "text": "Перетащите блоки «Команда», «Шаг», «Условие» и «Ответ», соедините их рёбрами. В редакторе уже есть демо-сценарий знакомства и готовые шаблоны — анкета записи, квиз и FAQ-бот; их можно открыть в один клик на странице примеров и менять под свою задачу."
                     },
                     {
                         "@type": "HowToStep",
                         "position": 2,
                         "name": "Проверьте диалог в превью",
-                        "text": "Напишите боту «привет» в панели превью. Превью ведёт себя как сгенерированный бот: сохраняет переменные, ветвится по условиям и показывает ошибки прямо на блоках."
+                        "text": "Напишите боту «привет» в панели превью. Превью сохраняет переменные и ветвится по условиям, а ошибки валидации подсвечиваются на блоках в редакторе."
                     },
                     {
                         "@type": "HowToStep",

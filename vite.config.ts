@@ -15,7 +15,8 @@ export default defineConfig({
     build: {
         // Мультистраничность: / — статический лендинг (index.html),
         // /app — SPA-редактор (app.html), /compare/ — страница сравнения
-        // с облачными конструкторами (compare.html). Стили и скрипты статических страниц
+        // с облачными конструкторами (compare.html), /en/compare/ — сравнение
+        // с Botpress, Typebot и Rasa (en-compare.html). Стили и скрипты статических страниц
         // лежат в styles/ и scripts/ и собираются Vite с хэшем в имени.
         // Docs-страницы и прочая статика из public/ копируются в dist/ как есть
         // (publicDir по умолчанию): общие docs.css и metrika.js — без хэша.
@@ -27,10 +28,15 @@ export default defineConfig({
                 main: resolve(__dirname, 'index.html'),
                 app: resolve(__dirname, 'app.html'),
                 compare: resolve(__dirname, 'compare.html'),
+                enCompare: resolve(__dirname, 'en-compare.html'),
                 telegramBot: resolve(__dirname, 'telegram-bot.html'),
+                enTelegramBot: resolve(__dirname, 'en-telegram-bot.html'),
                 aliceSkill: resolve(__dirname, 'alice-skill.html'),
                 vkBot: resolve(__dirname, 'vk-bot.html'),
                 multiplatformBot: resolve(__dirname, 'multiplatform-bot.html'),
+                anketaBot: resolve(__dirname, 'anketa-bot.html'),
+                examples: resolve(__dirname, 'examples.html'),
+                enExamples: resolve(__dirname, 'en-examples.html'),
                 problems: resolve(__dirname, 'problems.html'),
                 en: resolve(__dirname, 'en.html'),
                 secret: resolve(__dirname, 'secret.html'),

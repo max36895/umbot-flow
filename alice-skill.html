@@ -13,13 +13,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0f" />
     <meta name="color-scheme" content="dark" />
-    <title>Навык для Алисы без программирования — Umbot Flow</title>
-    <meta name="description" content="Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
+    <title>Конструктор навыков Алисы без кода — Umbot Flow</title>
+    <meta name="description" content="Конструктор навыков Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
     <link rel="canonical" href="https://flow.maxim-m.ru/alice-skill/" />
         <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/alice-skill/" />
         <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/alice-skill/" />
-    <meta property="og:title" content="Навык для Алисы без программирования — Umbot Flow" />
-    <meta property="og:description" content="Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
+    <meta property="og:title" content="Конструктор навыков Алисы без кода — Umbot Flow" />
+    <meta property="og:description" content="Конструктор навыков Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://flow.maxim-m.ru/alice-skill/" />
     <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
@@ -29,8 +29,8 @@
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="Umbot Flow" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Навык для Алисы без программирования — Umbot Flow" />
-    <meta name="twitter:description" content="Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
+    <meta name="twitter:title" content="Конструктор навыков Алисы без кода — Umbot Flow" />
+    <meta name="twitter:description" content="Конструктор навыков Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере." />
     <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
     <link rel="stylesheet" href="/styles/landing.css" />
     <link rel="stylesheet" href="/src/landing-fonts.css" />
@@ -77,7 +77,7 @@
                     <span aria-hidden="true">/</span>
                     <span>Навык для Алисы</span>
                 </nav>
-                <h1>Навык для Алисы без программирования</h1>
+                <h1>Конструктор навыков для Алисы без программирования</h1>
                 <p class="subtitle">Голосовой навык для Яндекса собирается из тех же блоков, что и чат-бот: команды, шаги, условия и ответы с TTS-озвучкой. Проверьте диалог в превью и заберите готовый код.</p>
                 <div class="cta-row">
                     <a class="btn-primary" href="/app">Открыть редактор <span class="arrow">→</span></a>
@@ -305,6 +305,18 @@ npm start</code></pre>
                     <div class="a">Откройте раздел Issues на GitHub и опишите, какой возможности не хватает. Мы берём предложения в работу и присылаем инструкцию после релиза.</div>
                 </details>
             </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли запустить навык Алисы на своём сервере бесплатно?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Umbot Flow бесплатен и открыт (лицензия MIT), а сгенерированный проект запускается на вашем сервере с Node.js 24+ — без подписок и лимитов облачных конструкторов.</div>
+                </details>
+            </div>
         </div>
     </section>
 
@@ -328,6 +340,8 @@ npm start</code></pre>
             <a href="/alice-skill/">Навык для Алисы</a>
             <a href="/vk-bot/">VK-бот</a>
             <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/anketa-bot/">Бот для записи клиентов</a>
+            <a href="/examples/">Примеры ботов</a>
             <a href="/problems/">Проблемы и решения</a>
             <a href="/compare/">Сравнение</a>
             <a href="/docs/">Документация</a>
@@ -402,6 +416,14 @@ npm start</code></pre>
                             "@type": "Answer",
                             "text": "Откройте раздел Issues на GitHub и опишите, какой возможности не хватает. Мы берём предложения в работу и присылаем инструкцию после релиза."
                         }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли запустить навык Алисы на своём сервере бесплатно?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Umbot Flow бесплатен и открыт (лицензия MIT), а сгенерированный проект запускается на вашем сервере с Node.js 24+ — без подписок и лимитов облачных конструкторов."
+                        }
                     }
                 ]
             }
@@ -410,8 +432,8 @@ npm start</code></pre>
             {
                 "@context": "https://schema.org",
                 "@type": "HowTo",
-                "name": "Навык для Алисы без программирования",
-                "description": "Как создать навык для Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере.",
+                "name": "Конструктор навыков для Алисы без программирования",
+                "description": "Конструктор навыков Алисы без кода: соберите сценарий из блоков, добавьте TTS-озвучку и получите открытый TypeScript-проект для запуска на своём сервере.",
                 "totalTime": "PT30M",
                 "step": [
                     {

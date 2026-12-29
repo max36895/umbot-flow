@@ -15,9 +15,11 @@ import { useKonami } from './hooks/useKonami';
 import useUiStore from './store/uiStore';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from './i18n/hook';
-import { getLocale } from './i18n';
+import { getLocale, t } from './i18n';
 import useFlowStore from './store/flowStore';
 import { buildStarterDocument } from './utils/starterDoc';
+import { buildDemoDocument, parseDemoSlug } from './utils/demoPresets';
+import { saveRecentProject } from './utils/projectsStore';
 
 /** Короткое уведомление внизу по центру (автосейв/экспорт/копирование). */
 function Toast() {
@@ -88,17 +90,36 @@ export default function App() {
 
         const store = useFlowStore.getState();
         store.autoLoad();
+        const params = new URLSearchParams(window.location.search);
+        const hasInject = params.has('inject');
+        const demoSlug = hasInject ? null : parseDemoSlug(window.location.search);
+
         // Если после загрузки холст пуст и localStorage не содержит данных — засеем starter-пример
         const state = useFlowStore.getState();
         const hasSavedData = localStorage.getItem('umbot-flow-editor') !== null;
-        if (!hasSavedData && state.nodes.length === 0) {
+        if (demoSlug) {
+            // Пресет из ?demo= открывается как новый проект; прежний сохранённый
+            // проект не теряем — откладываем его в список недавних.
+            const preserved = hasSavedData && state.nodes.length > 0;
+            if (preserved) saveRecentProject(state.metadata.name, state.toJSON());
+            state.fromJSON(buildDemoDocument(demoSlug, getLocale()));
+            // Убираем ?demo из адреса: перезагрузка не должна затирать правки шаблона
+            params.delete('demo');
+            const query = params.toString();
+            window.history.replaceState(
+                null,
+                '',
+                `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+            );
+            useUiStore.getState().showToast(t(preserved ? 'demo.loadedSaved' : 'demo.loaded'));
+        } else if (!hasSavedData && state.nodes.length === 0) {
             state.fromJSON(buildStarterDocument());
         }
 
         // Пасхалка «Исповедальня UM-13» (confession.html) передаёт собранного
         // «внутреннего бота» через sessionStorage + ?inject=1 — загружаем его
         // в редактор поверх старта, чтобы человек сразу увидел себя на холсте
-        if (new URLSearchParams(window.location.search).has('inject')) {
+        if (hasInject) {
             try {
                 const raw = sessionStorage.getItem('umbot-inject-flow');
                 if (raw) {

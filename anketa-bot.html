@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ru">
+<head>
+        <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Бот для записи клиентов и анкета-бот — Umbot Flow</title>
+    <meta name="description" content="Анкета-бот для записи клиентов: сценарий для Telegram, Алисы или VK — шаги, переменные, ветвления, HTTP-запросы. Открытый TypeScript-проект на вашем сервере." />
+    <link rel="canonical" href="https://flow.maxim-m.ru/anketa-bot/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/anketa-bot/" />
+        <link rel="alternate" hreflang="x-default" href="https://flow.maxim-m.ru/anketa-bot/" />
+    <meta property="og:title" content="Бот для записи клиентов и анкета-бот — Umbot Flow" />
+    <meta property="og:description" content="Анкета-бот для записи клиентов: сценарий для Telegram, Алисы или VK — шаги, переменные, ветвления, HTTP-запросы. Открытый TypeScript-проект на вашем сервере." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/anketa-bot/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Бот для записи клиентов и анкета-бот — Umbot Flow" />
+    <meta name="twitter:description" content="Анкета-бот для записи клиентов: сценарий для Telegram, Алисы или VK — шаги, переменные, ветвления, HTTP-запросы. Открытый TypeScript-проект на вашем сервере." />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Основная навигация">
+            <a href="/#features">Возможности</a>
+            <a href="/#how">Как работает</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Открыть редактор</span>
+                <span class="cta-short">В редактор</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="/">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Анкета-бот для записи клиентов</span>
+                </nav>
+                <h1>Анкета-бот для записи клиентов</h1>
+                <p class="subtitle">Сценарий записи для салона, клиники, студии или сервиса: выбор услуги кнопками, шаги-вопросы, проверка данных, заявка в CRM через HTTP и подтверждение клиенту. Без кода — готовый TypeScript-проект на вашем сервере.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app?demo=anketa">Открыть шаблон в редакторе <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/quick-start/">Быстрый старт</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="features">
+        <div class="block-head reveal">
+            <h2>Что умеет анкета-бот</h2>
+            <p>Вопросы, кнопки, проверки и отправка заявки — всё собирается на холсте из готовых блоков.</p>
+        </div>
+        <div class="features">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Команда «записаться» и меню услуг</h3>
+                <p>Блок «Команда» отвечает на слова-триггеры и показывает меню услуг кнопками. Кнопка без цели отправляет свой текст боту, кнопка-цель сразу запускает связанный блок.</p>
+            </div>
+            <div class="feature reveal tone-condition">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M6 20v-4m12 4v-4M4 7h4M16 7h4" /></svg></span>
+                <h3>Шаги-вопросы и переменные</h3>
+                <p>Блок «Шаг» ждёт ответ клиента и сохраняет его в переменную — например, <code>service</code>, <code>userName</code> или <code>phone</code>. Подставляйте значения в текст через <code>{{userName}}</code>.</p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" /></svg></span>
+                <h3>Ветвления и проверки</h3>
+                <p>Блок «Условие» проверяет значения переменных и ведёт диалог по разным веткам: например, возвращает к вопросу или продолжает сценарий.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>Заявка в CRM через HTTP</h3>
+                <p>Блок «Действие» отправляет HTTP-запрос к вашему API или CRM: метод, URL и тело запроса с переменными. Ответ можно сохранить и показать клиенту.</p>
+            </div>
+            <div class="feature reveal tone-help">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 8l6 4-6 4V8z" /></svg></span>
+                <h3>Живое превью диалога</h3>
+                <p>Пройдите анкету как клиент прямо в редакторе: превью сохраняет переменные и ветвится по условиям, а ошибки валидации подсвечиваются на блоках до запуска.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>Открытый TypeScript-проект</h3>
+                <p>На выходе — <code>flow.json</code> и проект на фреймворке umbot. Код можно читать, версионировать в git, запускать на своём сервере и дописывать вручную.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container" id="how">
+        <div class="block-head reveal">
+            <h2>Как собрать анкету-бота</h2>
+            <p>Четыре шага от идеи до записи, которая приходит в вашу CRM.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <h3>Соберите сценарий на холсте</h3>
+                <p>Соберите цепочку блоков: «Команда» с триггером «записаться» → «Ответ» с вопросом и кнопками услуг → «Шаг» (выбор сохраняется в переменную service) → «Ответ» «Как вас зовут?» → «Шаг» (userName) → «Ответ» «Телефон?» → «Шаг» (phone) → «Условие» → «Действие» → «Ответ». Этот сценарий уже собран в редакторе как шаблон — нажмите «Открыть шаблон в редакторе» и меняйте под свою задачу.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Проверьте диалог в превью</h3>
+                <p>Напишите «записаться» в панели превью и пройдите анкету за клиента. Превью сохраняет переменные и проверяет условия, а ошибки валидации подсвечиваются на блоках в редакторе.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Скачайте flow.json</h3>
+                <p>Нажмите «Проверить и экспортировать»: редактор проверит сценарий по JSON Schema и графовым правилам — висячие рёбра, дубли имён, пустые ответы — и предложит файл конфигурации.</p>
+            </div>
+            <div class="step reveal">
+                <h3>Сгенерируйте проект и подключите CRM</h3>
+                <p>Выполните <code>npx umbot create from-flow flow.json --output ./my-bot</code>, установите зависимости, соберите проект (<code>npm run build</code>), укажите токен платформы в <code>.env</code> и запустите проект на своём сервере (Node.js 24+). Заявки уходят в CRM HTTP-запросом из блока «Действие».</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block container">
+        <figure class="page-shot reveal">
+            <picture>
+                <source type="image/webp" srcset="/docs/img/quick-start-overview.webp" />
+                <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/docs/img/quick-start-overview.png"
+                    width="1440"
+                    height="900"
+                    alt="Редактор Umbot Flow: палитра блоков слева, холст со сценарием бота в центре и панель инструментов сверху"
+                />
+            </picture>
+            <figcaption>Редактор Umbot Flow: палитра блоков, холст со сценарием и панель инструментов</figcaption>
+        </figure>
+    </section>
+
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Пример сценария: запись в салон или клинику</h2>
+            <p>
+                Команда «записаться» отвечает вопросом «На какую услугу хотите записаться?» и
+                показывает кнопки: «Стрижка», «Окрашивание», «Консультация». Шаг сохраняет выбор
+                в переменную <code>service</code>. Перед следующим шагом блок «Ответ» спрашивает
+                имя, а шаг записывает ответ в <code>userName</code>; так же собирается телефон
+                в <code>phone</code>. Условие проверяет, что данные заполнены: если ответ пустой,
+                ветка возвращает к вопросу, а если всё на месте — действие отправляет HTTP-запрос
+                к вашей CRM. Финальный ответ подтверждает запись текстом с подстановкой
+                <code>{{userName}}</code> и <code>{{service}}</code>.
+            </p>
+            <p>
+                Блок «Завершение» закрывает диалог, а служебные блоки — «Старт», «Помощь» и
+                «Ответ по умолчанию» — настраиваются отдельно и не требуют кода.
+            </p>
+
+            <h2>Кому подходит анкета-бот</h2>
+            <p>
+                Салон красоты и барбершоп, стоматология и клиника, автосервис, студия йоги или
+                репетиторский центр, курсы и кружки — везде, где клиент оставляет заявку на
+                услугу. Бот задаёт понятные вопросы, собирает контакт и передаёт заявку туда,
+                где с ней работают менеджеры. Вместо длинной формы на сайте — короткий диалог
+                в мессенджере, где клиент уже находится.
+            </p>
+            <p>
+                Сценарий легко расширяется: добавить выбор филиала, даты или времени, спросить
+                «откуда о вас узнали», настроить напоминание о визите через CRM-интеграцию или
+                отправить уведомление администратору.
+            </p>
+
+            <h2>Куда приходят заявки</h2>
+            <p>
+                Блок «Действие» выполняет HTTP-запрос: вы задаёте метод, URL и тело запроса, а
+                в тело подставляются переменные сценария — <code>{{service}}</code>,
+                <code>{{userName}}</code>, <code>{{phone}}</code>. Это может быть API вашей CRM,
+                вебхук или собственный сервис. Ответ API можно сохранить в переменную
+                (например, номер заявки). Если внешней системы пока нет,
+                данные пользователей хранятся в вашем проекте — в файле или MongoDB.
+            </p>
+
+            <h2>Почему open-source, а не облачный конструктор</h2>
+            <p>
+                Облачные сервисы сдают бота в аренду: сценарий, код и данные живут у них, а вы
+                платите подписку и упираетесь в тарифные лимиты. Umbot Flow отдаёт весь
+                TypeScript-проект вам: без подписки, регистрации и привязки к чужому сервису.
+                Подробное сравнение по критериям — на странице
+                <a href="/compare/">«Umbot Flow против облачных конструкторов»</a>, пошаговая
+                инструкция — в <a href="/docs/quick-start/">быстром старте</a>.
+            </p>
+            <h2>Как устроены команды, шаги и кнопки</h2>
+            <p>
+                Команда — это реакция на слова-триггеры: пользователь пишет «записаться», и бот
+                отвечает текстом с кнопками. Шаг останавливает диалог и ждёт ответа: ответ можно
+                сохранить в переменную. Вопрос задаёт блок перед шагом, а текст самого шага
+                отправляется уже после ответа пользователя — так диалог звучит естественно.
+            </p>
+            <p>
+                Условие проверяет значение переменной и разводит диалог по веткам «да/нет»,
+                действие выполняет HTTP-запрос или генерирует значение, а блок завершения
+                закрывает диалог. Если блоков несколько, рёбра «next» ведут к следующему
+                блоку цепочки. Перед экспортом редактор проверяет и схему документа, и граф:
+                пустые ответы, дубли имён, неподключённые блоки — всё это видно до запуска.
+            </p>
+            <p>
+                Смотрите также: <a href="/telegram-bot/">Telegram-бот</a>,
+                <a href="/vk-bot/">бот для VK</a>,
+                <a href="/alice-skill/">навык для Алисы</a> и
+                <a href="/multiplatform-bot/">мультиплатформенный бот</a> из одного сценария.
+            </p>
+        </div>
+    </section>
+
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Как сделать бота для записи клиентов без кода?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Соберите сценарий из блоков: команда «записаться» с кнопками услуг, ответы с вопросами и шаги, которые сохраняют выбор услуги, имя и телефон, условие проверки, действие с HTTP-запросом в CRM и ответ-подтверждение. Проверьте диалог в превью, экспортируйте flow.json и сгенерируйте проект командой npx umbot create from-flow flow.json.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли отправлять заявки в CRM или другую систему?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Блок «Действие» выполняет HTTP-запрос: метод, URL и тело запроса (тело — для POST, PUT и PATCH) с переменными {{service}}, {{userName}}, {{phone}}. Если API требует заголовков, их можно добавить в flow.json вручную, а ответ — сохранить в переменную.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Где хранятся заявки и данные клиентов?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">В вашем проекте: данные пользователей хранятся в файле или MongoDB на вашем сервере, а HTTP-запрос отправляет заявку в вашу систему. Редактор работает в браузере и не отправляет сценарий наружу.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Подходит ли для салона, клиники или автосервиса?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Схема записи одна: выбор услуги, контактные данные и подтверждение. Тексты, услуги, филиалы и ветки меняются под ваш бизнес — без переписывания кода.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Нужно ли уметь программировать?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Сценарий собирается визуально, без кода. Для запуска проекта понадобятся Node.js 24+ и терминал — пошаговая инструкция занимает около 15 минут. Готовый проект можно передать разработчику.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли использовать один сценарий для Telegram, VK и других платформ?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Да. Один flow.json включается для Telegram, Алисы, VK, MAX, Маруси, Viber и SmartApp. Подробнее — на странице <a href="/multiplatform-bot/">мультиплатформенного бота</a>.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Соберите анкету-бота за вечер</h2>
+            <p>Откройте редактор с готовым шаблоном анкеты, соберите вопросы и заявку в CRM, получите проект с исходным кодом на своём сервере.</p>
+            <a class="btn-primary" href="/app?demo=anketa">Открыть шаблон в редакторе →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · открытый код на
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/telegram-bot/">Telegram-бот</a>
+            <a href="/alice-skill/">Навык для Алисы</a>
+            <a href="/vk-bot/">VK-бот</a>
+            <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/anketa-bot/">Бот для записи клиентов</a>
+            <a href="/examples/">Примеры ботов</a>
+            <a href="/problems/">Проблемы и решения</a>
+            <a href="/compare/">Сравнение</a>
+            <a href="/docs/">Документация</a>
+            <a href="/docs/faq/">FAQ</a>
+            <a href="/en/">English</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Анкета-бот для записи клиентов",
+                        "item": "https://flow.maxim-m.ru/anketa-bot/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Как сделать бота для записи клиентов без кода?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Соберите сценарий из блоков: команда «записаться» с кнопками услуг, ответы с вопросами и шаги, которые сохраняют выбор услуги, имя и телефон, условие проверки, действие с HTTP-запросом в CRM и ответ-подтверждение. Проверьте диалог в превью, экспортируйте flow.json и сгенерируйте проект командой npx umbot create from-flow flow.json."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли отправлять заявки в CRM или другую систему?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Блок «Действие» выполняет HTTP-запрос: метод, URL и тело запроса (тело — для POST, PUT и PATCH) с переменными {{service}}, {{userName}}, {{phone}}. Если API требует заголовков, их можно добавить в flow.json вручную, а ответ — сохранить в переменную."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Где хранятся заявки и данные клиентов?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "В вашем проекте: данные пользователей хранятся в файле или MongoDB на вашем сервере, а HTTP-запрос отправляет заявку в вашу систему. Редактор работает в браузере и не отправляет сценарий наружу."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Подходит ли для салона, клиники или автосервиса?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Схема записи одна: выбор услуги, контактные данные и подтверждение. Тексты, услуги, филиалы и ветки меняются под ваш бизнес — без переписывания кода."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Нужно ли уметь программировать?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Сценарий собирается визуально, без кода. Для запуска проекта понадобятся Node.js 24+ и терминал — пошаговая инструкция занимает около 15 минут. Готовый проект можно передать разработчику."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Можно ли использовать один сценарий для Telegram, VK и других платформ?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Да. Один flow.json включается для Telegram, Алисы, VK, MAX, Маруси, Viber и SmartApp. Подробнее — на странице мультиплатформенного бота."
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Анкета-бот для записи клиентов",
+                "description": "Анкета-бот для записи клиентов: сценарий для Telegram, Алисы или VK — шаги, переменные, ветвления, HTTP-запросы. Открытый TypeScript-проект на вашем сервере.",
+                "totalTime": "PT30M",
+                "step": [
+                    {
+                        "@type": "HowToStep",
+                        "position": 1,
+                        "name": "Соберите сценарий на холсте",
+                        "text": "Соберите цепочку блоков: «Команда» с триггером «записаться» → «Ответ» с вопросом и кнопками услуг → «Шаг» (выбор сохраняется в переменную service) → «Ответ» «Как вас зовут?» → «Шаг» (userName) → «Ответ» «Телефон?» → «Шаг» (phone) → «Условие» → «Действие» → «Ответ». Этот сценарий уже собран в редакторе как шаблон — нажмите «Открыть шаблон в редакторе» и меняйте под свою задачу."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 2,
+                        "name": "Проверьте диалог в превью",
+                        "text": "Напишите «записаться» в панели превью и пройдите анкету за клиента. Превью сохраняет переменные и проверяет условия, а ошибки валидации подсвечиваются на блоках в редакторе."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 3,
+                        "name": "Скачайте flow.json",
+                        "text": "Нажмите «Проверить и экспортировать»: редактор проверит сценарий по JSON Schema и графовым правилам — висячие рёбра, дубли имён, пустые ответы — и предложит файл конфигурации."
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 4,
+                        "name": "Сгенерируйте проект и подключите CRM",
+                        "text": "Выполните npx umbot create from-flow flow.json --output ./my-bot, установите зависимости, соберите проект (npm run build), укажите токен платформы в .env и запустите проект на своём сервере (Node.js 24+). Заявки уходят в CRM HTTP-запросом из блока «Действие»."
+                    }
+                ]
+            }
+        </script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
+        <title>Деплой бота на сервер: VPS, nginx и Docker — Umbot Flow</title>
+        <meta
+            name="description"
+            content="Как развернуть сгенерированного бота umbot на сервере: сборка, .env, nginx и HTTPS, вебхук или long polling, pm2, Docker и чеклист перед продакшеном."
+        />
+        <link rel="canonical" href="https://flow.maxim-m.ru/docs/deploy/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/deploy/" />
+        <link rel="alternate" hreflang="en" href="https://flow.maxim-m.ru/docs/en/deploy/" />
+        <link
+            rel="alternate"
+            hreflang="x-default"
+            href="https://flow.maxim-m.ru/docs/deploy/"
+        />
+        <meta property="og:title" content="Деплой бота на сервер: VPS, nginx и Docker — Umbot Flow" />
+        <meta
+            property="og:description"
+            content="Как развернуть сгенерированного бота umbot на сервере: сборка, .env, nginx и HTTPS, вебхук или long polling, pm2, Docker и чеклист перед продакшеном."
+        />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content="https://flow.maxim-m.ru/docs/deploy/" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — визуальный редактор чат-ботов: тёмный холст с неоновыми блоками сценария" />
+        <meta property="og:locale" content="ru_RU" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Деплой бота на сервер: VPS, nginx и Docker — Umbot Flow" />
+        <meta name="twitter:description" content="Как развернуть сгенерированного бота umbot на сервере: сборка, .env, nginx и HTTPS, вебхук или long polling, pm2, Docker и чеклист перед продакшеном." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="topbar">
+                <a class="back" href="/docs/">← Документация</a>
+                <a class="lang" href="/docs/en/deploy/">EN</a>
+            </div>
+            <h1>Развёртывание бота в продакшене</h1>
+            <p class="subtitle">
+                От локального localhost:3000 до сервера с HTTPS: вебхук или long polling, nginx,
+                pm2 и Docker
+            </p>
+
+            <p class="intro">
+                <a href="/docs/quick-start/">Быстрый старт</a> заканчивается запуском на
+                <code>localhost:3000</code>. Здесь — минимальный путь до продакшена: как собрать
+                проект, поднять его за nginx с HTTPS, зарегистрировать вебхук и не потерять
+                данные при перезапуске. Подробное руководство по всем режимам фреймворка —
+                в <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/deployment">документации umbot</a>.
+            </p>
+
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h2>Что понадобится</h2>
+                    <ul>
+                        <li>
+                            Сервер или VPS с <strong>Node.js 24+</strong>: сгенерированный проект
+                            требует <code>Node.js &gt;= 24</code> (CLI и сам фреймворк umbot
+                            работают на Node.js 20.20.2+).
+                        </li>
+                        <li>
+                            Домен с HTTPS для вебхука. Если домена нет, для Telegram можно
+                            использовать long polling — входящий адрес ему не нужен.
+                        </li>
+                        <li>
+                            Проект, сгенерированный из flow.json:
+                            <code>npx umbot create from-flow flow.json --output ./my-bot</code>.
+                        </li>
+                        <li>Токены платформ в <code>.env</code> вашего проекта.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h2>Вебхук или long polling</h2>
+                    <p>
+                        <strong>Вебхук</strong> — основной способ для продакшена: платформа
+                        отправляет HTTPS-запрос на ваш адрес и ждёт ответа. Адрес должен быть
+                        публичным и с валидным сертификатом. Пока платформа ждёт ответ, доставка
+                        считается незавершённой, поэтому внешние вызовы (CRM, LLM) лучше не
+                        держать в обработчике.
+                    </p>
+                    <p>
+                        <strong>Long polling</strong> не требует входящих соединений: бот сам
+                        запрашивает обновления у API. Это удобно для локальной разработки и
+                        сервера без домена. Для Telegram polling допустим и в продакшене
+                        (платформа хранит неподтверждённые обновления до 24 часов), а для VK и
+                        MAX надёжнее вебхук — курсор там живёт в памяти процесса. Для одной
+                        платформы выбирают один способ: у Telegram polling не работает, пока
+                        у бота зарегистрирован вебхук.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h2>Сборка и локальный запуск</h2>
+                    <p>В каталоге сгенерированного проекта:</p>
+                    <pre><code>cd my-bot
+npm install
+npm run build   # tsc + сборка dist/index.js в один бандл
+npm start       # node ./dist/index.js → http://localhost:3000</code></pre>
+                    <p>
+                        Токены положите в <code>.env</code>. Режим
+                        <code>strict_prod</code> уже выставлен в сгенерированном
+                        <code>src/index.ts</code>. По умолчанию бот слушает
+                        <code>0.0.0.0:3000</code>: за nginx задайте
+                        <code>"hostname": "127.0.0.1"</code> в flow.json до генерации (или
+                        поправьте <code>bot.start(...)</code> в <code>src/index.ts</code>), чтобы
+                        порт не был доступен снаружи.
+                    </p>
+                    <p>
+                        Проверка живости встроена: <code>GET /health</code> возвращает
+                        <code>200</code> и JSON <code>{"status":"ok","timestamp":...}</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h2>nginx и HTTPS</h2>
+                    <p>
+                        Направьте HTTPS-трафик на HTTP-сервер бота. Учитывайте два лимита:
+                        umbot принимает тела до 2 МБ, а nginx по умолчанию ограничивает запрос
+                        1 МБ — поэтому <code>client_max_body_size 2m</code>.
+                    </p>
+                    <pre><code>server {
+    listen 443 ssl;
+    server_name bot.example.com;
+
+    ssl_certificate     /etc/ssl/certs/bot.example.com.crt;
+    ssl_certificate_key /etc/ssl/private/bot.example.com.key;
+
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}</code></pre>
+                    <p>
+                        Порт 80 оставьте для проверки домена и перенаправления на HTTPS. Сертификат
+                        выпускается Let's Encrypt через certbot или acme.sh. После правок:
+                        <code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h2>Автозапуск и остановка</h2>
+                    <p>
+                        Для продакшена удобен pm2: он перезапускает процесс после падения и
+                        поднимает его после перезагрузки сервера.
+                    </p>
+                    <pre><code>npm install -g pm2
+pm2 start dist/index.js --name "my-bot"
+pm2 startup
+pm2 save
+pm2 logs my-bot</code></pre>
+                    <p>
+                        <code>bot.start()</code> сам обрабатывает <code>SIGTERM</code>/<code>SIGINT</code>
+                        и корректно завершает обработчики, поэтому подойдёт и systemd-юнит.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">6</div>
+                <div class="step-content">
+                    <h2>Зарегистрируйте вебхук</h2>
+                    <p>
+                        Для Telegram и MAX одна команда создаёт секрет, регистрирует публичный URL
+                        и сохраняет секрет в <code>.env</code> — проверка подписи включится
+                        автоматически после перезапуска бота:
+                    </p>
+                    <pre><code>npx umbot webhook telegram https://bot.example.com/webhook
+npx umbot webhook max https://bot.example.com/webhook</code></pre>
+                    <p>
+                        Для VK, Viber и Маруси адрес и секрет задаются в кабинете платформы (см.
+                        <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/platform-integration">интеграцию платформ</a>).
+                        Проверьте окружение командой <code>npx umbot doctor</code> — она проверит
+                        Node.js, <code>.env</code>, токены и состояние вебхуков, а затем отправьте
+                        тестовую команду с реального клиента.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">7</div>
+                <div class="step-content">
+                    <h2>Docker</h2>
+                    <p>
+                        Команда <code>npx umbot add docker</code> добавляет в существующий проект
+                        <code>Dockerfile</code> и <code>.dockerignore</code> (также они
+                        генерируются при создании проекта с флагом <code>--prod</code>).
+                    </p>
+                    <pre><code>npx umbot add docker
+docker build -t my-bot .
+docker run -p 3000:3000 --env-file .env my-bot</code></pre>
+                    <p>
+                        <code>.env</code> в образ не попадает — секреты передаются при запуске.
+                        Процесс работает от непривилегированного пользователя. Данные
+                        <code>FileAdapter</code> хранятся в <code>/app/json</code>: чтобы они
+                        переживали пересоздание контейнера, подключите том
+                        (<code>-v umbot-data:/app/json</code>); для продакшена надёжнее
+                        <code>MongoAdapter</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">8</div>
+                <div class="step-content">
+                    <h2>Данные и чеклист перед запуском</h2>
+                    <p>
+                        Данные пользователей хранятся в файле (<code>FileAdapter</code>) или в
+                        MongoDB — выберите тип базы в настройках сценария до экспорта. Файловые
+                        данные должны лежать на постоянном томе и попадать в резервные копии.
+                    </p>
+                    <p>Перед переключением рабочих запросов проверьте:</p>
+                    <ul>
+                        <li>сборка проходит, <code>/health</code> отвечает <code>200</code>;</li>
+                        <li>HTTPS-сертификат валиден, вебхук зарегистрирован с секретом (или выбран polling);</li>
+                        <li>тестовая команда с реальной платформы даёт ожидаемый ответ;</li>
+                        <li>состояние диалога переживает перезапуск процесса;</li>
+                        <li>настроены логи, автозапуск и обновление (<code>npm update umbot</code> + <code>npm run build</code> + перезапуск).</li>
+                    </ul>
+                    <p class="note">
+                        Полное руководство по развёртыванию, репликам, serverless и фоновым
+                        задачам — в <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/deployment">документации фреймворка umbot</a>.
+                        Настройки токенов и вебхуков — в
+                        <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/configuration">конфигурации</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Разделы документации">
+                    <a href="/docs/">Документация</a>
+                    <a href="/docs/quick-start/">Быстрый старт</a>
+                    <a href="/docs/blocks/">Типы блоков</a>
+                    <a href="/docs/json-format/">JSON-формат</a>
+                    <a href="/docs/faq/">FAQ</a>
+                    <a href="/docs/deploy/">Развёртывание</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/">На главную</a>
+                    <a href="/telegram-bot/">Telegram-бот</a>
+                    <a href="/alice-skill/">Навык для Алисы</a>
+                    <a href="/vk-bot/">VK-бот</a>
+                    <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+                    <a href="/anketa-bot/">Бот для записи клиентов</a>
+                    <a href="/examples/">Примеры ботов</a>
+                    <a href="/problems/">Проблемы и решения</a>
+                    <a href="/compare/">Сравнение</a>
+                    <a href="/app">Открыть редактор</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Документация",
+                        "item": "https://flow.maxim-m.ru/docs/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Развёртывание",
+                        "item": "https://flow.maxim-m.ru/docs/deploy/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "TechArticle",
+                "headline": "Развёртывание бота в продакшене — Umbot Flow",
+                "description": "Как развернуть сгенерированного бота umbot на сервере: сборка, .env, nginx и HTTPS, вебхук или long polling, pm2, Docker и чеклист перед продакшеном.",
+                "url": "https://flow.maxim-m.ru/docs/deploy/",
+                "inLanguage": "ru-RU",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Umbot Flow",
+                    "url": "https://flow.maxim-m.ru/"
+                }
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
+    </body>
+</html>

@@ -438,7 +438,8 @@
                         </span>
             </div>
             <p class="platforms-more reveal">
-                <a href="/multiplatform-bot/">Мультиплатформенный бот: один сценарий для всех платформ →</a>
+                <a href="/multiplatform-bot/">Мультиплатформенный бот: один сценарий для всех платформ →</a><br />
+                <a href="/anketa-bot/">Как собрать анкету-бота для записи клиентов →</a>
             </p>
         </div>
     </section>
@@ -609,6 +610,52 @@
                     <span class="cursor"></span>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ============ СГЕНЕРИРОВАННЫЙ ПРОЕКТ ============ -->
+    <section class="block container" id="generated">
+        <div class="prose reveal">
+            <h2>Как выглядит сгенерированный проект</h2>
+            <p>CLI создаёт обычный TypeScript-проект. Основные файлы:</p>
+            <pre><code>my-bot/
+├── src/
+│   ├── index.ts       # настройка бота, команды, шаги, условия и ответы
+│   └── utils.ts       # сгенерированные хелперы: setText, isEqual, fetchWithTimeout, env
+├── package.json       # umbot ^3.2.0, Node.js >= 24, скрипты build и start
+├── tsconfig.json      # строгий TypeScript, модули Node16, вывод в ./dist
+├── scripts/bundle.js  # сборка через esbuild для быстрого старта
+├── .env               # токены платформ и секреты (исключён из git)
+└── README.md          # подключение платформ и запуск</code></pre>
+            <p>Реальный фрагмент сгенерированного <code>src/index.ts</code>:</p>
+            <pre><code>import { Bot, BotController, FALLBACK_COMMAND, WELCOME_INTENT_NAME, WELCOME_INTENT_SLOTS } from 'umbot';
+import { setText } from './utils';
+import { TelegramAdapter } from 'umbot/plugins';
+import { FileAdapter } from 'umbot/plugins';
+
+const bot = new Bot();
+bot.setAppMode('strict_prod');
+
+bot.setAppConfig({
+    env: './.env',
+    isLocalStorage: true,
+});
+
+bot.use(new TelegramAdapter());
+
+bot.use(new FileAdapter());
+
+bot.setPlatformParams({
+    welcome_text: 'Привет! Я демо-бот. Как тебя зовут?',
+    help_text: 'Извините, я вас не понял.',
+    empty_text: 'Извините, я вас не понял.',
+    intents: [],
+});</code></pre>
+            <p>
+                Для сгенерированного проекта нужен Node.js 24+, для CLI umbot — Node.js
+                20.20.2+. Полные примеры — в
+                <a href="https://github.com/max36895/umbot/tree/master/examples" rel="noopener">репозитории umbot</a>.
+            </p>
         </div>
     </section>
 
@@ -804,6 +851,40 @@
                     </div>
                 </details>
             </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли собрать бота сразу для Telegram и Алисы?</span>
+                        <span class="chev"
+                        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Да. Один сценарий можно включить сразу для нескольких платформ —
+                        Telegram, Алисы, VK, MAX, Маруси, Viber и SmartApp.
+                        Подробнее — на странице
+                        <a href="/multiplatform-bot/">мультиплатформенного бота</a>.
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Можно ли запустить бота на своём сервере бесплатно?</span>
+                        <span class="chev"
+                        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">
+                        Да. Редактор и генератор Umbot Flow бесплатны (лицензия MIT),
+                        а сгенерированный TypeScript-проект запускается на вашем сервере
+                        или VPS — понадобятся Node.js 24+ и
+                        <a href="/docs/quick-start/">инструкция быстрого старта</a>.
+                    </div>
+                </details>
+            </div>
         </div>
         <p class="faq-more">
             Ещё больше ответов — в <a href="/docs/faq/">полном FAQ документации</a>, а
@@ -816,8 +897,9 @@
         <div class="container reveal">
             <h2>Соберите первого бота за вечер</h2>
             <p>
-                Откройте редактор с демо-сценарием и получите готовый TypeScript-проект
-                на своём сервере.
+                Откройте редактор с демо-сценарием или готовым шаблоном — анкетой записи,
+                квизом или FAQ-ботом — и получите готовый TypeScript-проект на своём сервере.
+                Шаблоны собраны на странице <a href="/examples/">примеров</a>.
             </p>
             <a class="btn-primary" href="/app">Собрать бота бесплатно →</a>
         </div>
@@ -835,6 +917,8 @@
             <a href="/alice-skill/">Навык для Алисы</a>
             <a href="/vk-bot/">VK-бот</a>
             <a href="/multiplatform-bot/">Мультиплатформенный бот</a>
+            <a href="/anketa-bot/">Бот для записи клиентов</a>
+            <a href="/examples/">Примеры ботов</a>
             <a href="/problems/">Проблемы и решения</a>
             <a href="/compare/">Сравнение</a>
             <a href="/docs/">Документация</a>
@@ -932,7 +1016,23 @@
                 "name": "Чем вы отличаетесь от SaleBot и Botmother?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Моделью владения: облачные конструкторы сдают бота в аренду — код и данные живут у сервиса, а вы платите подписку. Umbot Flow генерирует открытый TypeScript-проект, который работает на вашем сервере."
+                    "text": "Моделью владения: облачные конструкторы сдают бота в аренду — код и данные живут у сервиса, а вы платите подписку. Umbot Flow генерирует открытый TypeScript-проект, который работает на вашем сервере. Подробности — в сравнении с облачными конструкторами. А ещё у нас есть бесплатная игра про чат-ботов — попробуйте собрать СКУНЕТ."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Можно ли собрать бота сразу для Telegram и Алисы?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Да. Один сценарий можно включить сразу для нескольких платформ — Telegram, Алисы, VK, MAX, Маруси, Viber и SmartApp. Подробнее — на странице мультиплатформенного бота."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Можно ли запустить бота на своём сервере бесплатно?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Да. Редактор и генератор Umbot Flow бесплатны (лицензия MIT), а сгенерированный TypeScript-проект запускается на вашем сервере или VPS — понадобятся Node.js 24+ и инструкция быстрого старта."
                 }
             }
         ]

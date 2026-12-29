@@ -1481,6 +1481,52 @@ footer {
     text-align: center;
 }
 
+/* Английская страница сравнения (/en/compare/): 4 продукта = 5 колонок */
+.compare-table--five {
+    min-width: 960px;
+}
+
+.compare-table--five th,
+.compare-table--five td {
+    padding: 14px 16px;
+}
+
+.compare-table--five tbody th {
+    width: 15%;
+}
+
+.compare-sources {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    line-height: 1.75;
+    color: var(--fg-faint);
+    text-align: center;
+}
+
+.compare-sources a {
+    color: var(--fg-dim);
+    text-decoration: underline;
+    text-decoration-color: rgba(232, 232, 239, 0.25);
+    text-underline-offset: 3px;
+}
+
+.compare-sources a:hover {
+    color: var(--accent);
+}
+
+/* Четыре карточки на /en/compare/ — сетка 2×2 вместо 3+1 */
+.features.features--four,
+.choice-grid.choice-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+    .features.features--four,
+    .choice-grid.choice-grid--four {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Две карточки «кому что подходит» */
 .choice-grid {
     display: grid;

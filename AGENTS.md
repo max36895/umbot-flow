@@ -10,6 +10,7 @@ generates JSON which can be converted to a complete umbot project via CLI (`npx 
 - `/` — статический лендинг (`index.html`, без React)
 - `/app` — React-редактор (`app.html`, монтируется в `#root`)
 - `/compare/` — статическая посадочная «Umbot Flow против облачных конструкторов» (`compare.html`, стили — секция в конце `styles/landing.css`)
+- `/en/compare/` — английская посадочная «Umbot Flow vs Botpress, Typebot и Rasa» (`en-compare.html`, стили — `compare-table--five`/`compare-sources` в `styles/landing.css`)
   Локальная проверка редактора: `npm run dev` → http://localhost:3001/app (не `/`!).
 
 ## Architecture
@@ -33,6 +34,7 @@ umbot-flow/
 ├── index.html                      # Лендинг (статика, без React)
 ├── app.html                        # Редактор: точка монтирования React (#root)
 ├── compare.html                    # Сравнение с облачными конструкторами (/compare/, посадочная под НЧ-запросы)
+├── en-compare.html                 # Английское сравнение с Botpress, Typebot и Rasa (/en/compare/)
 ├── og-image.html                   # Исходник og-image.jpg (не в сборке: регенерация — скопировать в dist/, скриншот 1200×630)
 ├── styles/                         # CSS статических страниц: landing.css, easter/*.css (terminal.css — общий для secret/confession), um13-ghost.css — стили призрака
 ├── scripts/                        # JS статических страниц (ES-модули): landing.js, easter/*.js (um13.js — общая память UM-13)

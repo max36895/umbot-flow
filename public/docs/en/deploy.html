@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#0f0f14" />
+        <meta name="color-scheme" content="dark" />
+        <title>Deploying a Chatbot: VPS, nginx and Docker — Umbot Flow</title>
+        <meta
+            name="description"
+            content="How to deploy a generated umbot bot to a server: build, .env, nginx and HTTPS, webhook or long polling, pm2, Docker and a pre-production checklist."
+        />
+        <link rel="canonical" href="https://flow.maxim-m.ru/docs/en/deploy/" />
+        <link rel="alternate" hreflang="ru" href="https://flow.maxim-m.ru/docs/deploy/" />
+        <link rel="alternate" hreflang="en" href="https://flow.maxim-m.ru/docs/en/deploy/" />
+        <link
+            rel="alternate"
+            hreflang="x-default"
+            href="https://flow.maxim-m.ru/docs/deploy/"
+        />
+        <meta property="og:title" content="Deploying a Chatbot: VPS, nginx and Docker — Umbot Flow" />
+        <meta
+            property="og:description"
+            content="How to deploy a generated umbot bot to a server: build, .env, nginx and HTTPS, webhook or long polling, pm2, Docker and a pre-production checklist."
+        />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content="https://flow.maxim-m.ru/docs/en/deploy/" />
+        <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+        <meta property="og:site_name" content="Umbot Flow" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
+        <meta property="og:locale" content="en_US" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Deploying a Chatbot: VPS, nginx and Docker — Umbot Flow" />
+        <meta name="twitter:description" content="How to deploy a generated umbot bot to a server: build, .env, nginx and HTTPS, webhook or long polling, pm2, Docker and a pre-production checklist." />
+        <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+
+        <link rel="stylesheet" href="/docs/docs.css?v=2" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="topbar">
+                <a class="back" href="/docs/en/">← Documentation</a>
+                <a class="lang" href="/docs/deploy/">RU</a>
+            </div>
+            <h1>Deploying a bot to production</h1>
+            <p class="subtitle">
+                From localhost:3000 to a server with HTTPS: webhook or long polling, nginx, pm2
+                and Docker
+            </p>
+
+            <p class="intro">
+                The <a href="/docs/en/quick-start/">quick start</a> ends with the bot running on
+                <code>localhost:3000</code>. This page covers the shortest path to production:
+                build the project, put it behind nginx with HTTPS, register a webhook and keep
+                user data across restarts. For every framework mode, see the
+                <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/deployment">umbot documentation</a>.
+            </p>
+
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h2>What you need</h2>
+                    <ul>
+                        <li>
+                            A server or VPS with <strong>Node.js 24+</strong>: the generated project
+                            requires <code>Node.js &gt;= 24</code> (the CLI and the umbot framework
+                            itself run on Node.js 20.20.2+).
+                        </li>
+                        <li>
+                            A domain with HTTPS for a webhook. Without a domain, Telegram can be
+                            served via long polling — it needs no incoming address.
+                        </li>
+                        <li>
+                            A project generated from flow.json:
+                            <code>npx umbot create from-flow flow.json --output ./my-bot</code>.
+                        </li>
+                        <li>Platform tokens in your project's <code>.env</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h2>Webhook or long polling</h2>
+                    <p>
+                        <strong>Webhook</strong> is the main production mode: the platform sends an
+                        HTTPS request to your URL and waits for a response. The URL must be public
+                        with a valid certificate. While the platform waits, delivery is considered
+                        incomplete, so keep external calls (CRM, LLM) out of the request handler.
+                    </p>
+                    <p>
+                        <strong>Long polling</strong> needs no incoming connections: the bot asks
+                        the API for updates itself. It is handy for local development and servers
+                        without a domain. Telegram polling is acceptable in production (the
+                        platform keeps unconfirmed updates for up to 24 hours), while for VK and MAX
+                        a webhook is safer — their cursor lives in process memory. Choose one mode
+                        per platform: Telegram polling does not work while a webhook is registered.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h2>Build and run locally</h2>
+                    <p>In the generated project directory:</p>
+                    <pre><code>cd my-bot
+npm install
+npm run build   # tsc + bundle dist/index.js into one file
+npm start       # node ./dist/index.js → http://localhost:3000</code></pre>
+                    <p>
+                        Put platform tokens into <code>.env</code>. The generated
+                        <code>src/index.ts</code> already sets <code>strict_prod</code>. By default
+                        the bot listens on <code>0.0.0.0:3000</code>: behind nginx, set
+                        <code>"hostname": "127.0.0.1"</code> in flow.json before generating (or edit
+                        <code>bot.start(...)</code> in <code>src/index.ts</code>) so the port is not
+                        exposed publicly.
+                    </p>
+                    <p>
+                        A health check is built in: <code>GET /health</code> returns
+                        <code>200</code> and JSON <code>{"status":"ok","timestamp":...}</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h2>nginx and HTTPS</h2>
+                    <p>
+                        Proxy HTTPS traffic to the bot's HTTP server. Mind two limits: umbot
+                        accepts request bodies up to 2 MB, while nginx defaults to 1 MB — hence
+                        <code>client_max_body_size 2m</code>.
+                    </p>
+                    <pre><code>server {
+    listen 443 ssl;
+    server_name bot.example.com;
+
+    ssl_certificate     /etc/ssl/certs/bot.example.com.crt;
+    ssl_certificate_key /etc/ssl/private/bot.example.com.key;
+
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}</code></pre>
+                    <p>
+                        Keep port 80 for domain validation and redirecting to HTTPS. Issue the
+                        certificate with Let's Encrypt via certbot or acme.sh. After changes run
+                        <code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h2>Autostart and shutdown</h2>
+                    <p>
+                        pm2 is a convenient production choice: it restarts the process after a
+                        crash and brings it back after a server reboot.
+                    </p>
+                    <pre><code>npm install -g pm2
+pm2 start dist/index.js --name "my-bot"
+pm2 startup
+pm2 save
+pm2 logs my-bot</code></pre>
+                    <p>
+                        <code>bot.start()</code> handles <code>SIGTERM</code>/<code>SIGINT</code>
+                        itself and gracefully finishes in-flight handlers, so a systemd unit works
+                        too.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">6</div>
+                <div class="step-content">
+                    <h2>Register the webhook</h2>
+                    <p>
+                        For Telegram and MAX, one command creates a secret, registers the public URL
+                        and stores the secret in <code>.env</code> — signature verification turns on
+                        automatically after the bot restarts:
+                    </p>
+                    <pre><code>npx umbot webhook telegram https://bot.example.com/webhook
+npx umbot webhook max https://bot.example.com/webhook</code></pre>
+                    <p>
+                        For VK, Viber and Marusia, configure the URL and secret in the platform's
+                        dashboard (see
+                        <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/platform-integration">platform integration</a>).
+                        Run <code>npx umbot doctor</code> to check Node.js, <code>.env</code>, tokens
+                        and webhook state, then send a test command from a real client.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">7</div>
+                <div class="step-content">
+                    <h2>Docker</h2>
+                    <p>
+                        <code>npx umbot add docker</code> adds <code>Dockerfile</code> and
+                        <code>.dockerignore</code> to an existing project (they are also generated
+                        when the project is created with <code>--prod</code>).
+                    </p>
+                    <pre><code>npx umbot add docker
+docker build -t my-bot .
+docker run -p 3000:3000 --env-file .env my-bot</code></pre>
+                    <p>
+                        <code>.env</code> is not baked into the image — secrets are passed at
+                        runtime. The process runs as a non-root user. <code>FileAdapter</code> data
+                        lives in <code>/app/json</code>: mount a volume
+                        (<code>-v umbot-data:/app/json</code>) so it survives container recreation;
+                        for production, <code>MongoAdapter</code> is more reliable.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">8</div>
+                <div class="step-content">
+                    <h2>Data and pre-production checklist</h2>
+                    <p>
+                        User data is stored in a file (<code>FileAdapter</code>) or in MongoDB —
+                        choose the database type in the scenario settings before exporting. File
+                        data must live on a persistent volume and be included in backups.
+                    </p>
+                    <p>Before switching real traffic, check:</p>
+                    <ul>
+                        <li>the build passes and <code>/health</code> returns <code>200</code>;</li>
+                        <li>the HTTPS certificate is valid, the webhook is registered with a secret (or polling is chosen);</li>
+                        <li>a test command from a real platform returns the expected reply;</li>
+                        <li>dialog state survives a process restart;</li>
+                        <li>logs, autostart and updates are set up (<code>npm update umbot</code> + <code>npm run build</code> + restart).</li>
+                    </ul>
+                    <p class="note">
+                        The full framework guide on deployment, replicas, serverless and background
+                        jobs is in the
+                        <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/deployment">umbot documentation</a>.
+                        Token and webhook settings are covered in
+                        <a href="https://www.maxim-m.ru/docs/umbot/v-3.2/guides/configuration">configuration</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <footer class="docs-footer">
+            <div class="docs-footer-inner">
+                <nav class="docs-nav" aria-label="Documentation sections">
+                    <a href="/docs/en/quick-start/">Quick Start</a>
+                    <a href="/docs/en/blocks/">Block Types</a>
+                    <a href="/docs/en/json-format/">JSON Format</a>
+                    <a href="/docs/en/faq/">FAQ</a>
+                    <a href="/docs/en/deploy/">Deployment</a>
+                </nav>
+                <div class="docs-footer-links">
+                    <a href="/en/">English landing</a>
+                    <a href="/en/telegram-bot/">Telegram bot</a>
+                    <a href="/en/examples/">Examples</a>
+                    <a href="/docs/en/">Documentation</a>
+                    <a href="/en/compare/">Comparison</a>
+                    <a href="/app">Open editor</a>
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://flow.maxim-m.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Documentation",
+                        "item": "https://flow.maxim-m.ru/docs/en/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Deployment",
+                        "item": "https://flow.maxim-m.ru/docs/en/deploy/"
+                    }
+                ]
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "TechArticle",
+                "headline": "Deploying a bot to production — Umbot Flow",
+                "description": "How to deploy a generated umbot bot to a server: build, .env, nginx and HTTPS, webhook or long polling, pm2, Docker and a pre-production checklist.",
+                "url": "https://flow.maxim-m.ru/docs/en/deploy/",
+                "inLanguage": "en-US",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Umbot Flow",
+                    "url": "https://flow.maxim-m.ru/"
+                }
+            }
+        </script>
+        <script src="/metrika.js?v=1" async></script>
+    </body>
+</html>

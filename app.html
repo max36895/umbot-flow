@@ -16,6 +16,20 @@ um13-ghost.js — режим editor (появляется только когд�
 <html lang="ru" data-um13-mode="editor">
     <head>
         <meta charset="UTF-8" />
+        <script>
+            // Локаль интерфейса до загрузки React: та же логика, что в src/i18n/index.ts
+            (function () {
+                var locale = 'en';
+                try {
+                    var stored = localStorage.getItem('umbot-flow-editor-locale');
+                    if (stored === 'ru' || stored === 'en') locale = stored;
+                    else if ((navigator.language || '').toLowerCase().indexOf('ru') === 0) locale = 'ru';
+                } catch (e) {
+                    if ((navigator.language || '').toLowerCase().indexOf('ru') === 0) locale = 'ru';
+                }
+                document.documentElement.lang = locale;
+            })();
+        </script>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="manifest" href="/manifest.json" />
@@ -142,6 +156,11 @@ um13-ghost.js — режим editor (появляется только когд�
                     проверьте его в превью и скачайте готовый TypeScript-проект. Загружаем
                     редактор…
                 </p>
+                <p lang="en">
+                    Build a chatbot from blocks for Telegram, Alice, VK and other platforms,
+                    test it in the preview and download a ready TypeScript project. Loading the
+                    editor…
+                </p>
                 <div class="boot-links">
                     <a href="/docs/quick-start/">Быстрый старт</a>
                     <a href="/docs/">Документация</a>
@@ -156,10 +175,15 @@ um13-ghost.js — режим editor (появляется только когд�
                     Включите JavaScript в браузере и обновите страницу. Познакомиться с Umbot Flow
                     можно на главной странице и в документации.
                 </p>
+                <p lang="en">
+                    JavaScript is required for the editor. Enable JavaScript and reload the page,
+                    or read about Umbot Flow on the English page and in the documentation.
+                </p>
                 <div class="boot-links">
                     <a href="/">На главную</a>
                     <a href="/docs/quick-start/">Быстрый старт</a>
                     <a href="/docs/">Документация</a>
+                    <a href="/en/">English</a>
                 </div>
             </div>
         </noscript>
@@ -176,7 +200,7 @@ um13-ghost.js — режим editor (появляется только когд�
                 "applicationCategory": "DeveloperApplication",
                 "operatingSystem": "Web",
                 "isAccessibleForFree": true,
-                "inLanguage": "ru"
+                "inLanguage": ["ru", "en"]
             }
         </script>
     </body>

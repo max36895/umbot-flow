@@ -1,0 +1,654 @@
+<!doctype html>
+<!--
+    ═══════════════════════════════════════════════════════════════
+    Umbot Flow · English comparison page (/en/compare/).
+    Facts checked against official sources on 2026-12-29:
+      Botpress:
+        · https://botpress.com/pricing — Free ($0, 100 conversations, 3 seats, 3 AI agents),
+          Plus ($150/mo billed annually, 250 conversations/mo included, extra 100 for $65),
+          Team ($750/mo billed annually, 1,500 conversations/mo included, extra 100 for $50),
+          Enterprise (custom).
+        · https://docs.botpress.com/studio/guides/advanced/v12 — Botpress v12 and all
+          self-hosted versions officially sunset; Botpress Cloud is the managed app.
+        · https://github.com/botpress/botpress — MIT; "open-source part of the platform:
+          the integrations, SDK, CLI and plugins"; README lists WhatsApp, Instagram,
+          Messenger, Slack, Microsoft Teams, Telegram, email and phone.
+        · https://docs.botpress.com/ — Botpress Studio (visual builder) and Botpress ADK
+          (TypeScript library).
+      Typebot:
+        · https://typebot.com/pricing — Personal (free, 200 chats/mo), Starter ($39/mo,
+          2,000 chats/mo, 2 seats), Pro ($89/mo, 10,000 chats/mo, 5 seats), Enterprise (custom).
+        · https://typebot.com/ — no-code chatbot builder for websites and chat platforms
+          like WhatsApp.
+        · https://docs.typebot.com/self-hosting/get-started — fair source, self-hosting;
+          Docker/Vercel/Alibaba Cloud/manual; self-hosted has all features, no fee to Typebot.
+        · https://github.com/baptisteArno/typebot.io/blob/main/LICENSE — FSL-1.1-Apache-2.0
+          (Functional Source License; Apache 2.0 after the second anniversary; competing-use
+          restriction). README: maintenance mode.
+        · https://docs.typebot.com/ — deploy: web embeds, WhatsApp, API; self-hosting guides.
+      Rasa:
+        · https://rasa.com/pricing — Free Developer Edition: one bot per company, up to
+          1,000 external or 100 internal conversations/month, local or production;
+          Enterprise custom; self-managed or managed service.
+        · https://github.com/RasaHQ/rasa — Apache-2.0, Python; README: Rasa Open Source
+          is in maintenance mode; legacy channel list includes Messenger, Slack, Telegram,
+          Twilio and custom channels.
+        · https://rasa.com/docs/pro/installation/licensing — RASA_LICENSE; Developer
+          Edition / Enterprise licenses.
+        · https://rasa.com/docs/pro/intro — code-first framework (CALM + flows), Rasa Studio.
+      Umbot Flow:
+        · https://github.com/max36895/umbot-flow — MIT
+        · https://github.com/max36895/umbot — MIT
+        · https://flow.maxim-m.ru/docs/en/quick-start/ — Node.js 24+, generated TS project
+    Prices and plan limits are stated "as of December 29, 2026" and can change.
+    No hreflang pair with /compare/: that RU page compares cloud builders (SaleBot,
+    Botmother), not Botpress / Typebot / Rasa — the pages are not translations.
+    ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Open-Source Chatbot Builder vs Botpress, Typebot, Rasa</title>
+    <meta
+        name="description"
+        content="Compare Umbot Flow with Botpress, Typebot and Rasa: license, self-hosting, code ownership, platforms and cost — checked against official sources."
+    />
+    <link rel="canonical" href="https://flow.maxim-m.ru/en/compare/" />
+    <meta property="og:title" content="Open-Source Chatbot Builder vs Botpress, Typebot, Rasa" />
+    <meta
+        property="og:description"
+        content="Compare Umbot Flow with Botpress, Typebot and Rasa: license, self-hosting, code ownership, platforms and cost — checked against official sources."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow.maxim-m.ru/en/compare/" />
+    <meta property="og:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"
+          content="Umbot Flow — visual chatbot builder with a dark canvas and neon scenario blocks" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Umbot Flow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open-Source Chatbot Builder vs Botpress, Typebot, Rasa" />
+    <meta
+        name="twitter:description"
+        content="Compare Umbot Flow with Botpress, Typebot and Rasa: license, self-hosting, code ownership, platforms and cost — checked against official sources."
+    />
+    <meta name="twitter:image" content="https://flow.maxim-m.ru/og-image.jpg" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+    <link rel="stylesheet" href="/src/landing-fonts.css" />
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/en/">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 7h5M5 12h9M5 17h13" stroke="#051015" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="19" cy="7" r="2.2" fill="#051015" />
+                </svg>
+            </span>
+            Umbot Flow
+        </a>
+        <nav class="main" id="main-nav" aria-label="Main navigation">
+            <a href="/en/#features">Features</a>
+            <a href="/en/#how">How it works</a>
+            <a href="/docs/en/">Docs</a>
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </nav>
+        <div class="header-actions">
+            <a class="cta-mini" href="/app">
+                <span class="cta-full">Open editor</span>
+                <span class="cta-short">Editor</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ============ HERO ============ -->
+    <section class="page-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero-inner">
+                <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                    <a href="/en/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Comparison</span>
+                </nav>
+                <h1>Umbot Flow vs Botpress, Typebot and Rasa</h1>
+                <p class="subtitle">
+                    Four chatbot builders with different goals: <strong>Umbot Flow</strong> is a
+                    self-hosted MIT visual builder that exports a TypeScript project,
+                    <strong>Botpress</strong> is a managed AI support platform,
+                    <strong>Typebot</strong> is a no-code web and WhatsApp form builder, and
+                    <strong>Rasa</strong> is a code-first Python framework for AI agents. Every
+                    fact and price below was checked against official sources on
+                    <strong>December 29, 2026</strong>.
+                </p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="/app">Open editor <span class="arrow">→</span></a>
+                    <a class="btn-ghost" href="/docs/en/quick-start/">Quick start</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COMPARISON TABLE ============ -->
+    <section class="block container" id="comparison">
+        <div class="block-head reveal">
+            <h2>Side-by-side comparison</h2>
+            <p>What you get, where the code lives, self-hosting, platforms, license and cost — as of December 29, 2026.</p>
+        </div>
+        <div class="table-scroll reveal" tabindex="0" role="region" aria-labelledby="compare-caption">
+            <table class="compare-table compare-table--five">
+                <caption class="visually-hidden" id="compare-caption">
+                    Comparison of Umbot Flow, Botpress, Typebot and Rasa
+                </caption>
+                <thead>
+                <tr>
+                    <th scope="col">Criteria</th>
+                    <th scope="col" class="col-us">
+                        Umbot Flow
+                        <span class="th-sub">MIT, self-hosted</span>
+                    </th>
+                    <th scope="col">
+                        Botpress
+                        <span class="th-sub">Botpress Cloud</span>
+                    </th>
+                    <th scope="col">
+                        Typebot
+                        <span class="th-sub">Cloud or self-hosted</span>
+                    </th>
+                    <th scope="col">
+                        Rasa
+                        <span class="th-sub">Platform / Pro</span>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th scope="row">What you get</th>
+                    <td class="cell-good">
+                        Visual canvas with live chat preview, documented flow.json and a generated
+                        TypeScript project you download and own.
+                    </td>
+                    <td>
+                        Managed AI agent platform for customer support: Botpress Studio visual
+                        builder, Botpress ADK (TypeScript SDK), knowledge bases, tables, helpdesk
+                        integrations and analytics.
+                    </td>
+                    <td>
+                        No-code visual builder for chat forms, surveys, lead capture and support
+                        bots on websites and WhatsApp, with results and CSV export.
+                    </td>
+                    <td>
+                        Code-first Python framework for conversational AI agents (CALM + flows),
+                        plus Rasa Platform with the Rasa Studio visual workspace, testing and
+                        observability.
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Code</th>
+                    <td class="cell-good">
+                        flow.json plus a readable TypeScript project generated by the umbot CLI
+                        <code>npx umbot create from-flow flow.json</code>. Editor and framework are
+                        open source.
+                    </td>
+                    <td>
+                        Runs in the managed Botpress Cloud; Botpress v12 and self-hosted versions
+                        are officially sunset. The public MIT repo contains integrations, SDK, CLI
+                        and plugins for the cloud platform.
+                    </td>
+                    <td>
+                        Source-available TypeScript app (FSL): you self-host the builder and
+                        runtime via Docker, Vercel or manually. It is a platform you run, not a
+                        code generator — bots execute on the Typebot runtime.
+                    </td>
+                    <td>
+                        Python framework with flows in version-controlled files; Rasa Pro is a
+                        licensed distribution that needs a license key, and Rasa Studio is the
+                        no-code workspace. Rasa Open Source (Apache-2.0) is in maintenance mode.
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Self-hosted</th>
+                    <td class="cell-good">
+                        Yes. The editor is a static web app and the generated Node.js 24+ bot runs
+                        on your server or VPS; user data stays with you (file or MongoDB).
+                    </td>
+                    <td>
+                        No for current versions: Botpress v12 and all self-hosted versions are
+                        sunset — no longer available for download, purchase or new deployments.
+                        Botpress Cloud is managed only.
+                    </td>
+                    <td>
+                        Yes — Docker, Vercel, Alibaba Cloud or manual install. Self-hosting includes
+                        all features with no fee to Typebot; you pay for your server, database and
+                        storage. Managed cloud plans are also available.
+                    </td>
+                    <td>
+                        Yes — self-managed (on-prem or private cloud) or managed service, with
+                        Docker Compose and Kubernetes/Helm guides. Rasa Pro/Studio require a
+                        license: free Developer Edition has monthly limits, Enterprise is custom.
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Platforms</th>
+                    <td class="cell-good">
+                        7 adapters from one flow: Telegram, Alice, VK, Marusia, MAX, Viber and
+                        SmartApp — text chatbots and voice skills.
+                    </td>
+                    <td>
+                        Webchat and WhatsApp on the pricing page; the repo lists integrations for
+                        Instagram, Messenger, Slack, Microsoft Teams, Telegram, email and phone.
+                    </td>
+                    <td>
+                        Channels documented as of the check date: web embeds (container, popup,
+                        chat bubble, React/Next.js/WordPress/iframe/script), WhatsApp, custom
+                        domains and HTTP API. No native Telegram/VK/Alice adapters in the docs.
+                    </td>
+                    <td>
+                        REST/WebSocket connectors; the Rasa Open Source README lists, among
+                        others, Messenger, Slack, Webex, Rocket.Chat, Mattermost, Telegram,
+                        Twilio and custom channels. Voice/IVR is supported in the platform (IVR
+                        connector is an add-on).
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">License</th>
+                    <td class="cell-good">
+                        MIT — both the Umbot Flow editor and the umbot framework. OSI open source:
+                        use, modify and redistribute freely.
+                    </td>
+                    <td>
+                        The hosted platform is a commercial service (free tier available); the
+                        public GitHub repo with integrations, SDK, CLI and plugins is MIT.
+                    </td>
+                    <td>
+                        Functional Source License 1.1 with Apache 2.0 future license
+                        (FSL-1.1-Apache-2.0). Source-available (“fair source”), not OSI open
+                        source on release; competing commercial use is restricted; each release
+                        becomes Apache 2.0 after two years.
+                    </td>
+                    <td>
+                        Rasa Open Source is Apache-2.0 (maintenance mode). Rasa Pro / Platform are
+                        commercial: free Developer Edition (one bot per company, up to 1,000
+                        external or 100 internal conversations/month) or Enterprise license.
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Cost</th>
+                    <td class="cell-good">
+                        Free. No subscriptions, seats or message limits — you pay only for the
+                        infrastructure you choose.
+                    </td>
+                    <td>
+                        botpress.com/pricing (Dec 29, 2026; annual billing): Free $0 — 100
+                        conversations; Plus $150/mo — 250 conversations/mo included, extra 100 for
+                        $65; Team $750/mo — 1,500 conversations/mo included, extra 100 for $50;
+                        Enterprise — custom.
+                    </td>
+                    <td>
+                        typebot.com/pricing (Dec 29, 2026): Personal free — 200 chats/mo; Starter
+                        $39/mo — 2,000 chats/mo, 2 seats; Pro $89/mo — 10,000 chats/mo, 5 seats;
+                        Enterprise — custom. Self-hosted: no fee to Typebot, infrastructure only.
+                    </td>
+                    <td>
+                        Free Developer Edition within the conversation limits above; Enterprise
+                        pricing is custom (contact sales). Self-managed infrastructure costs are
+                        on you.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="table-note reveal">
+            Comparison reflects official documentation, pricing pages and license files checked on
+            December 29, 2026. Vendors change pricing, limits and roadmaps — verify the sources
+            below before making a decision.
+        </p>
+        <p class="compare-sources reveal">
+            Sources (checked December 29, 2026):
+            <a href="https://botpress.com/pricing" rel="noopener">Botpress pricing</a> ·
+            <a href="https://docs.botpress.com/studio/guides/advanced/v12" rel="noopener">Botpress v12 / self-hosted sunset</a> ·
+            <a href="https://github.com/botpress/botpress" rel="noopener">botpress/botpress (MIT)</a> ·
+            <a href="https://typebot.com/pricing" rel="noopener">Typebot pricing</a> ·
+            <a href="https://docs.typebot.com/self-hosting/get-started" rel="noopener">Typebot self-hosting &amp; license</a> ·
+            <a href="https://github.com/baptisteArno/typebot.io" rel="noopener">typebot.io (FSL)</a> ·
+            <a href="https://rasa.com/pricing" rel="noopener">Rasa pricing</a> ·
+            <a href="https://rasa.com/docs/pro/installation/licensing" rel="noopener">Rasa licensing docs</a> ·
+            <a href="https://github.com/RasaHQ/rasa" rel="noopener">RasaHQ/rasa (Apache-2.0)</a> ·
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">Umbot Flow (MIT)</a> ·
+            <a href="https://github.com/max36895/umbot" rel="noopener">umbot framework (MIT)</a>
+        </p>
+    </section>
+
+    <!-- ============ WHAT YOU GET ============ -->
+    <section class="block container" id="what-you-get">
+        <div class="block-head reveal">
+            <h2>What Umbot Flow gives you</h2>
+            <p>A visual scenario builder on top of the open-source umbot framework — and a regular TypeScript project as the output.</p>
+        </div>
+        <div class="features features--four">
+            <div class="feature reveal tone-command">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z" /></svg></span>
+                <h3>Canvas and live preview</h3>
+                <p>Commands, steps, conditions, actions, responses and end blocks are connected on a canvas. The chat preview simulates the generated bot before you deploy it.</p>
+            </div>
+            <div class="feature reveal tone-response">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg></span>
+                <h3>flow.json you can read and diff</h3>
+                <p>The scenario is saved as a documented JSON file: put it in git, review changes and edit it by hand when needed. See the <a href="/docs/en/json-format/">JSON format</a>.</p>
+            </div>
+            <div class="feature reveal tone-action">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4zM8.5 12l2.5 2.5 4.5-4.5" /></svg></span>
+                <h3>TypeScript project, not a black box</h3>
+                <p><code>npx umbot create from-flow flow.json</code> generates a normal Node.js 24+ project: readable handlers, utilities, <code>.env</code> and build scripts you can extend freely.</p>
+            </div>
+            <div class="feature reveal tone-start">
+                <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16M5 10l7-7 7 7M4 21h16" /></svg></span>
+                <h3>Seven platforms, MIT license</h3>
+                <p>One scenario runs on Telegram, Alice, VK, Marusia, MAX, Viber and SmartApp. The editor and framework are MIT-licensed, with no seats or conversation limits.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HONEST PROSE ============ -->
+    <section class="block container">
+        <div class="prose reveal">
+            <h2>Different tools for different jobs</h2>
+            <p>
+                Umbot Flow is not trying to be Botpress, Typebot or Rasa. It is a visual builder
+                for <strong>deterministic dialog scenarios</strong> — commands, steps, branches,
+                variables, HTTP actions and responses — that compiles into source code you own.
+                That makes it a good fit when predictable logic, full code ownership and
+                self-hosting matter more than LLM orchestration or a managed SaaS.
+            </p>
+            <p>
+                <strong>Botpress</strong> is a managed platform for AI customer-support agents:
+                LLM-driven conversations, knowledge bases, tables, helpdesk and CRM integrations
+                (Zendesk, Intercom, Salesforce, HubSpot), team collaboration and analytics. If
+                that is your use case and you are fine with a cloud service, Botpress is built
+                exactly for it. Note that current Botpress is cloud-only — Botpress v12 and
+                self-hosted versions are <a href="https://docs.botpress.com/studio/guides/advanced/v12" rel="noopener">officially sunset</a>.
+            </p>
+            <p>
+                <strong>Typebot</strong> excels at no-code chat forms, lead capture and surveys
+                embedded on a website or deployed to WhatsApp, with ready input blocks, payments
+                and integrations plus a smooth builder UX. Its source is available under the
+                Functional Source License — self-hostable, but not OSI open source and with a
+                competing-use restriction — and bots run on the Typebot runtime rather than
+                being exported as a standalone TypeScript project. Its repository is in
+                maintenance mode as of the check date.
+            </p>
+            <p>
+                <strong>Rasa</strong> is the choice for teams building ML or LLM-based
+                conversational AI in Python: CALM, flows, intent and entity handling, voice/IVR,
+                testing and observability, on-prem deployment and enterprise controls such as SSO
+                and RBAC. It is a heavier, engineering-driven stack: Rasa Open Source (Apache
+                2.0) is in maintenance mode, while current development lives in the commercial
+                Rasa Pro / Platform and Rasa Studio, with a free Developer Edition limited to
+                one bot per company and 1,000 external conversations per month.
+            </p>
+            <p>
+                In short: choose Umbot Flow when you want a <strong>scripted, self-hosted bot
+                with source code you own</strong>; choose one of the others when you need a
+                managed AI support agent (Botpress), website/WhatsApp chat forms with a polished
+                no-code builder (Typebot), or Python-based ML/LLM conversational AI at enterprise
+                scale (Rasa).
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ WHEN TO CHOOSE ANOTHER TOOL ============ -->
+    <section class="block container" id="alternatives">
+        <div class="block-head reveal">
+            <h2>When to choose another tool</h2>
+            <p>Honest fit: every tool here is better than the others at something. Pick by job, not by logo.</p>
+        </div>
+        <div class="choice-grid choice-grid--four">
+            <div class="feature reveal tone-action">
+                <h3>Botpress — if</h3>
+                <ul class="plain-list">
+                    <li>You need a managed, LLM-powered customer-support agent with knowledge bases and analytics;</li>
+                    <li>Your stack already includes Zendesk, Intercom, Salesforce, HubSpot or similar helpdesk/CRM tools;</li>
+                    <li>You want WhatsApp, Instagram, Messenger, Slack, Teams, email and phone through one cloud platform;</li>
+                    <li>You do not want to run infrastructure or maintain the platform yourself.</li>
+                </ul>
+            </div>
+            <div class="feature reveal tone-condition">
+                <h3>Typebot — if</h3>
+                <ul class="plain-list">
+                    <li>You mainly need a no-code chat form, quiz or lead-capture bot embedded on a website;</li>
+                    <li>WhatsApp or a custom-domain web embed is your main channel;</li>
+                    <li>You want rich input blocks, payments, integrations and analytics out of the box;</li>
+                    <li>Source-available FSL with self-hosting via Docker fits your licensing policy.</li>
+                </ul>
+            </div>
+            <div class="feature reveal tone-step">
+                <h3>Rasa — if</h3>
+                <ul class="plain-list">
+                    <li>You need Python-based ML/NLU or LLM-driven conversational AI (CALM) with complex entity handling;</li>
+                    <li>You deploy on-premises or in a private cloud and need SSO, RBAC and observability;</li>
+                    <li>Voice/IVR and enterprise governance are requirements;</li>
+                    <li>You have an engineering team and budget for Rasa Pro / Enterprise licensing.</li>
+                </ul>
+            </div>
+            <div class="feature reveal tone-response">
+                <h3>Umbot Flow — if</h3>
+                <ul class="plain-list">
+                    <li>You want a visual scenario builder that outputs flow.json and a TypeScript project you own;</li>
+                    <li>You need Telegram, Alice, VK, Marusia, MAX, Viber or SmartApp — including voice skills;</li>
+                    <li>An MIT license, self-hosting and zero subscriptions are required;</li>
+                    <li>Your bot is scripted and deterministic rather than LLM-driven.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="block container" id="faq">
+        <div class="block-head reveal">
+            <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+            <div class="faq-item reveal">
+                <details open>
+                    <summary>
+                        <span class="q">Is Umbot Flow an alternative to Botpress?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">For self-hosted, scripted chatbots — yes. Both build bots visually, but Botpress is a managed cloud platform for AI customer support with its own runtime and pricing, while Umbot Flow exports flow.json and a TypeScript project you run on your own server under the MIT license. If you need Botpress Studio's LLM agents, knowledge bases and helpdesk integrations, Botpress is the better fit.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">What is the difference between Umbot Flow and Typebot?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Typebot is a no-code builder focused on chat forms, lead capture and website or WhatsApp embeds; its code is source-available under the Functional Source License (FSL), not OSI open source, and bots run on the Typebot platform. Umbot Flow is MIT-licensed, generates a TypeScript project you own, and connects to seven messenger and voice platforms including Telegram, VK and Alice.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Should I choose Umbot Flow or Rasa?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Choose Rasa if you need Python-based ML or LLM-driven conversational AI (Rasa CALM), complex intent and entity handling, enterprise governance and a large engineering team — with a commercial Rasa Pro or Enterprise license for production scale. Choose Umbot Flow if you want deterministic scripted scenarios, a visual canvas, an MIT-licensed TypeScript project and a lightweight Node.js deployment.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Is Umbot Flow really open source?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Yes. The Umbot Flow editor and the umbot framework are published under the MIT license, so you can use, modify and redistribute them. By contrast, Botpress's open-source repository covers integrations, SDK, CLI and plugins under MIT while the hosted platform is a commercial cloud service; Typebot uses the source-available FSL-1.1-Apache-2.0 license; and Rasa Open Source is Apache-2.0 but in maintenance mode, with current development in the commercial Rasa Pro and Platform.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">Can I self-host Botpress, Typebot or Rasa?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">Botpress v12 and all self-hosted Botpress versions are officially sunset; current Botpress runs only in Botpress Cloud. Typebot can be self-hosted with Docker (also Vercel, Alibaba Cloud or manually) under its FSL license. Rasa can be self-managed on-premises or in a private cloud; Rasa Pro and Rasa Studio are licensed components, and the free Developer Edition license has limits — one bot per company and 1,000 external or 100 internal conversations per month. Umbot Flow's generated Node.js project runs on your own server with no conversation limits.</div>
+                </details>
+            </div>
+            <div class="faq-item reveal">
+                <details>
+                    <summary>
+                        <span class="q">How were the facts and prices on this page checked?</span>
+                        <span class="chev"
+                            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+                                ><path d="M12 5v14M5 12h14" /></svg
+                        ></span>
+                    </summary>
+                    <div class="a">All figures, licenses and product facts were checked against official vendor pages, documentation and repository license files on December 29, 2026; the source links are listed under the comparison table. Pricing, limits and roadmaps change over time, so verify them on the official pages before making a decision.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Take your bot's code with you</h2>
+            <p>Open the editor with a demo scenario, build the logic visually and export a TypeScript project you can run on your own server.</p>
+            <a class="btn-primary" href="/app">Open editor →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            © 2026 Umbot Flow · open source on
+            <a href="https://github.com/max36895/umbot-flow" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-links">
+            <a href="/en/">Home</a>
+            <a href="/en/telegram-bot/">Telegram bot</a>
+            <a href="/en/examples/">Examples</a>
+            <a href="/en/compare/">Comparison</a>
+            <a href="/docs/en/">Documentation</a>
+            <a href="/docs/en/quick-start/">Quick Start</a>
+            <a href="/docs/en/faq/">FAQ</a>
+            <a href="/compare/">Русский</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="/scripts/landing.js"></script>
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://flow.maxim-m.ru/en/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Comparison",
+                "item": "https://flow.maxim-m.ru/en/compare/"
+            }
+        ]
+    }
+</script>
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is Umbot Flow an alternative to Botpress?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For self-hosted, scripted chatbots — yes. Both build bots visually, but Botpress is a managed cloud platform for AI customer support with its own runtime and pricing, while Umbot Flow exports flow.json and a TypeScript project you run on your own server under the MIT license. If you need Botpress Studio's LLM agents, knowledge bases and helpdesk integrations, Botpress is the better fit."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between Umbot Flow and Typebot?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Typebot is a no-code builder focused on chat forms, lead capture and website or WhatsApp embeds; its code is source-available under the Functional Source License (FSL), not OSI open source, and bots run on the Typebot platform. Umbot Flow is MIT-licensed, generates a TypeScript project you own, and connects to seven messenger and voice platforms including Telegram, VK and Alice."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Should I choose Umbot Flow or Rasa?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Choose Rasa if you need Python-based ML or LLM-driven conversational AI (Rasa CALM), complex intent and entity handling, enterprise governance and a large engineering team — with a commercial Rasa Pro or Enterprise license for production scale. Choose Umbot Flow if you want deterministic scripted scenarios, a visual canvas, an MIT-licensed TypeScript project and a lightweight Node.js deployment."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is Umbot Flow really open source?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The Umbot Flow editor and the umbot framework are published under the MIT license, so you can use, modify and redistribute them. By contrast, Botpress's open-source repository covers integrations, SDK, CLI and plugins under MIT while the hosted platform is a commercial cloud service; Typebot uses the source-available FSL-1.1-Apache-2.0 license; and Rasa Open Source is Apache-2.0 but in maintenance mode, with current development in the commercial Rasa Pro and Platform."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I self-host Botpress, Typebot or Rasa?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Botpress v12 and all self-hosted Botpress versions are officially sunset; current Botpress runs only in Botpress Cloud. Typebot can be self-hosted with Docker (also Vercel, Alibaba Cloud or manually) under its FSL license. Rasa can be self-managed on-premises or in a private cloud; Rasa Pro and Rasa Studio are licensed components, and the free Developer Edition license has limits — one bot per company and 1,000 external or 100 internal conversations per month. Umbot Flow's generated Node.js project runs on your own server with no conversation limits."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How were the facts and prices on this page checked?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "All figures, licenses and product facts were checked against official vendor pages, documentation and repository license files on December 29, 2026; the source links are listed under the comparison table. Pricing, limits and roadmaps change over time, so verify them on the official pages before making a decision."
+                }
+            }
+        ]
+    }
+</script>
+<script src="/metrika.js?v=1" async></script>
+</body>
+</html>
