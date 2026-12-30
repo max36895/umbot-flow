@@ -6,6 +6,9 @@ Open-source visual chatbot builder for the [umbot](https://github.com/max36895/u
 conversation from blocks on a canvas, test it in a live chat preview and export a readable `flow.json`. The umbot CLI
 turns that file into a ready-to-run TypeScript project — not a locked black box.
 
+> **[Try the interactive quiz demo](https://flow.maxim-m.ru/app?demo=quiz)**
+> Open Chat Preview, start the quiz and explore its branching logic. Edit the flow and export it as JSON to generate an editable TypeScript bot. No signup or API keys required to try the preview.
+
 [Live editor](https://flow.maxim-m.ru/app) · [Website](https://flow.maxim-m.ru/en/) ·
 [Documentation](https://flow.maxim-m.ru/docs/en/) ·
 [umbot framework](https://github.com/max36895/umbot) ·
